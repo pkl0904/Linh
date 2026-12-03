@@ -192,7 +192,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
           <h1>Một nguồn tài sản.<br><span style="color:#63d0c5">Ba góc nhìn</span> giá trị.</h1>
           <p class="lead">Quản lý được tài sản đến từ Arrangement nào, đang nằm ở layer nào, có WAC bao nhiêu và giá trị ghi sổ kế toán là bao nhiêu — mà không đếm trùng tồn kho.</p>
           <div class="pill-row">
-            <span class="pill">Arrangement là source identity · Không thêm Asset Arrangement</span>
+            <span class="pill">Arrangement là source identity · Không tạo bảng Lot riêng</span>
             <span class="pill">Vanilla = tổng tài sản gốc</span>
             <span class="pill">Derivative = phần phân bổ sản phẩm</span>
           </div>
@@ -318,18 +318,18 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
             <div class="stat-line"><span>Detail 02 · Arrangement B</span><b>80</b></div>
             <div class="stat-line"><span>Detail 03 · Arrangement C</span><b>70</b></div>
             <div class="stat-line"><span>Tổng phân bổ</span><b>250</b></div>
-            <p style="margin-top:8px">Mỗi detail có một TRANSACTION_ID và một ARRANGEMENT_ID. Đây là bảng con mới đề xuất, không phải Asset Arrangement.</p>
+            <p style="margin-top:8px">Mỗi detail có một TRANSACTION_ID và một ARRANGEMENT_ID. Đây là bảng con giao dịch–nguồn, không tạo thêm master cho từng lô nhận.</p>
           </div>
         </div>
 
         <div class="eyebrow" style="margin:18px 0 8px">Ví dụ dữ liệu allocation detail</div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Allocation ID</th><th>Transaction ID</th><th>Arrangement ID</th><th class="num">Allocated Volume</th><th class="num">Cost / unit*</th><th class="num">Cost amount*</th></tr></thead>
+            <thead><tr><th>Allocation ID</th><th>Transaction ID</th><th>ARRANGEMENT_ID (minh họa)</th><th class="num">Allocated Volume</th><th class="num">Cost / unit*</th><th class="num">Cost amount*</th></tr></thead>
             <tbody>
-              <tr><td>AD-01</td><td>9001</td><td>ARR-A</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
-              <tr><td>AD-02</td><td>9001</td><td>ARR-B</td><td class="num">80</td><td class="num">101</td><td class="num">8.080</td></tr>
-              <tr><td>AD-03</td><td>9001</td><td>ARR-C</td><td class="num">70</td><td class="num">103</td><td class="num">7.210</td></tr>
+              <tr><td>AD-01</td><td>9001</td><td>3001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
+              <tr><td>AD-02</td><td>9001</td><td>3002</td><td class="num">80</td><td class="num">101</td><td class="num">8.080</td></tr>
+              <tr><td>AD-03</td><td>9001</td><td>3003</td><td class="num">70</td><td class="num">103</td><td class="num">7.210</td></tr>
               <tr class="total-row"><td colspan="3">Tổng allocation</td><td class="num">250</td><td class="num">100,36</td><td class="num">25.090</td></tr>
             </tbody>
           </table>
@@ -351,7 +351,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
       </div>
       <div class="callout warn"><strong>Vì sao không dùng ARRANGEMENT_RELATION thay thế ngay?</strong> DDL hiện tại của bảng này chỉ thể hiện quan hệ ARRANGEMENT_ID ↔ RELATED_ARRANGEMENT_ID; không có TRANSACTION_ID để xác định transaction nào đã sử dụng từng nguồn. Chỉ tái sử dụng nếu Dev chứng minh được ý nghĩa TYPE và có đường liên kết đầy đủ tới transaction.</div>
       <div class="callout"><strong>Phương án thay thế:</strong> có thể lưu ba dòng PORT_TRANSACTION cùng ROOT_ID nếu source hiện tại đã định nghĩa ROOT_ID là khóa gom các dòng nguồn của cùng một nghiệp vụ. Tuy nhiên cách đó nhân bản header và phụ thuộc semantics hiện có; khuyến nghị chuẩn hóa hơn là một header + một bảng detail.</div>
-      <div class="callout danger"><strong>Phạm vi truy vết:</strong> thiết kế này lấy Arrangement làm granularity nguồn. Nếu bên trong cùng một Arrangement có nhiều lần nhận với giá khác nhau và cần truy vết độc lập từng lần nhận, DB phải có khóa giao dịch nhận/chi tiết giá tương ứng; không thể phân biệt các batch nội bộ chỉ bằng ARRANGEMENT_ID. Đây không phải lý do để tự động thêm Asset Arrangement.</div>
+      <div class="callout danger"><strong>Phạm vi truy vết:</strong> thiết kế này lấy Arrangement làm granularity nguồn. Nếu bên trong cùng một Arrangement có nhiều lần nhận với giá khác nhau và cần truy vết độc lập từng lần nhận, DB phải có khóa giao dịch nhận/chi tiết giá tương ứng; không thể phân biệt các batch nội bộ chỉ bằng ARRANGEMENT_ID. Khi cần quản lý riêng từng lần nhận, phải bổ sung khóa nhận/giao dịch mua vào mô hình transaction hiện có; không tự động mở rộng thành một loại Asset Lot master.</div>
     </section>
 
     <!-- 05 -->
@@ -433,7 +433,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
       <div class="diagram" style="margin-top:18px">
         <div class="eyebrow">Cùng một tài sản, ba phép đo</div>
         <div class="ledger-line"><div class="label">Nguồn Arrangement</div><div class="desc">HD001 là nguồn mua; định danh theo ARRANGEMENT_ID và liên kết giá theo ARRANGEMENT_PRICING.</div><div class="value">100 @ 98</div></div>
-        <div class="ledger-line"><div class="label">Pool WAC</div><div class="desc">Gộp các lô trong cùng Cost Pool để tính giá vốn bình quân.</div><div class="value">101,875</div></div>
+        <div class="ledger-line"><div class="label">Pool WAC</div><div class="desc">Gộp giá trị và số lượng của các nguồn Arrangement trong cùng Cost Pool để tính giá vốn bình quân.</div><div class="value">101,875</div></div>
         <div class="ledger-line"><div class="label">Book Value</div><div class="desc">Lấy từ sổ định giá kế toán theo classification / accounting basis.</div><div class="value">Theo sổ kế toán</div></div>
         <div class="ledger-line"><div class="label">Exit Cost</div><div class="desc">Giá trị của phần tài sản thực sự được ghi giảm tại sự kiện bán/tất toán.</div><div class="value">Theo WAC / FIFO / BV</div></div>
       </div>
@@ -553,7 +553,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
       <div class="card" style="margin-bottom:15px">
         <span class="tag blue">Ví dụ 1 · TK 121 · Pool 800 trái phiếu</span>
         <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Arrangement nguồn</th><th class="num">Qty</th><th class="num">Cost / unit</th><th class="num">Gross cost</th></tr></thead><tbody>
-          <tr><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr><tr><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td><td class="num">20.200</td></tr><tr><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr><tr class="total-row"><td>Total</td><td class="num">800</td><td class="num">101,875</td><td class="num">81.500</td></tr></tbody></table></div>
+          <tr><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr><tr><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td></tr><tr><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr><tr class="total-row"><td>Total</td><td class="num">800</td><td class="num">101,875</td><td class="num">81.500</td></tr></tbody></table></div>
         <div class="formula" style="margin-top:12px">WAC = 81.500 / 800 = 101,875</div>
         <div class="grid-3" style="margin-top:12px">
           <div class="compare wac"><div class="compare-name">Bán 100 theo WAC</div><div class="compare-number">10.187,50</div><p>100 × 101,875. Nếu tiền bán thuần 10.800 và không có dự phòng/phí bán, P&amp;L = 612,50.</p></div>
@@ -579,7 +579,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <section class="slide" id="s12" data-title="Mô hình dữ liệu">
       <div class="slide-kicker"><span class="kicker-dot"></span> 12 / DATA MODEL</div>
       <h2>Chuẩn hóa quan hệ nguồn – giao dịch – số dư</h2>
-      <p class="sublead">Thiết kế ưu tiên tái sử dụng DDL hiện tại. Không tạo Asset Arrangement master. Bổ sung có trọng điểm một bảng con để biểu diễn một transaction sử dụng nhiều Arrangement.</p>
+      <p class="sublead">Thiết kế ưu tiên tái sử dụng DDL hiện tại. Không tạo Lot master. Bổ sung có trọng điểm một bảng con để biểu diễn một transaction sử dụng nhiều Arrangement.</p>
       <div class="model">
         <div class="model-card source"><span class="tag teal">Existing source master</span><h3 style="margin-top:11px">ARRANGEMENT</h3><ul><li>ID NUMBER · PK</li><li>CODE · business identifier</li><li>TYPE / STATUS / VOLUME</li><li>Trading / Expired Date</li><li>Product codes</li><li>ARRANGEMENT_PRICING: price components</li></ul></div>
         <div class="model-card"><span class="tag">Existing transaction header</span><h3 style="margin-top:11px">PORT_TRANSACTION</h3><ul><li>One row per logical transaction</li><li>ID / ACCOUNT_ID / ACTION</li><li>Product / VOLUME / PRICE</li><li>STATUS / APPLIED_DATE / ROOT_ID</li><li>Currently only one ARRANGEMENT_ID</li></ul></div>
@@ -601,6 +601,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
       <p class="sublead">Bổ sung allocation detail mà không xử lý đồng thời header, các nguồn Arrangement và view tổng hợp thì vẫn có nguy cơ phân bổ trùng hoặc lệch số dư.</p>
       <div class="risk-list">
         <div class="risk"><div class="risk-no">P0</div><div><strong>Redis lock key có thể khác nhau giữa MAKE và CONFIRM</strong><p>Dev phát hiện CONFIRM có thể tạo lock khi ACCOUNT_ID = null do resolve account sau khi lấy lock. Cần resolve account trước khi tạo lock; các action phải dùng chung key theo account + instrument + vanilla.</p></div><span class="priority">Ưu tiên cao nhất</span></div>
+        <div class="risk"><div class="risk-no">P0</div><div><strong>PORT_VIEW_ARRANGEMENT có thể thiếu số dư nguồn ở tài khoản tổ chức</strong><p>Dev review ghi nhận Treasury/Retail/FI org account bị loại khỏi nhánh cập nhật Arrangement view trong canExecuteBalance. Nếu đây là các account cần truy vết nguồn, phải mở rộng nhánh cập nhật hoặc thiết kế luồng ghi nhận tương ứng.</p></div><span class="priority">Source completeness</span></div>
         <div class="risk"><div class="risk-no">P1</div><div><strong>Thiếu bảo vệ đồng thời ở database</strong><p>Review không tìm thấy SELECT FOR UPDATE, @Version hoặc Atomic Update có điều kiện Available. Cần cơ chế DB-level lock/version/conditional update và retry phù hợp.</p></div><span class="priority p1">DB safeguard</span></div>
         <div class="risk"><div class="risk-no">P1</div><div><strong>Transaction header và allocation detail phải cập nhật nhất quán</strong><p>Header, từng dòng nguồn Arrangement, PORT_VIEW_ARRANGEMENT và PORT_VIEW_HISTORY cần cùng transaction boundary; kiểm soát idempotency, duplicate và reversal theo từng detail.</p></div><span class="priority p1">Data integrity</span></div>
         <div class="risk"><div class="risk-no">P2</div><div><strong>Multi transaction hiện dùng compensating transaction</strong><p>Review ghi nhận từng giao dịch con có REQUIRES_NEW và revert khi lỗi; đây không phải một transaction atomic cho toàn batch. Cần kiểm tra trường hợp giao dịch khác xen vào trước compensation.</p></div><span class="priority p2">Batch control</span></div>
@@ -625,7 +626,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
         <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">Giá vốn lãi/lỗ</h3><p>Báo cáo quản trị dùng WAC hay Arrangement-specific; báo cáo kế toán dùng carrying amount được ghi giảm.</p><div class="ask">Cần chốt: hai báo cáo P&amp;L dùng hai phương pháp riêng có được không?</div></div>
         <div class="decision"><span class="tag violet">Finance</span><h3 style="margin-top:11px">Book Value components</h3><p>Clean price, accrued coupon, chiết khấu/phụ trội, phí mua, dự phòng, fair value và FX.</p><div class="ask">Cần chốt khoản nào cấu thành GCA, khoản nào theo dõi riêng?</div></div>
         <div class="decision"><span class="tag teal">Finance + Business</span><h3 style="margin-top:11px">Điểm ghi giảm tài sản</h3><p>Thời điểm quyền sở hữu chuyển giao, đặc biệt ở Wait Delivery và Delivery.</p><div class="ask">Cần chốt sự kiện nào làm giảm Owned Qty và Book Value?</div></div>
-        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Transaction–Arrangement 1–N</h3><p>Thêm PORT_TRANSACTION_ALLOCATION_DETAIL; chuẩn hóa ARRANGEMENT_ID NUMBER/FK trong transaction, view và history.</p><div class="ask">Cần chốt: bảng con mới hay chứng minh được bảng hiện có đã lưu đúng transaction-to-source mapping?</div></div>
+        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Transaction–Arrangement 1–N</h3><p>Thêm PORT_TRANSACTION_ALLOCATION_DETAIL; chuẩn hóa ARRANGEMENT_ID NUMBER/FK trong detail, view và history; xử lý cột header cũ theo lộ trình tương thích.</p><div class="ask">Cần chốt: bảng con mới hay chứng minh được bảng hiện có đã lưu đúng transaction-to-source mapping?</div></div>
         <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Confirm Mode & concurrency</h3><p>Xác nhận cấu hình UAT/PROD, sửa lock key và bảo vệ cập nhật DB.</p><div class="ask">Cần chốt: cùng một số dư có được serialize giữa MAKE, CONFIRM, PAY, DELIVERY?</div></div>
       </div>
       <div class="card tint-blue" style="margin-top:20px;border:0">
