@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio – Quản lý nguồn tài sản, tồn kho & giá vốn</title>
+<style>
+:root{
+  --ink:#17233b; --muted:#65728a; --paper:#f4f7fb; --white:#fff;
+  --navy:#111d34; --navy2:#1b2b49; --blue:#3478f6; --teal:#16a6a0;
+  --mint:#dff7f1; --sky:#e8f0ff; --amber:#f4b544; --amber-bg:#fff4dc;
+  --violet:#8065d8; --violet-bg:#f0ebff; --red:#d85c5c; --line:#e2e8f1;
+  --shadow:0 18px 55px rgba(28,48,82,.10); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;height:66px;background:rgba(17,29,52,.96);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px;backdrop-filter:blur(12px);box-shadow:0 5px 24px rgba(10,20,40,.18)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.06em;font-size:12px}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#53c8c0,#3478f6);display:grid;place-items:center;color:white;font-weight:900;font-size:15px}
+.brand small{display:block;color:#9eacc5;font-size:10px;font-weight:600;letter-spacing:.12em;margin-top:1px}
+.toolbar{display:flex;align-items:center;gap:9px}
+.tool-btn{border:1px solid rgba(255,255,255,.18);color:#edf3ff;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
+.tool-btn:hover{background:rgba(255,255,255,.15)}
+.progress-wrap{height:3px;background:#26344d;position:sticky;top:66px;z-index:19}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#69c8f8);transition:width .25s}
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr);max-width:1500px;margin:0 auto;gap:24px;padding:24px 24px 90px}
+.sidebar{position:sticky;top:91px;align-self:start;max-height:calc(100vh - 115px);overflow:auto;padding:12px 0}
+.side-label{font-size:10px;letter-spacing:.15em;font-weight:800;color:#98a5bb;padding:0 12px 12px;text-transform:uppercase}
+.side-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#697790;font-size:12px;font-weight:700;padding:9px 11px;border-radius:10px;margin:2px 0;transition:.18s}
+.side-link .num{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#e7edf6;color:#6a7890;font-size:10px;font-weight:800}
+.side-link:hover,.side-link.active{background:#e8effc;color:#245cc3}
+.side-link.active .num{background:var(--blue);color:#fff}
+.content{min-width:0}
+.slide{position:relative;background:var(--white);border:1px solid #e7edf5;border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 48px;margin:0 0 25px;min-height:640px;overflow:hidden;scroll-margin-top:90px}
+.slide:after{content:"";position:absolute;right:-80px;top:-100px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(52,120,246,.07),transparent 70%);pointer-events:none}
+.slide.dark{background:linear-gradient(135deg,#101c32 0%,#172a49 58%,#1c4260 100%);color:#fff;border:0}
+.slide.dark:after{width:480px;height:480px;right:-120px;top:-180px;background:radial-gradient(circle,rgba(71,191,185,.22),transparent 68%)}
+.slide-kicker{display:flex;align-items:center;gap:9px;color:#8190a8;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;margin-bottom:15px}
+.dark .slide-kicker{color:#a8bedb}
+.kicker-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(22,166,160,.13)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;max-width:850px;margin-bottom:18px}
+h2{font-size:clamp(27px,3.3vw,40px);letter-spacing:-.035em;line-height:1.12;margin-bottom:12px}
+h3{font-size:16px;letter-spacing:-.015em;margin-bottom:8px}
+.lead{color:#c5d1e2;font-size:17px;max-width:760px;line-height:1.65;margin-bottom:28px}
+.sublead{color:var(--muted);font-size:14px;max-width:850px;margin-bottom:27px}
+.dark .sublead{color:#b6c4d7}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:900;color:#8a98ae}
+.dark .eyebrow{color:#9eb0c9}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;margin-top:18px}
+.hero-visual{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:20px;min-height:300px}
+.hero-equation{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:16px 0}
+.hero-node{flex:1;text-align:center;padding:15px 10px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.07)}
+.hero-node strong{display:block;font-size:14px;margin-top:8px}
+.hero-node span{display:block;font-size:10px;color:#b6c5da;margin-top:3px}
+.arrow{font-size:20px;color:#68c7c0;font-weight:900}
+.hero-outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hero-outcome{background:rgba(9,17,32,.28);border-radius:11px;padding:11px 9px;font-size:10px;color:#dbe8f7;text-align:center}
+.hero-outcome b{display:block;font-size:11px;color:#fff;margin-bottom:4px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 0}
+.pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#dce8f7;border-radius:999px;padding:7px 11px;font-size:10px;font-weight:800}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+.card.tint-blue{background:linear-gradient(145deg,#f5f8ff,#edf3ff);border-color:#dce7ff}
+.card.tint-teal{background:linear-gradient(145deg,#f1fcf9,#e7f8f4);border-color:#d7f0e9}
+.card.tint-amber{background:linear-gradient(145deg,#fffaf0,#fff3dc);border-color:#f6e6c1}
+.card.tint-violet{background:linear-gradient(145deg,#faf8ff,#f0ecff);border-color:#e4dcff}
+.card p{font-size:12px;color:var(--muted);margin-bottom:0}
+.card .big{font-size:29px;font-weight:850;letter-spacing:-.04em;line-height:1.1;margin:9px 0 4px}
+.icon-box{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#e8efff;color:#316be0;font-size:17px;margin-bottom:13px}
+.icon-box.teal{background:#ddf7ef;color:#13967e}.icon-box.amber{background:#fff0ce;color:#bd821b}.icon-box.violet{background:#eee8ff;color:#785dd2}
+.callout{border-left:4px solid var(--teal);background:#effaf7;padding:14px 16px;border-radius:0 12px 12px 0;color:#315f5b;font-size:12px;margin-top:18px}
+.callout.warn{border-color:var(--amber);background:#fff8e9;color:#735a2b}
+.callout.danger{border-color:var(--red);background:#fff1f1;color:#7a4141}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:2px 0 20px}
+.section-title .mini{font-size:10px;color:#8996aa;font-weight:800;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:#eef3fb;color:#60728e}
+.tag.blue{background:#e8f0ff;color:#2e65cc}.tag.teal{background:#e4f8f3;color:#168a79}.tag.amber{background:#fff3dc;color:#a66d0e}.tag.violet{background:#f0eaff;color:#745cc6}.tag.red{background:#ffeded;color:#bb5151}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;color:#77849a;font-size:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{height:8px;width:8px;border-radius:3px;display:inline-block}
+.diagram{border:1px solid var(--line);border-radius:18px;padding:19px;background:#fbfcfe}
+.layer-stack{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;gap:8px;align-items:center}
+.layer{border:1px solid var(--line);border-radius:15px;padding:17px 14px;background:#fff;min-height:164px}
+.layer .layer-no{font-size:10px;color:#90a0b6;font-weight:900;letter-spacing:.08em}
+.layer h3{margin:8px 0 6px}.layer p{font-size:11px;color:var(--muted);margin:0}
+.layer .layer-key{margin-top:12px;font-size:10px;font-weight:800;color:#3267c5;background:#edf3ff;border-radius:7px;padding:6px 8px;display:inline-block}
+.layer-arrow{text-align:center;color:#8fa0b7;font-size:23px;font-weight:900}
+.outputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.output{border-radius:12px;padding:13px 14px;border:1px solid var(--line);background:#fff}
+.output b{font-size:12px;display:block;margin-bottom:4px}.output span{font-size:10px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:11px;min-width:560px}
+th{background:#f3f6fb;color:#63718a;text-align:left;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
+th,td{padding:12px 13px;border-bottom:1px solid #edf1f6}
+tr:last-child td{border-bottom:0}td{color:#34415a}td strong{color:#17233b}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.total-row td{background:#f8fafc;font-weight:900}
+.flow-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:stretch}
+.flow-step{position:relative;border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px 12px;min-height:130px}
+.flow-step:not(:last-child):after{content:"›";position:absolute;right:-9px;top:44%;z-index:2;width:18px;height:24px;text-align:center;color:#9aa9bd;background:var(--paper);font-size:22px;font-weight:900}
+.flow-step .step-no{font-size:9px;font-weight:900;color:#91a0b5;letter-spacing:.1em}
+.flow-step h3{font-size:13px;margin:7px 0 5px}.flow-step p{font-size:10px;color:var(--muted);margin:0}
+.balance-scene{display:grid;grid-template-columns:1fr 70px 1fr;gap:14px;align-items:center}
+.balance-box{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff}
+.balance-box h3{display:flex;justify-content:space-between;align-items:center}
+.balance-value{font-size:30px;font-weight:900;letter-spacing:-.04em;margin:7px 0}
+.bar-track{height:12px;background:#edf1f7;border-radius:99px;overflow:hidden;display:flex;margin:10px 0 7px}
+.bar-a{background:var(--blue)}.bar-b{background:var(--amber)}.bar-c{background:var(--teal)}
+.small-row{display:flex;justify-content:space-between;color:#748199;font-size:10px;margin:5px 0}
+.transfer-arrow{text-align:center;color:var(--teal);font-size:30px;font-weight:900}
+.lot-visual{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.lot-bars{display:grid;gap:13px}
+.lot-bar-row{display:grid;grid-template-columns:62px 1fr 92px;gap:10px;align-items:center;font-size:11px}
+.lot-bar-row strong{font-size:11px}.lot-bar{height:15px;background:#edf1f7;border-radius:99px;overflow:hidden}.lot-fill{height:100%;border-radius:99px}
+.lot-stats{background:#f6f8fc;border-radius:16px;padding:18px}
+.stat-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e7ecf3;font-size:11px}.stat-line:last-child{border:0}.stat-line span{color:var(--muted)}.stat-line b{font-variant-numeric:tabular-nums}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#17233b;color:#e7f0ff;border-radius:13px;padding:14px 16px;font-size:12px;overflow:auto}
+.compare-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.compare{border-radius:15px;padding:16px;border:1px solid var(--line);background:#fff}
+.compare .compare-name{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8795aa}
+.compare .compare-number{font-size:26px;font-weight:900;letter-spacing:-.04em;margin:9px 0 3px}
+.compare p{font-size:10px;color:var(--muted);margin:0}
+.compare.wac{background:#eff5ff;border-color:#dce8ff}.compare.lot{background:#edfaf6;border-color:#d6f0e7}.compare.book{background:#f5f1ff;border-color:#e8e0ff}
+.ledger-line{display:grid;grid-template-columns:150px 1fr 120px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px}
+.ledger-line:last-child{border:0}.ledger-line .label{font-weight:800}.ledger-line .desc{color:var(--muted)}.ledger-line .value{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.ledger-icon{display:inline-grid;width:25px;height:25px;place-items:center;border-radius:8px;background:#eef3fb;margin-right:7px;color:#376cc8}
+.model{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.model-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px;position:relative}
+.model-card h3{font-size:13px}.model-card ul{padding-left:16px;margin:9px 0 0;color:var(--muted);font-size:10px}.model-card li{margin:4px 0}
+.model-card.core{border-color:#b7d0ff;box-shadow:inset 0 3px 0 var(--blue)}
+.model-card.value{border-color:#d4c7ff;box-shadow:inset 0 3px 0 var(--violet)}
+.model-card.source{border-color:#bce9dd;box-shadow:inset 0 3px 0 var(--teal)}
+.risk-list{display:grid;gap:10px}
+.risk{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.risk-no{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff0df;color:#ac6f1c;font-size:12px;font-weight:900}
+.risk p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.priority{font-size:9px;font-weight:900;letter-spacing:.07em;border-radius:99px;padding:5px 8px;background:#ffeded;color:#bf4f4f;white-space:nowrap}
+.priority.p1{background:#fff4df;color:#a46d10}.priority.p2{background:#eaf1ff;color:#3768c5}
+.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.decision{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff}
+.decision h3{font-size:13px}.decision p{font-size:10px;color:var(--muted);margin:0 0 10px}.decision .ask{color:#244f9a;background:#edf3ff;border-radius:9px;padding:9px;font-size:10px;font-weight:700}
+.footer-nav{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 30px;color:#8592a7;font-size:10px}
+.nav-btn{border:1px solid #dce4ef;background:#fff;color:#355071;border-radius:11px;padding:10px 15px;font-weight:800;font-size:11px;box-shadow:0 3px 12px rgba(30,50,80,.05)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.footer-note{font-size:9px;color:#96a1b3;margin-top:18px}
+.disclaimer{border:1px dashed #d4dce8;background:#f9fbfd;color:#67758c;padding:12px 14px;border-radius:12px;font-size:10px;margin-top:14px}
+kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef;border-radius:5px;padding:3px 5px;color:#63718a}
+@media(max-width:1050px){.layout{grid-template-columns:1fr;padding:16px}.sidebar{position:relative;top:auto;display:flex;gap:5px;max-height:none;overflow:auto;padding:0 0 8px}.side-label{display:none}.side-link{white-space:nowrap}.slide{padding:30px;min-height:auto}.hero-grid,.lot-visual{grid-template-columns:1fr}.layer-stack{grid-template-columns:1fr}.layer-arrow{transform:rotate(90deg)}.flow-row{grid-template-columns:repeat(2,1fr)}.flow-step:after{display:none}}
+@media(max-width:700px){.topbar{padding:0 13px}.brand{font-size:10px}.tool-btn{padding:7px 8px;font-size:10px}.layout{padding:12px}.slide{padding:24px 20px;border-radius:17px}.grid-3,.grid-2,.outputs,.compare-cols,.model,.decision-grid{grid-template-columns:1fr}.hero-outcomes{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.balance-scene{grid-template-columns:1fr}.transfer-arrow{transform:rotate(90deg)}.risk{grid-template-columns:40px 1fr}.risk .priority{grid-column:2;justify-self:start}.ledger-line{grid-template-columns:110px 1fr}.ledger-line .value{grid-column:2;text-align:left}.footer-nav{gap:8px}.footer-nav span{display:none}}
+@media print{
+  body{background:#fff}.topbar,.progress-wrap,.sidebar,.footer-nav{display:none!important}.layout{display:block;max-width:none;padding:0}.slide{box-shadow:none;border:0;border-radius:0;min-height:0;margin:0;padding:18mm 15mm;page-break-after:always;break-after:page;overflow:visible}.slide:last-of-type{page-break-after:auto}.slide.dark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card,.diagram,.table-wrap,.balance-box,.model-card,.risk,.decision{break-inside:avoid}.slide:after{display:none}@page{size:landscape;margin:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO DESIGN<small>ASSET LOT · INVENTORY · COSTING</small></div></div>
+  <div class="toolbar">
+    <button class="tool-btn" id="printBtn">In / Xuất PDF</button>
+    <button class="tool-btn" id="fullBtn">Toàn màn hình</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">Nội dung trình bày</div>
+    <a class="side-link active" href="#s1"><span class="num">01</span> Định hướng</a>
+    <a class="side-link" href="#s2"><span class="num">02</span> Ba mục đích</a>
+    <a class="side-link" href="#s3"><span class="num">03</span> Kiến trúc đích</a>
+    <a class="side-link" href="#s4"><span class="num">04</span> Ví dụ nguồn lô</a>
+    <a class="side-link" href="#s5"><span class="num">05</span> Vòng đời tài sản</a>
+    <a class="side-link" href="#s6"><span class="num">06</span> Đối chiếu tồn kho</a>
+    <a class="side-link" href="#s7"><span class="num">07</span> Ba lớp giá trị</a>
+    <a class="side-link" href="#s8"><span class="num">08</span> Ví dụ bán/tất toán</a>
+    <a class="side-link" href="#s9"><span class="num">09</span> Mô hình dữ liệu</a>
+    <a class="side-link" href="#s10"><span class="num">10</span> Rủi ro & kiểm soát</a>
+    <a class="side-link" href="#s11"><span class="num">11</span> Quyết định cần chốt</a>
+  </aside>
+  <main class="content" id="deck">
+    <!-- 01 -->
+    <section class="slide dark" id="s1" data-title="Định hướng">
+      <div class="slide-kicker"><span class="kicker-dot"></span> BR-01 · PORTFOLIO / TARGET CONCEPT</div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Đề xuất thiết kế nghiệp vụ & dữ liệu</div>
+          <h1>Một nguồn tài sản.<br><span style="color:#63d0c5">Ba góc nhìn</span> giá trị.</h1>
+          <p class="lead">Quản lý được tài sản đến từ Arrangement nào, đang nằm ở layer nào, có WAC bao nhiêu và giá trị ghi sổ kế toán là bao nhiêu — mà không đếm trùng tồn kho.</p>
+          <div class="pill-row">
+            <span class="pill">Phương án B · Asset Lot theo Arrangement</span>
+            <span class="pill">Vanilla = tổng tài sản gốc</span>
+            <span class="pill">Derivative = phần phân bổ sản phẩm</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="eyebrow">Luồng dữ liệu mục tiêu</div>
+          <div class="hero-equation">
+            <div class="hero-node"><div style="font-size:23px">▤</div><strong>Arrangement</strong><span>Hợp đồng nguồn</span></div>
+            <div class="arrow">→</div>
+            <div class="hero-node"><div style="font-size:23px">▦</div><strong>Asset Lot</strong><span>Lô tài sản</span></div>
+            <div class="arrow">→</div>
+            <div class="hero-node"><div style="font-size:23px">⇄</div><strong>Allocation</strong><span>Phân bổ / dịch chuyển</span></div>
+          </div>
+          <div class="hero-outcomes">
+            <div class="hero-outcome"><b>WAC Pool</b>Giá vốn quản trị</div>
+            <div class="hero-outcome"><b>Book Value</b>Giá trị ghi sổ</div>
+            <div class="hero-outcome"><b>Realized P&amp;L</b>Lãi/lỗ khi xuất</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:34px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9eb0c8;font-size:10px">
+        <span>Đối tượng trình bày: BA · Business · Finance · Dev</span>
+        <span>Ví dụ số liệu trong tài liệu là minh họa nghiệp vụ, không phải số liệu thực tế.</span>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" id="s2" data-title="Ba mục đích">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 01 / BUSINESS OUTCOME</div>
+      <div class="section-title"><div><h2>Một tài sản, ba mục đích quản lý</h2><p class="sublead">Cùng một lô trái phiếu cần phục vụ vận hành, kế toán và đo lường hiệu quả bán/tất toán. Không nên ép cả ba mục đích dùng chung một con số giá vốn.</p></div><span class="mini">Yêu cầu đã thống nhất</span></div>
+      <div class="grid-3">
+        <div class="card tint-blue">
+          <div class="icon-box">▤</div><span class="tag blue">Mục đích 01</span>
+          <h3 style="margin-top:12px">Giá vốn nội bộ</h3>
+          <div class="big">WAC Pool</div>
+          <p>Phục vụ quản lý tồn kho, vận hành, kiểm soát lượng còn lại và giá vốn bình quân của pool tài sản.</p>
+        </div>
+        <div class="card tint-violet">
+          <div class="icon-box violet">▣</div><span class="tag violet">Mục đích 02</span>
+          <h3 style="margin-top:12px">Giá trị ghi sổ kế toán</h3>
+          <div class="big">Book Value</div>
+          <p>Phản ánh giá trị tài sản được ghi nhận theo cơ sở đo lường và chính sách kế toán do Finance xác định.</p>
+        </div>
+        <div class="card tint-teal">
+          <div class="icon-box teal">↗</div><span class="tag teal">Mục đích 03</span>
+          <h3 style="margin-top:12px">Giá vốn tính lãi/lỗ</h3>
+          <div class="big">Realized P&amp;L</div>
+          <p>So sánh giá bán thuần với giá vốn xuất theo phương pháp được chọn cho báo cáo quản trị và kế toán.</p>
+        </div>
+      </div>
+      <div class="callout"><strong>Nguyên tắc thiết kế:</strong> nguồn gốc tài sản chỉ có một; nhưng có thể tồn tại nhiều phép định giá trên cùng tài sản. WAC không tự động bằng giá trị ghi sổ kế toán.</div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" id="s3" data-title="Kiến trúc đích">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 02 / TARGET ARCHITECTURE</div>
+      <h2>Kiến trúc đề xuất: tách nguồn, trạng thái và định giá</h2>
+      <p class="sublead">Giữ ba layer Portfolio hiện có làm các góc nhìn số dư; bổ sung sổ nguồn theo Lot và hai lớp định giá độc lập.</p>
+      <div class="diagram">
+        <div class="layer-stack">
+          <div class="layer"><span class="layer-no">VIEW 01</span><h3 style="color:#2e65cc">PORT_VIEW_VANILLA</h3><p>Tổng tài sản gốc theo tài khoản và mã trái phiếu. Đây là góc nhìn chính của tồn kho tài sản gốc.</p><span class="layer-key">Owned / Available</span></div>
+          <div class="layer-arrow">⇄</div>
+          <div class="layer"><span class="layer-no">VIEW 02</span><h3 style="color:#15917f">PORT_VIEW_DERIVATIVE</h3><p>Phần tài sản gốc đã phân bổ vào các sản phẩm kinh doanh như NEO-3M, NEO-9M.</p><span class="layer-key" style="color:#128a78;background:#e8f8f3">Allocated by product</span></div>
+          <div class="layer-arrow">←</div>
+          <div class="layer"><span class="layer-no">SOURCE DETAIL</span><h3 style="color:#745cc6">Arrangement / Asset Lot</h3><p>Truy vết nguồn hợp đồng mua và số lượng của từng lô đi qua các giao dịch.</p><span class="layer-key" style="color:#745cc6;background:#f0ebff">Source traceability</span></div>
+        </div>
+        <div class="outputs">
+          <div class="output"><b style="color:#2e65cc">Management WAC</b><span>Giá vốn bình quân của Cost Pool</span></div>
+          <div class="output"><b style="color:#745cc6">Accounting Valuation</b><span>Giá trị ghi sổ theo chính sách kế toán</span></div>
+          <div class="output"><b style="color:#168a79">Exit Cost / P&amp;L</b><span>Giá vốn xuất và lãi/lỗ khi bán/tất toán</span></div>
+        </div>
+      </div>
+      <div class="callout warn"><strong>Không cộng cơ học Vanilla + Derivative.</strong> Derivative là phần đã được phân bổ từ tài sản gốc. Hai view có thể phản ánh cùng một tài sản ở hai góc nhìn khác nhau; tổng sở hữu phải loại trừ phần trùng.</div>
+      <p class="footer-note">Đối chiếu code Dev cung cấp: Arrangement hiện không phải cơ chế chính chống phân bổ trùng cho tài khoản kho tổ chức; chống vượt số lượng đang dựa trên Available/Hold ở Vanilla hoặc Derivative. <em>Chi tiết trong phần kiểm soát.</em></p>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" id="s4" data-title="Ví dụ nguồn lô">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 03 / SOURCE LOT EXAMPLE</div>
+      <h2>Ví dụ: 800 trái phiếu đến từ 3 Arrangement</h2>
+      <p class="sublead">Mỗi Arrangement tạo ra một nguồn Lot. Hệ thống giữ cả khối lượng và giá mua gốc để có thể truy vết sau này.</p>
+      <div class="lot-visual">
+        <div>
+          <div class="lot-bars">
+            <div class="lot-bar-row"><strong>HD001</strong><div class="lot-bar"><div class="lot-fill" style="width:20%;background:#3478f6"></div></div><span>100 · giá 98</span></div>
+            <div class="lot-bar-row"><strong>HD002</strong><div class="lot-bar"><div class="lot-fill" style="width:40%;background:#16a6a0"></div></div><span>200 · giá 101</span></div>
+            <div class="lot-bar-row"><strong>HD003</strong><div class="lot-bar"><div class="lot-fill" style="width:100%;background:#8065d8"></div></div><span>500 · giá 103</span></div>
+          </div>
+          <div class="legend"><span><i class="swatch" style="background:#3478f6"></i>LOT001 · HD001</span><span><i class="swatch" style="background:#16a6a0"></i>LOT002 · HD002</span><span><i class="swatch" style="background:#8065d8"></i>LOT003 · HD003</span></div>
+        </div>
+        <div class="lot-stats">
+          <div class="eyebrow">Pool ban đầu</div>
+          <div style="font-size:38px;font-weight:900;letter-spacing:-.05em;margin:4px 0">800 <span style="font-size:13px;color:#7b899f;font-weight:700">trái phiếu</span></div>
+          <div class="stat-line"><span>Tổng giá trị mua</span><b>81.500</b></div>
+          <div class="stat-line"><span>Giá vốn bình quân Pool</span><b style="color:#2e65cc">101,875</b></div>
+          <div class="stat-line"><span>Số Arrangement nguồn</span><b>3</b></div>
+          <div class="stat-line"><span>Số Asset Lot</span><b>3</b></div>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead><tr><th>Asset Lot</th><th>Arrangement nguồn</th><th class="num">Khối lượng ban đầu</th><th class="num">Giá mua</th><th class="num">Giá trị mua</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LOT001</strong></td><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
+            <tr><td><strong>LOT002</strong></td><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td></tr>
+            <tr><td><strong>LOT003</strong></td><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr>
+            <tr class="total-row"><td colspan="2">Tổng Pool</td><td class="num">800</td><td class="num">—</td><td class="num">81.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="diagram" style="margin-top:18px">
+        <div class="eyebrow">Minh họa MAKE 300 vào NEO-9M từ các Lot nguồn</div>
+        <div class="grid-2" style="margin-top:10px">
+          <div class="card tint-teal" style="border:0">
+            <span class="tag teal">Derivative · NEO-9M</span>
+            <div class="big">300</div>
+            <div class="stat-line"><span>LOT001 · HD001</span><b>100</b></div>
+            <div class="stat-line"><span>LOT002 · HD002</span><b>200</b></div>
+            <div class="stat-line"><span>Giá trị mua gốc truy vết</span><b>30.000</b></div>
+            <div class="stat-line"><span>Giá gốc bình quân của phần Lot</span><b>100</b></div>
+          </div>
+          <div class="card tint-blue" style="border:0">
+            <span class="tag blue">Vanilla · Chưa phân bổ</span>
+            <div class="big">500</div>
+            <div class="stat-line"><span>LOT003 · HD003</span><b>500</b></div>
+            <div class="stat-line"><span>Giá trị mua gốc còn tại Lot</span><b>51.500</b></div>
+            <div class="stat-line"><span>Pool tổng sở hữu</span><b>800</b></div>
+            <div class="stat-line"><span>WAC toàn Pool</span><b>101,875</b></div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px"><strong>MAKE là phân bổ nội bộ:</strong> 300 đơn vị được chuyển góc nhìn sang Derivative, không tạo thêm 300 đơn vị tài sản. Giá mua gốc được truy vết theo Lot; WAC của toàn Pool vẫn tính trên tổng 800 đơn vị sở hữu.</div>
+      </div>
+      <div class="callout"><strong>Thiết kế Lot:</strong> nếu một Arrangement có nhiều lần nhận hoặc nhiều mức giá, cần tách các lần nhận thành các Lot/portion riêng. Arrangement giữ hợp đồng nguồn; Lot giữ khối lượng và giá mua của từng lần hình thành tài sản.</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" id="s5" data-title="Vòng đời tài sản">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 04 / ASSET LIFECYCLE</div>
+      <h2>Phân bổ ở từng bước tác động thế nào?</h2>
+      <p class="sublead">Ví dụ vận hành từ review của Dev: kho có 1.000 trái phiếu, MAKE 600 vào NEO-9M, khách hàng A Confirm 400. Minh họa dưới đây theo mode khác VANILLA.</p>
+      <div class="flow-row">
+        <div class="flow-step"><span class="step-no">01 · RECEIVE</span><h3>Nhận mua</h3><p>Tạo Lot, tăng số lượng sở hữu và ghi nhận giá mua nguồn.</p></div>
+        <div class="flow-step"><span class="step-no">02 · MAKE</span><h3>Phân bổ sản phẩm</h3><p>Vanilla Available 1.000 → 400; Hold 0 → 600. Derivative 9M ghi nhận 600.</p></div>
+        <div class="flow-step"><span class="step-no">03 · CONFIRM</span><h3>Giữ chỗ</h3><p>Derivative Available 600 → 200; Hold 0 → 400.</p></div>
+        <div class="flow-step"><span class="step-no">04 · PAY</span><h3>Chờ giao</h3><p>Hold 400 → 0; Wait Delivery tăng 400 theo balance matrix.</p></div>
+        <div class="flow-step"><span class="step-no">05 · DELIVERY</span><h3>Giao tài sản</h3><p>Giảm lượng sở hữu khi đủ điều kiện ghi giảm theo chính sách chuyển quyền sở hữu.</p></div>
+      </div>
+      <div style="margin-top:22px" class="balance-scene">
+        <div class="balance-box">
+          <span class="tag blue">Sau MAKE 600</span>
+          <h3>Vanilla · tài sản gốc</h3>
+          <div class="balance-value">1.000</div>
+          <div class="bar-track"><div class="bar-a" style="width:40%"></div><div class="bar-b" style="width:60%"></div></div>
+          <div class="small-row"><span><i class="swatch" style="background:#3478f6"></i> Available: 400</span><b>40%</b></div>
+          <div class="small-row"><span><i class="swatch" style="background:#f4b544"></i> Hold: 600</span><b>60%</b></div>
+        </div>
+        <div class="transfer-arrow">⇄</div>
+        <div class="balance-box">
+          <span class="tag teal">Sau Confirm 400</span>
+          <h3>Derivative · NEO-9M</h3>
+          <div class="balance-value">600</div>
+          <div class="bar-track"><div class="bar-c" style="width:33.333%"></div><div class="bar-b" style="width:66.667%"></div></div>
+          <div class="small-row"><span><i class="swatch" style="background:#16a6a0"></i> Available: 200</span><b>33%</b></div>
+          <div class="small-row"><span><i class="swatch" style="background:#f4b544"></i> Hold: 400</span><b>67%</b></div>
+        </div>
+      </div>
+      <div class="callout warn"><strong>Pay không phải lần giữ chỗ thứ hai.</strong> Nếu Confirm đã giảm Available và tăng Hold thành công, Pay chỉ chuyển Hold sang Wait Delivery. Vì vậy khách B chỉ có thể Confirm phần Available còn lại. Nhưng phải bảo đảm các action cập nhật đúng cùng tài khoản/layer và được khóa đồng bộ.</div>
+      <div class="disclaimer"><strong>Mode Confirm:</strong> Dev xác nhận `portfolio.confirm.mode=VANILLA` thì kiểm tra/giữ ở Vanilla; mode khác VANILLA thì kiểm tra/giữ ở Derivative. Chưa có xác nhận cấu hình thực tế đang chạy ở UAT/PROD. PAY/DELIVERY được diễn giải thêm từ balance matrix Excel.</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" id="s6" data-title="Đối chiếu tồn kho">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 05 / INVENTORY RECONCILIATION</div>
+      <h2>Đếm tài sản một lần, theo dõi ở nhiều góc nhìn</h2>
+      <p class="sublead">Vanilla là tổng tài sản gốc. Derivative cho biết phần đã được phân bổ vào sản phẩm. Arrangement/Lot cho biết phần đó đến từ đâu. Không cộng ba view với nhau.</p>
+      <div class="diagram">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">
+          <div class="card tint-blue" style="border:0">
+            <span class="tag blue">Vanilla · Owned</span><div class="big">1.000</div><p>Tổng tài sản gốc trong ví dụ</p>
+          </div>
+          <div class="card tint-teal" style="border:0">
+            <span class="tag teal">Phân rã theo trạng thái</span>
+            <div style="font-size:15px;font-weight:900;margin:8px 0">400 chưa phân bổ + 600 đã phân bổ</div>
+            <p>600 được thể hiện chi tiết ở Derivative; không phải 600 tài sản mới.</p>
+          </div>
+        </div>
+        <div style="text-align:center;color:#8a9bb1;font-size:20px;margin:10px">↓</div>
+        <div class="grid-3">
+          <div class="output"><b>Unallocated</b><span>Phần còn ở Vanilla</span><strong style="display:block;font-size:22px;margin-top:7px;color:#2e65cc">400</strong></div>
+          <div class="output"><b>Allocated · NEO-9M</b><span>Phần chi tiết ở Derivative</span><strong style="display:block;font-size:22px;margin-top:7px;color:#168a79">600</strong></div>
+          <div class="output"><b>Owned total</b><span>Đếm một lần</span><strong style="display:block;font-size:22px;margin-top:7px">1.000</strong></div>
+        </div>
+      </div>
+      <div class="formula" style="margin-top:18px">Owned Quantity = Unallocated Quantity + Allocated Quantity + Other owned quantities</div>
+      <div class="grid-2" style="margin-top:15px">
+        <div class="card"><h3>Đối chiếu nguồn Lot</h3><p>Σ số dư Lot còn lại trên tất cả vị trí/trạng thái phải khớp với tồn kho tài sản gốc, sau khi xử lý đúng các trạng thái ảo, đang đi đường và các khoản điều chỉnh.</p></div>
+        <div class="card"><h3>Đối chiếu Derivative</h3><p>Tổng Lot được phân bổ vào từng sản phẩm phải giải thích được số dư phân bổ của Derivative theo cùng tài khoản, mã tài sản và ngày hiệu lực.</p></div>
+      </div>
+      <div class="callout danger"><strong>Không dùng công thức Vanilla + Derivative = Tổng tồn.</strong> Nếu cộng số dư của hai layer có thể đếm trùng phần đã MAKE.</div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" id="s7" data-title="Ba lớp giá trị">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 06 / THREE VALUATION LENSES</div>
+      <h2>Ba con số giá trị phải được quản lý riêng</h2>
+      <p class="sublead">Vẫn liên kết cùng Asset Lot và lịch sử giao dịch, nhưng không dùng chung một công thức hoặc một trường dữ liệu để đại diện cả ba mục đích.</p>
+      <div class="grid-3">
+        <div class="card tint-blue"><span class="tag blue">Lớp A</span><h3 style="margin-top:12px">Giá vốn quản trị · WAC</h3><div class="big">101,875</div><p>Giá vốn bình quân của pool. Dùng quản lý tồn kho và tính hiệu quả vận hành.</p><div class="formula" style="margin-top:13px;font-size:10px">Pool value ÷ Pool quantity</div></div>
+        <div class="card tint-violet"><span class="tag violet">Lớp B</span><h3 style="margin-top:12px">Giá trị ghi sổ · Book Value</h3><div class="big">Theo Finance</div><p>Giá trị ghi sổ theo cơ sở đo lường kế toán, ngày báo cáo và các điều chỉnh áp dụng.</p><div class="formula" style="margin-top:13px;font-size:10px">Carrying amount tại ngày định giá</div></div>
+        <div class="card tint-teal"><span class="tag teal">Lớp C</span><h3 style="margin-top:12px">Giá vốn xuất · Exit Cost</h3><div class="big">Theo rule</div><p>Giá vốn dùng để tính lãi/lỗ khi bán hoặc tất toán, lấy theo phương pháp được duyệt.</p><div class="formula" style="margin-top:13px;font-size:10px">Proceeds − Cost derecognized</div></div>
+      </div>
+      <div class="diagram" style="margin-top:18px">
+        <div class="eyebrow">Cùng một Lot, ba câu hỏi</div>
+        <div class="ledger-line"><div class="label"><span class="ledger-icon">⌕</span>Nguồn gốc</div><div class="desc">Lô này được mua từ HD001, khối lượng ban đầu 100.</div><div class="value">100 @ 98</div></div>
+        <div class="ledger-line"><div class="label"><span class="ledger-icon">∑</span>Quản trị</div><div class="desc">Pool chứa 800 đơn vị, tổng vốn quản trị 81.500.</div><div class="value">WAC 101,875</div></div>
+        <div class="ledger-line"><div class="label"><span class="ledger-icon">▣</span>Kế toán</div><div class="desc">Lấy Carrying Amount từ sổ định giá kế toán tại ngày ghi giảm.</div><div class="value">Finance rule</div></div>
+      </div>
+      <div class="callout warn"><strong>Finance cần xác nhận:</strong> cơ sở đo lường kế toán, thời điểm ghi nhận/ghi giảm, cách xử lý lãi dồn tích, chiết khấu/phụ trội, dự phòng hoặc điều chỉnh giá trị nếu áp dụng. Không suy ra các quy tắc này từ WAC nội bộ.</div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" id="s8" data-title="Ví dụ bán/tất toán">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 07 / DISPOSAL & P&amp;L EXAMPLE</div>
+      <h2>Ví dụ bán 100 trái phiếu: ba góc nhìn giá vốn</h2>
+      <p class="sublead">Giả định bán 100 trái phiếu, doanh thu thuần 10.800; giao dịch được phân bổ nguồn từ LOT001 (HD001). Đây là ví dụ minh họa để thấy ba kết quả không nhất thiết bằng nhau.</p>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="card"><span class="eyebrow">Số lượng bán</span><div class="big">100</div><p>Toàn bộ lấy từ LOT001 / HD001</p></div>
+        <div class="card"><span class="eyebrow">Doanh thu thuần</span><div class="big">10.800</div><p>Giả định giá bán thuần 108/đơn vị</p></div>
+        <div class="card"><span class="eyebrow">WAC Pool trước bán</span><div class="big">101,875</div><p>Pool 800 đơn vị, giá trị 81.500</p></div>
+      </div>
+      <div class="compare-cols">
+        <div class="compare wac"><div class="compare-name">A · Giá vốn WAC quản trị</div><div class="compare-number">10.187,50</div><p>100 × 101,875. Lãi quản trị = 10.800 − 10.187,50 = <strong>612,50</strong>.</p></div>
+        <div class="compare lot"><div class="compare-name">B · Giá mua gốc theo Lot</div><div class="compare-number">9.800</div><p>100 × 98 từ HD001. Chênh lệch so với WAC là 387,50; đây là góc nhìn nguồn, không mặc nhiên là giá vốn kế toán.</p></div>
+        <div class="compare book"><div class="compare-name">C · Giá trị ghi sổ kế toán</div><div class="compare-number">Finance</div><p>Lấy giá trị ghi sổ của 100 đơn vị tại thời điểm ghi giảm. Lãi/lỗ kế toán = 10.800 − Carrying Amount được ghi giảm.</p></div>
+      </div>
+      <div class="diagram" style="margin-top:17px">
+        <div class="eyebrow">Đầu ra báo cáo sau giao dịch</div>
+        <div class="ledger-line"><div class="label">Origin trace</div><div class="desc">Arrangement HD001 · LOT001 · Volume 100</div><div class="value">100 units</div></div>
+        <div class="ledger-line"><div class="label">Management</div><div class="desc">Giá vốn WAC và lãi/lỗ theo Pool</div><div class="value" style="color:#2e65cc">612,50 P&amp;L</div></div>
+        <div class="ledger-line"><div class="label">Accounting</div><div class="desc">Giá trị ghi sổ được ghi giảm và P&amp;L kế toán</div><div class="value" style="color:#745cc6">Theo sổ kế toán</div></div>
+      </div>
+      <div class="callout"><strong>Ý nghĩa:</strong> vẫn giữ được “đã bán tài sản từ hợp đồng nào”, đồng thời báo cáo WAC cho quản trị và lấy đúng carrying amount cho kế toán. Ba con số có thể khác nhau mà không phải lỗi hệ thống.</div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" id="s9" data-title="Mô hình dữ liệu">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 08 / DATA MODEL</div>
+      <h2>Các thành phần dữ liệu cần có</h2>
+      <p class="sublead">Tên bảng dưới đây là tên logic đề xuất, chưa phải tên bảng đã tồn tại trong DB. Có thể mở rộng `PORT_VIEW_ARRANGEMENT` hoặc dùng bảng balance riêng tùy khả năng key/snapshot hiện tại.</p>
+      <div class="model">
+        <div class="model-card source"><span class="tag teal">Source registry</span><h3 style="margin-top:11px">PORT_ASSET_LOT</h3><ul><li>LOT_ID / ARRANGEMENT_ID</li><li>ACCOUNT_ID / ASSET_CODE</li><li>Original Volume</li><li>Acquisition Price / Amount</li><li>Acquisition Date</li></ul></div>
+        <div class="model-card core"><span class="tag blue">Allocation detail</span><h3 style="margin-top:11px">PORT_ASSET_ALLOCATION_DETAIL</h3><ul><li>TRANSACTION_ID</li><li>LOT_ID / ARRANGEMENT_ID</li><li>Allocated Volume</li><li>Source / Destination Layer</li><li>Status / Reversal Reference</li></ul></div>
+        <div class="model-card"><span class="tag">Movement ledger</span><h3 style="margin-top:11px">PORT_ASSET_LOT_MOVEMENT</h3><ul><li>Action / Applied Date</li><li>Volume Delta</li><li>Account / Product</li><li>Before / After State</li><li>Idempotency / Revert Link</li></ul></div>
+        <div class="model-card value"><span class="tag violet">Management value</span><h3 style="margin-top:11px">PORT_ASSET_POOL_WAC</h3><ul><li>Pool Key</li><li>Owned Quantity</li><li>Management Cost Value</li><li>WAC Unit Cost</li><li>Applied Date / Version</li></ul></div>
+        <div class="model-card value"><span class="tag violet">Accounting value</span><h3 style="margin-top:11px">PORT_ASSET_ACCOUNTING_VALUATION</h3><ul><li>Asset / Lot / Pool Reference</li><li>Accounting Basis</li><li>Carrying Amount</li><li>Valuation Adjustments</li><li>Valuation Date</li></ul></div>
+        <div class="model-card"><span class="tag">Existing balance views</span><h3 style="margin-top:11px">PORT_VIEW_*</h3><ul><li>VANILLA: tài sản gốc</li><li>DERIVATIVE: phân bổ sản phẩm</li><li>ARRANGEMENT: chi tiết nguồn</li><li>HISTORY: biến động / snapshot</li><li>Không cộng trùng giữa view</li></ul></div>
+      </div>
+      <div class="callout warn"><strong>Kiểm tra khả năng tái sử dụng trước khi tạo bảng mới:</strong> Dev cần rà soát ngữ nghĩa `ARRANGEMENT_RELATION`, `PORT_ARRANGEMENT_HISTORY`, `PORT_VIEW_HISTORY` và key hiện tại của `PORT_VIEW_ARRANGEMENT`. Chưa nên mặc định các bảng này đã đáp ứng đầy đủ phân bổ theo Lot.</div>
+      <div class="disclaimer">Pool key đề xuất để Finance/Business chốt: Legal Entity + Account/Warehouse + Instrument + Vanilla Code + Asset Code + Currency. Có thể cần tách/gộp theo chính sách quản trị thực tế.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" id="s10" data-title="Rủi ro & kiểm soát">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 09 / CONTROL & IMPLEMENTATION</div>
+      <h2>Điều kiện để số dư tổng và chi tiết Lot luôn khớp</h2>
+      <p class="sublead">Bổ sung Asset Lot mà không xử lý đồng thời tính đồng bộ giao dịch thì vẫn có nguy cơ phân bổ trùng hoặc lệch số dư.</p>
+      <div class="risk-list">
+        <div class="risk"><div class="risk-no">P0</div><div><strong>Redis lock key có thể khác nhau giữa MAKE và CONFIRM</strong><p>Dev phát hiện CONFIRM có thể tạo lock khi ACCOUNT_ID = null do resolve account sau khi lấy lock. Cần resolve account trước khi tạo lock; các action phải dùng chung key theo account + instrument + vanilla.</p></div><span class="priority">Ưu tiên cao nhất</span></div>
+        <div class="risk"><div class="risk-no">P1</div><div><strong>Thiếu bảo vệ đồng thời ở database</strong><p>Review không tìm thấy SELECT FOR UPDATE, @Version hoặc Atomic Update có điều kiện Available. Cần cơ chế DB-level lock/version/conditional update và retry phù hợp.</p></div><span class="priority p1">DB safeguard</span></div>
+        <div class="risk"><div class="risk-no">P1</div><div><strong>Aggregate và Lot detail phải cập nhật nhất quán</strong><p>Giữ chỗ số dư tổng và phân bổ Lot cần cùng một đơn vị xử lý nhất quán; cần idempotency, chống duplicate và khả năng revert chính xác.</p></div><span class="priority p1">Data integrity</span></div>
+        <div class="risk"><div class="risk-no">P2</div><div><strong>Multi transaction hiện dùng compensating transaction</strong><p>Review ghi nhận từng giao dịch con có REQUIRES_NEW và revert khi lỗi; đây không phải một transaction atomic cho toàn batch. Cần kiểm tra trường hợp giao dịch khác xen vào trước compensation.</p></div><span class="priority p2">Batch control</span></div>
+      </div>
+      <div class="callout danger"><strong>Giới hạn bằng chứng:</strong> đây là rủi ro được suy ra từ source review do Dev cung cấp, chưa phải kết quả concurrency test. Dev cũng chưa xác nhận cấu hình Confirm Mode đang chạy ở UAT/PROD.</div>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card"><span class="tag blue">Gate 0</span><h3 style="margin-top:10px">Chốt rule</h3><p>Finance chốt WAC, cơ sở kế toán, thời điểm ghi nhận/ghi giảm và pool key.</p></div>
+        <div class="card"><span class="tag teal">Gate 1</span><h3 style="margin-top:10px">Làm nguồn Lot</h3><p>Nhận mua, tạo Lot, allocation detail và movement ledger; đối chiếu Vanilla/Derivative.</p></div>
+        <div class="card"><span class="tag violet">Gate 2</span><h3 style="margin-top:10px">Làm định giá</h3><p>WAC Pool, accounting valuation, exit cost và báo cáo P&amp;L song song.</p></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" id="s11" data-title="Quyết định cần chốt">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 10 / DECISIONS TO CLOSE</div>
+      <h2>Những quyết định cần chốt trước khi viết đặc tả</h2>
+      <p class="sublead">Phần thiết kế đã có thể xác định hướng dữ liệu. Các nội dung dưới đây cần Finance, Business và Dev xác nhận để đóng rule và acceptance criteria.</p>
+      <div class="decision-grid">
+        <div class="decision"><span class="tag violet">Finance</span><h3 style="margin-top:11px">Cơ sở giá trị ghi sổ</h3><p>Chính sách đo lường tài sản tài chính và cách tính carrying amount theo ngày.</p><div class="ask">Cần chốt: giá trị ghi sổ được hình thành và cập nhật theo rule nào?</div></div>
+        <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">WAC Pool</h3><p>Phạm vi pool, phương pháp WAC liên tục hay định kỳ, xử lý phí và điều chỉnh.</p><div class="ask">Cần chốt: WAC theo kho + mã Vanilla + Asset hay phạm vi khác?</div></div>
+        <div class="decision"><span class="tag teal">Business</span><h3 style="margin-top:11px">Chọn Lot khi phân bổ</h3><p>MAKE/DELIVERY lấy nguồn theo FIFO, chỉ định Lot, tỷ lệ hoặc rule khác.</p><div class="ask">Cần chốt: ai/quy tắc nào quyết định nguồn Lot được sử dụng?</div></div>
+        <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">Giá vốn lãi/lỗ</h3><p>Báo cáo quản trị dùng WAC hay Lot-specific; báo cáo kế toán dùng carrying amount được ghi giảm.</p><div class="ask">Cần chốt: hai báo cáo P&amp;L dùng hai phương pháp riêng có được không?</div></div>
+        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Khả năng tái sử dụng DB</h3><p>Rà soát Arrangement Relation, History và key của View Arrangement hiện tại.</p><div class="ask">Cần chốt: mở rộng bảng hiện tại hay tạo Asset Lot / Allocation Detail?</div></div>
+        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Confirm Mode & concurrency</h3><p>Xác nhận cấu hình UAT/PROD, sửa lock key và bảo vệ cập nhật DB.</p><div class="ask">Cần chốt: cùng một số dư có được serialize giữa MAKE, CONFIRM, PAY, DELIVERY?</div></div>
+      </div>
+      <div class="card tint-blue" style="margin-top:20px;border:0">
+        <div class="eyebrow">Đề xuất kết luận để trình bày</div>
+        <h3 style="font-size:20px;line-height:1.35;margin:8px 0">Giữ Vanilla làm tổng tài sản gốc; dùng Derivative để theo dõi phần phân bổ; bổ sung nguồn Asset Lot theo Arrangement; tách WAC quản trị, giá trị ghi sổ và giá vốn tính lãi/lỗ thành các lớp định giá riêng.</h3>
+        <p>Đây là mô hình đáp ứng đồng thời truy vết nguồn lô, báo cáo WAC cấp Pool và đối chiếu với kế toán — với điều kiện chốt rõ phương pháp định giá và kiểm soát tính đồng bộ số dư.</p>
+      </div>
+      <div class="footer-note">Tài liệu được dựng từ thông tin nghiệp vụ đã trao đổi, balance matrix Excel và nội dung Dev source review do người dùng cung cấp. Các tên bảng Asset Lot/WAC/Valuation là đề xuất logic, chưa khẳng định đã tồn tại trong source/DB.</div>
+    </section>
+
+    <div class="footer-nav">
+      <button class="nav-btn" id="prevBtn">← Phần trước</button>
+      <span id="counter">01 / 11 · Định hướng</span>
+      <button class="nav-btn" id="nextBtn">Phần tiếp theo →</button>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const links=[...document.querySelectorAll('.side-link')];
+  const progress=document.getElementById('progress');
+  const counter=document.getElementById('counter');
+  const prev=document.getElementById('prevBtn');
+  const next=document.getElementById('nextBtn');
+  let current=0;
+  function setCurrent(i){
+    current=Math.max(0,Math.min(slides.length-1,i));
+    links.forEach((a,n)=>a.classList.toggle('active',n===current));
+    progress.style.width=((current+1)/slides.length*100)+'%';
+    counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+' · '+slides[current].dataset.title;
+    prev.disabled=current===0; next.disabled=current===slides.length-1;
+  }
+  function go(i){slides[Math.max(0,Math.min(slides.length-1,i))].scrollIntoView({behavior:'smooth',block:'start'});setCurrent(i);}
+  prev.addEventListener('click',()=>go(current-1));
+  next.addEventListener('click',()=>go(current+1));
+  links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(i)}));
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+  document.getElementById('fullBtn').addEventListener('click',async()=>{
+    try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}
+    catch(e){alert('Trình duyệt không hỗ trợ chế độ toàn màn hình. Bạn vẫn có thể trình bày bằng cách cuộn từng phần.')}
+  });
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(current+1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}
+  });
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(visible){const i=slides.indexOf(visible.target);if(i>=0)setCurrent(i)}
+  },{threshold:[.25,.45,.65]});
+  slides.forEach(s=>observer.observe(s));
+  setCurrent(0);
+})();
+</script>
+</body>
+</html>
