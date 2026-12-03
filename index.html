@@ -169,7 +169,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <a class="side-link active" href="#s1"><span class="num">01</span> Định hướng</a>
     <a class="side-link" href="#s2"><span class="num">02</span> Ba mục đích</a>
     <a class="side-link" href="#s3"><span class="num">03</span> Kiến trúc đích</a>
-    <a class="side-link" href="#s4"><span class="num">04</span> Ví dụ nguồn lô</a>
+    <a class="side-link" href="#s4"><span class="num">04</span> Arrangement vs Asset Lot</a>
     <a class="side-link" href="#s5"><span class="num">05</span> Vòng đời tài sản</a>
     <a class="side-link" href="#s6"><span class="num">06</span> Đối chiếu tồn kho</a>
     <a class="side-link" href="#s7"><span class="num">07</span> Ba lớp giá trị</a>
@@ -270,62 +270,193 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     </section>
 
     <!-- 04 -->
-    <section class="slide" id="s4" data-title="Ví dụ nguồn lô">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 03 / SOURCE LOT EXAMPLE</div>
-      <h2>Ví dụ: 800 trái phiếu đến từ 3 Arrangement</h2>
-      <p class="sublead">Mỗi Arrangement tạo ra một nguồn Lot. Hệ thống giữ cả khối lượng và giá mua gốc để có thể truy vết sau này.</p>
-      <div class="lot-visual">
-        <div>
-          <div class="lot-bars">
-            <div class="lot-bar-row"><strong>HD001</strong><div class="lot-bar"><div class="lot-fill" style="width:20%;background:#3478f6"></div></div><span>100 · giá 98</span></div>
-            <div class="lot-bar-row"><strong>HD002</strong><div class="lot-bar"><div class="lot-fill" style="width:40%;background:#16a6a0"></div></div><span>200 · giá 101</span></div>
-            <div class="lot-bar-row"><strong>HD003</strong><div class="lot-bar"><div class="lot-fill" style="width:100%;background:#8065d8"></div></div><span>500 · giá 103</span></div>
-          </div>
-          <div class="legend"><span><i class="swatch" style="background:#3478f6"></i>LOT001 · HD001</span><span><i class="swatch" style="background:#16a6a0"></i>LOT002 · HD002</span><span><i class="swatch" style="background:#8065d8"></i>LOT003 · HD003</span></div>
+    <section class="slide" id="s4" data-title="Arrangement vs Asset Lot">
+      <div class="slide-kicker"><span class="kicker-dot"></span> 03 / ARRANGEMENT ≠ ASSET LOT</div>
+      <h2>Arrangement là hợp đồng. Asset Lot là lô tài sản thực nhận.</h2>
+      <p class="sublead">Ví dụ cũ có 3 Arrangement tương ứng 3 Lot nên chưa thể hiện được sự khác biệt. Ví dụ mới dùng 2 hợp đồng nhưng phát sinh 3 lần nhận tài sản, trong đó HD001 tạo ra 2 Lot có giá mua khác nhau.</p>
+
+      <div class="grid-2">
+        <div class="card tint-amber" style="border:0">
+          <span class="tag amber">Arrangement · Contract</span>
+          <div class="big" style="color:#a66d0e">HD001</div>
+          <h3>Hợp đồng mua 300 TP VKS2210</h3>
+          <p>Một định danh hợp đồng thương mại/pháp lý. Giữ thông tin đối tác, điều khoản, khối lượng cam kết và ngày hợp đồng.</p>
+          <div class="stat-line"><span>Khối lượng hợp đồng</span><b>300</b></div>
+          <div class="stat-line"><span>Số lần nhận trong ví dụ</span><b>2 lần</b></div>
+          <div class="stat-line"><span>Số Asset Lot phát sinh</span><b>2 Lot</b></div>
         </div>
-        <div class="lot-stats">
-          <div class="eyebrow">Pool ban đầu</div>
-          <div style="font-size:38px;font-weight:900;letter-spacing:-.05em;margin:4px 0">800 <span style="font-size:13px;color:#7b899f;font-weight:700">trái phiếu</span></div>
-          <div class="stat-line"><span>Tổng giá trị mua</span><b>81.500</b></div>
-          <div class="stat-line"><span>Giá vốn bình quân Pool</span><b style="color:#2e65cc">101,875</b></div>
-          <div class="stat-line"><span>Số Arrangement nguồn</span><b>3</b></div>
-          <div class="stat-line"><span>Số Asset Lot</span><b>3</b></div>
+        <div class="card tint-violet" style="border:0">
+          <span class="tag violet">Asset Lot · Receipt / Cost Batch</span>
+          <div class="big" style="color:#745cc6">LOT001 + LOT002</div>
+          <h3>Hai lô tài sản được ghi nhận riêng</h3>
+          <p>Mỗi Lot là một phần tài sản đã nhận/ghi nhận, có cùng bộ thuộc tính nguồn và cơ sở giá vốn trong chính Lot đó.</p>
+          <div class="stat-line"><span>LOT001</span><b>100 × 98</b></div>
+          <div class="stat-line"><span>LOT002</span><b>200 × 99</b></div>
+          <div class="stat-line"><span>Tổng giá trị nguồn HD001</span><b>29.600</b></div>
         </div>
       </div>
-      <div class="table-wrap" style="margin-top:22px">
+
+      <div class="diagram" style="margin-top:18px">
+        <div class="section-title">
+          <div><div class="eyebrow">Quan hệ dữ liệu</div><h3 style="margin:4px 0 0">Một Arrangement có thể tạo nhiều Asset Lot</h3></div>
+          <span class="tag teal">1 : N</span>
+        </div>
+        <div class="grid-2">
+          <div style="display:grid;gap:9px">
+            <div class="card tint-amber" style="border:0;padding:13px">
+              <b>HD001 · Hợp đồng 300 VKS2210</b>
+              <div class="small-row"><span>Đợt nhận 1 · 04/11</span><b>100 @ 98</b></div>
+              <div style="height:6px;background:#f3dfb9;border-radius:99px;overflow:hidden"><div style="height:100%;width:33.333%;background:#c28b32;border-radius:99px"></div></div>
+              <div class="small-row"><span>Đợt nhận 2 · 10/11</span><b>200 @ 99</b></div>
+              <div style="height:6px;background:#f3dfb9;border-radius:99px;overflow:hidden"><div style="height:100%;width:66.667%;background:#c28b32;border-radius:99px"></div></div>
+            </div>
+            <div class="card tint-blue" style="border:0;padding:13px">
+              <b>HD002 · Hợp đồng 200 VKS2210</b>
+              <div class="small-row"><span>Đợt nhận 1 · 12/11</span><b>200 @ 101</b></div>
+              <div style="height:6px;background:#d9e5ff;border-radius:99px;overflow:hidden"><div style="height:100%;width:100%;background:#3478f6;border-radius:99px"></div></div>
+            </div>
+          </div>
+          <div style="display:grid;align-content:center;gap:9px">
+            <div class="card tint-violet" style="border:0;padding:12px">
+              <span class="tag violet">LOT001</span>
+              <b>100 TP · giá nguồn 98</b>
+              <p>Source Arrangement: HD001</p>
+            </div>
+            <div class="card tint-violet" style="border:0;padding:12px">
+              <span class="tag violet">LOT002</span>
+              <b>200 TP · giá nguồn 99</b>
+              <p>Source Arrangement: HD001</p>
+            </div>
+            <div class="card tint-teal" style="border:0;padding:12px">
+              <span class="tag teal">LOT003</span>
+              <b>200 TP · giá nguồn 101</b>
+              <p>Source Arrangement: HD002</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px"><strong>Kết quả:</strong> 2 Arrangement → 3 Asset Lot. HD001 vẫn là một hợp đồng duy nhất; LOT001 và LOT002 là hai lần nhận/khớp có giá mua khác nhau. Đây là khác biệt quan trọng nhất giữa hai khái niệm.</div>
+      </div>
+
+      <div class="section-title" style="margin-top:24px">
+        <div><div class="eyebrow">Trạng thái ban đầu · Before movement</div><h3 style="margin:4px 0 0">Sau khi đã nhận đủ 500 trái phiếu, trước MAKE</h3></div>
+        <span class="tag blue">Vanilla · Available</span>
+      </div>
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Asset Lot</th><th>Arrangement nguồn</th><th class="num">Khối lượng ban đầu</th><th class="num">Giá mua</th><th class="num">Giá trị mua</th></tr></thead>
+          <thead><tr><th>Asset Lot</th><th>Arrangement nguồn</th><th>Ngày nhận</th><th class="num">Qty</th><th class="num">Giá mua</th><th class="num">Giá trị nguồn</th><th>Vị trí ban đầu</th></tr></thead>
           <tbody>
-            <tr><td><strong>LOT001</strong></td><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
-            <tr><td><strong>LOT002</strong></td><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td></tr>
-            <tr><td><strong>LOT003</strong></td><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr>
-            <tr class="total-row"><td colspan="2">Tổng Pool</td><td class="num">800</td><td class="num">—</td><td class="num">81.500</td></tr>
+            <tr><td><strong>LOT001</strong></td><td>HD001</td><td>04/11</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td><td>Vanilla · Available</td></tr>
+            <tr><td><strong>LOT002</strong></td><td>HD001</td><td>10/11</td><td class="num">200</td><td class="num">99</td><td class="num">19.800</td><td>Vanilla · Available</td></tr>
+            <tr><td><strong>LOT003</strong></td><td>HD002</td><td>12/11</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td><td>Vanilla · Available</td></tr>
+            <tr class="total-row"><td colspan="3">Tổng ban đầu</td><td class="num">500</td><td class="num">—</td><td class="num">49.800</td><td>Available 500</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="diagram" style="margin-top:18px">
-        <div class="eyebrow">Minh họa MAKE 300 vào NEO-9M từ các Lot nguồn</div>
-        <div class="grid-2" style="margin-top:10px">
-          <div class="card tint-teal" style="border:0">
-            <span class="tag teal">Derivative · NEO-9M</span>
-            <div class="big">300</div>
-            <div class="stat-line"><span>LOT001 · HD001</span><b>100</b></div>
-            <div class="stat-line"><span>LOT002 · HD002</span><b>200</b></div>
-            <div class="stat-line"><span>Giá trị mua gốc truy vết</span><b>30.000</b></div>
-            <div class="stat-line"><span>Giá gốc bình quân của phần Lot</span><b>100</b></div>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><div class="eyebrow">Số hợp đồng</div><div class="big">2</div><p>HD001 và HD002</p></div>
+        <div class="card"><div class="eyebrow">Số Lot nguồn</div><div class="big" style="color:#745cc6">3</div><p>Mỗi Lot lưu riêng lần nhận và giá vốn nguồn</p></div>
+        <div class="card tint-blue" style="border:0"><div class="eyebrow">WAC Pool ban đầu</div><div class="big" style="color:#2e65cc">99,60</div><p>49.800 / 500 trái phiếu</p></div>
+      </div>
+
+      <div class="section-title" style="margin-top:26px">
+        <div><div class="eyebrow">Biến động 1 · MAKE</div><h3 style="margin:4px 0 0">MAKE 250 vào NEO-9M, lấy từ hai Lot</h3></div>
+        <span class="tag teal">Một transaction · Nhiều Lot</span>
+      </div>
+      <div class="diagram">
+        <div class="grid-2">
+          <div class="card tint-amber" style="border:0">
+            <span class="tag amber">MAKE001 · Allocation detail</span>
+            <div class="stat-line"><span>Nguồn LOT001 · HD001</span><b>100</b></div>
+            <div class="stat-line"><span>Nguồn LOT002 · HD001</span><b>150</b></div>
+            <div class="stat-line"><span>Tổng MAKE</span><b>250</b></div>
+            <p style="margin-top:8px">Cùng một transaction MAKE001 tham chiếu 2 Lot nguồn, không phải chỉ một Arrangement.</p>
           </div>
-          <div class="card tint-blue" style="border:0">
-            <span class="tag blue">Vanilla · Chưa phân bổ</span>
-            <div class="big">500</div>
-            <div class="stat-line"><span>LOT003 · HD003</span><b>500</b></div>
-            <div class="stat-line"><span>Giá trị mua gốc còn tại Lot</span><b>51.500</b></div>
-            <div class="stat-line"><span>Pool tổng sở hữu</span><b>800</b></div>
-            <div class="stat-line"><span>WAC toàn Pool</span><b>101,875</b></div>
+          <div class="card tint-teal" style="border:0">
+            <span class="tag teal">Đích phân bổ</span>
+            <div class="big">NEO-9M · 250</div>
+            <p>LOT001: 100 và LOT002: 150 được phân bổ vào Derivative. Không tạo Lot mới và không phát sinh tài sản mua mới.</p>
           </div>
         </div>
-        <div class="callout" style="margin-top:12px"><strong>MAKE là phân bổ nội bộ:</strong> 300 đơn vị được chuyển góc nhìn sang Derivative, không tạo thêm 300 đơn vị tài sản. Giá mua gốc được truy vết theo Lot; WAC của toàn Pool vẫn tính trên tổng 800 đơn vị sở hữu.</div>
+        <div class="eyebrow" style="margin:18px 0 8px">Sau MAKE · Lot gốc được chia thành các phần vị thế</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lot nguồn</th><th class="num">Qty gốc</th><th class="num">Vanilla chưa phân bổ</th><th class="num">Derivative 9M · Available</th><th class="num">Delivered</th><th class="num">Còn sở hữu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>LOT001 · HD001</strong></td><td class="num">100</td><td class="num">0</td><td class="num">100</td><td class="num">0</td><td class="num">100</td></tr>
+              <tr><td><strong>LOT002 · HD001</strong></td><td class="num">200</td><td class="num">50</td><td class="num">150</td><td class="num">0</td><td class="num">200</td></tr>
+              <tr><td><strong>LOT003 · HD002</strong></td><td class="num">200</td><td class="num">200</td><td class="num">0</td><td class="num">0</td><td class="num">200</td></tr>
+              <tr class="total-row"><td>Tổng</td><td class="num">500</td><td class="num">250</td><td class="num">250</td><td class="num">0</td><td class="num">500</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div class="callout"><strong>Thiết kế Lot:</strong> nếu một Arrangement có nhiều lần nhận hoặc nhiều mức giá, cần tách các lần nhận thành các Lot/portion riêng. Arrangement giữ hợp đồng nguồn; Lot giữ khối lượng và giá mua của từng lần hình thành tài sản.</div>
+
+      <div class="section-title" style="margin-top:26px">
+        <div><div class="eyebrow">Biến động 2 · CONFIRM → PAY</div><h3 style="margin:4px 0 0">KH A Confirm 180, sau đó Pay 180</h3></div>
+        <span class="tag amber">Giữ chỗ · Chờ giao</span>
+      </div>
+      <div class="flow-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="flow-step">
+          <span class="step-no">SAU MAKE</span><h3>Derivative Available 250</h3><p>LOT001: 100 · LOT002: 150</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-no">CONFIRM 180</span><h3>Available 70 · Hold 180</h3><p>Giữ LOT001: 100 và LOT002: 80. LOT002 còn Available 70.</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-no">PAY 180</span><h3>Available 70 · Wait Delivery 180</h3><p>LOT001: Wait 100 · LOT002: Wait 80. Pay chỉ chuyển Hold sang Wait Delivery.</p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:26px">
+        <div><div class="eyebrow">Biến động 3 · PARTIAL DELIVERY</div><h3 style="margin:4px 0 0">Giao thành công 120 trên 180 đang chờ giao</h3></div>
+        <span class="tag red">120 đã ra khỏi tồn sở hữu</span>
+      </div>
+      <div class="diagram">
+        <div class="small-row" style="margin-bottom:12px"><span>Quy tắc lấy nguồn trong ví dụ</span><b>LOT001 trước, sau đó LOT002</b></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lot nguồn</th><th class="num">Qty gốc</th><th class="num">Vanilla chưa phân bổ</th><th class="num">Derivative Available</th><th class="num">Wait Delivery</th><th class="num">Đã giao lũy kế</th><th class="num">Còn sở hữu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>LOT001 · HD001</strong></td><td class="num">100</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">0</td></tr>
+              <tr><td><strong>LOT002 · HD001</strong></td><td class="num">200</td><td class="num">50</td><td class="num">70</td><td class="num">60</td><td class="num">20</td><td class="num">180</td></tr>
+              <tr><td><strong>LOT003 · HD002</strong></td><td class="num">200</td><td class="num">200</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">200</td></tr>
+              <tr class="total-row"><td>Tổng</td><td class="num">500</td><td class="num">250</td><td class="num">70</td><td class="num">60</td><td class="num">120</td><td class="num">380</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card tint-blue" style="border:0">
+            <div class="eyebrow">Tồn sở hữu sau Delivery</div>
+            <div class="big" style="color:#2e65cc">380</div>
+            <p>250 chưa phân bổ ở Vanilla + 70 Derivative Available + 60 Derivative Wait Delivery.</p>
+          </div>
+          <div class="card tint-violet" style="border:0">
+            <div class="eyebrow">Đã giao ra ngoài</div>
+            <div class="big" style="color:#745cc6">120</div>
+            <p>LOT001: 100 và LOT002: 20. Lượng này không còn nằm trong tồn sở hữu sau khi đủ điều kiện ghi giảm.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:24px">
+        <div><div class="eyebrow">Đối chiếu ngược về Arrangement</div><h3 style="margin:4px 0 0">Hợp đồng vẫn giữ nguyên; số dư được tổng hợp từ các Lot</h3></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Arrangement</th><th class="num">Khối lượng đã nhận</th><th class="num">Đã giao</th><th class="num">Còn sở hữu</th><th>Chi tiết Lot</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HD001</strong></td><td class="num">300</td><td class="num">120</td><td class="num">180</td><td>LOT001: 0 còn; LOT002: 180 còn</td></tr>
+            <tr><td><strong>HD002</strong></td><td class="num">200</td><td class="num">0</td><td class="num">200</td><td>LOT003: 200 còn</td></tr>
+            <tr class="total-row"><td>Tổng</td><td class="num">500</td><td class="num">120</td><td class="num">380</td><td>2 Arrangement · 3 Lot nguồn</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="callout" style="margin-top:0"><strong>Arrangement không phải Lot:</strong> HD001 là hợp đồng mua 300. Từ hợp đồng đó, hai đợt nhận tạo ra LOT001 và LOT002. Sau MAKE/CONFIRM/PAY/DELIVERY, HD001 vẫn là một hợp đồng; các phần khối lượng của hai Lot có trạng thái khác nhau.</div>
+        <div class="callout warn" style="margin-top:0"><strong>Asset Lot không phải vị trí hiện tại:</strong> không ghi đè LOT002 từ 200 xuống 150 hoặc đổi Arrangement khi MAKE. Lot master giữ nguồn gốc và số lượng ban đầu; bảng Allocation/Movement ghi các phần 150, 80, 20 và trạng thái hiện tại. Số dư Lot là tổng hợp từ các biến động.</div>
+      </div>
+      <div class="callout danger"><strong>Lưu ý khi triển khai:</strong> bảng sau biến động là mô hình phân bổ chi tiết theo Lot được đề xuất, với giả định ví dụ dùng mode Confirm khác VANILLA, khớp nguồn LOT001 trước LOT002 và Delivery 120 đã hoàn tất. Cần map chính xác vào balance matrix và cấu hình thực tế; không cộng trực tiếp các cột Vanilla/Derivative của view hiện tại vì chúng có thể là hai góc nhìn của cùng tài sản.</div>
     </section>
 
     <!-- 05 -->
