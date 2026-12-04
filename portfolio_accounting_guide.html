@@ -96,7 +96,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO ACCOUNTING GUIDE<small>WAC · BOOK VALUE · EXIT COST</small></div></div>
+    <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO ACCOUNTING GUIDE<small>BANKS · SECURITIES FIRMS · VALUATION</small></div></div>
     <div class="top-actions"><a href="#solution">Giải pháp Portfolio</a><button onclick="window.print()">In / Lưu PDF</button></div>
   </div>
   <div class="progress"><span id="progressBar"></span></div>
@@ -120,8 +120,8 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
     <header class="hero" id="top">
       <div class="kicker">Tài liệu nghiệp vụ · Bản độc lập với Portfolio Design</div>
       <h1>Hiểu đúng giá vốn, giá trị ghi sổ và giá vốn xuất</h1>
-      <p>Tài liệu giải thích các khái niệm kế toán được dùng trong bài toán Portfolio: mỗi công thức có định nghĩa, cách đo thành phần, ví dụ số và diễn giải điều gì làm chỉ tiêu tăng, giảm hoặc không đổi. Phần cuối chuyển các nguyên tắc này thành giải pháp dữ liệu/nghiệp vụ ngắn gọn.</p>
-      <div class="hero-pills"><span>WAC Pool · Giá vốn bình quân quản trị</span><span>Book Value · Giá trị ghi sổ</span><span>Exit Cost · Giá vốn xuất</span><span>Không tạo Asset Lot</span></div>
+      <p>Tài liệu giải thích WAC, Book Value và Exit Cost cho hệ thống Portfolio phục vụ ngân hàng và công ty chứng khoán. Công thức quản trị có thể dùng chung, nhưng tài khoản, cách đo giá trị ghi sổ và báo cáo phải đi theo chế độ kế toán của từng pháp nhân và từng nghiệp vụ.</p>
+      <div class="hero-pills"><span>WAC Pool · Giá vốn quản trị</span><span>Book Value · Theo accounting profile</span><span>Ngân hàng · NHNN</span><span>Công ty chứng khoán · TT210/334</span><span>Không tạo Asset Lot</span></div>
     </header>
 
     <section class="section" id="overview">
@@ -139,27 +139,54 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
     </section>
 
     <section class="section" id="framework">
-      <div class="section-head"><div><div class="section-no">02 / Căn cứ kế toán</div><h2>Phải xác định chế độ và phân loại tài sản trước khi chọn công thức</h2><p class="intro">Cùng là trái phiếu nhưng mục đích nắm giữ có thể dẫn đến cách hạch toán khác nhau. Không nên suy ra loại tài khoản kế toán từ Arrangement Type, Vanilla Code hoặc Derivative Code.</p></div><span class="badge amber">Finance xác nhận</span></div>
+      <div class="section-head"><div><div class="section-no">02 / Căn cứ kế toán</div><h2>Hai nhóm khách hàng, hai chế độ chuyên ngành</h2><p class="intro">Phần mềm phục vụ ngân hàng và công ty chứng khoán phải chọn chế độ theo tư cách pháp nhân và phạm vi nghiệp vụ. Không được xem TT99 và TT210 là hai lựa chọn loại trừ nhau; ngân hàng lại đi theo hệ thống hướng dẫn của NHNN.</p></div><span class="badge amber">Finance xác nhận</span></div>
+
       <div class="grid2">
-        <div class="card violet"><span class="badge violet">TT99/2025/TT-BTC</span><h3 style="margin-top:10px">Chế độ kế toán doanh nghiệp</h3><p>Thông tư 99 có hiệu lực từ 01/01/2026 và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày này. Vì vậy, nếu năm tài chính bắt đầu 01/07, ngày áp dụng cho năm tài chính đó là 01/07/2026, không phải tự động là 01/01/2026.</p></div>
-        <div class="card blue"><span class="badge blue">TT210/2014 + TT334/2016</span><h3 style="margin-top:10px">Chế độ chuyên ngành công ty chứng khoán</h3><p>TT210 hướng dẫn kế toán cho công ty chứng khoán; TT334 sửa đổi, bổ sung và thay thế Phụ lục 02 và 04 của TT210. Nếu pháp nhân thuộc phạm vi này, Finance cần ánh xạ các nhóm tài sản và tài khoản theo chế độ chuyên ngành, không tự động áp nguyên xi TK 121/128.</p></div>
+        <div class="card blue">
+          <span class="badge blue">BANK / CREDIT INSTITUTION</span>
+          <h3 style="margin-top:10px">Ngân hàng và tổ chức tín dụng</h3>
+          <p><strong>Không lấy TT99 làm chế độ mặc định.</strong> Điều 2 TT99 quy định tổ chức tín dụng và chi nhánh ngân hàng nước ngoài thực hiện chế độ kế toán theo hướng dẫn của NHNN.</p>
+          <ul>
+            <li><strong>Hệ thống tài khoản:</strong> Quyết định 479/2004/QĐ-NHNN và các văn bản sửa đổi; bản hợp nhất mới là <strong>19/VBHN-NHNN ngày 16/01/2026</strong>.</li>
+            <li><strong>Báo cáo tài chính TCTD:</strong> Quyết định 16/2007/QĐ-NHNN và các văn bản sửa đổi, bổ sung như TT49/2014, TT22/2017, TT27/2021 trong phạm vi áp dụng.</li>
+            <li><strong>Chứng từ kế toán ngân hàng:</strong> Quyết định 1789/2005/QĐ-NHNN, được cập nhật bởi TT70/2025; bản hợp nhất là 18/VBHN-NHNN.</li>
+          </ul>
+          <p class="tiny">Phạm vi biểu mẫu báo cáo có thể khác theo loại tổ chức tín dụng; phải kiểm tra đối tượng và ngoại lệ của từng văn bản, không suy rộng một mẫu BCTC cho mọi loại TCTD.</p>
+        </div>
+        <div class="card violet">
+          <span class="badge violet">SECURITIES COMPANY</span>
+          <h3 style="margin-top:10px">Công ty chứng khoán</h3>
+          <p><strong>TT210/2014 là chế độ chuyên ngành</strong> cho công ty chứng khoán thành lập và hoạt động theo pháp luật chứng khoán; TT334/2016 sửa đổi, bổ sung và thay thế Phụ lục 02 (hệ thống tài khoản) và Phụ lục 04 (mẫu báo cáo tài chính) của TT210.</p>
+          <ul>
+            <li>Nội dung đã được TT210 hướng dẫn: áp dụng quy tắc chuyên ngành tương ứng.</li>
+            <li>Theo khoản 3 Điều 3 TT210, nội dung về chứng từ, tài khoản, sổ kế toán và BCTC chưa được TT210 hướng dẫn thì áp dụng chế độ kế toán doanh nghiệp hiện hành.</li>
+            <li>Từ năm tài chính bắt đầu từ hoặc sau 01/01/2026, chế độ kế toán doanh nghiệp hiện hành là TT99/2025/TT-BTC.</li>
+          </ul>
+          <p class="tiny">Vì vậy CTCK không “chọn TT99 thay TT210”; cấu hình đúng là TT210/334 cho phần chuyên ngành và TT99 cho phần còn thiếu theo Điều 3(3).</p>
+        </div>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>Phân loại theo TT99</th><th>Diễn giải</th><th>Nguyên tắc đo lường liên quan trong tài liệu</th></tr></thead><tbody>
-        <tr><td><strong>TK 121 – Chứng khoán kinh doanh</strong></td><td>Chứng khoán nắm giữ với mục đích mua bán để kiếm lời.</td><td>Giá thực tế mua; khi thanh lý/nhượng bán, giá vốn theo bình quân gia quyền hoặc FIFO; xem xét dự phòng khi giá thị trường cuối kỳ thấp hơn giá gốc.</td></tr>
-        <tr><td><strong>TK 128 – Đầu tư nắm giữ đến ngày đáo hạn</strong></td><td>Các khoản đầu tư doanh nghiệp có khả năng và ý định nắm giữ đến ngày đáo hạn để thu lãi/thu hồi vốn; có thể gồm trái phiếu và cho vay; không gồm công cụ phái sinh.</td><td>Giá trị ghi sổ; chiết khấu/phụ trội được phân bổ theo đường thẳng hoặc lãi suất thực; lập dự phòng khi có dấu hiệu/bằng chứng tổn thất.</td></tr>
+
+      <div class="card teal" style="margin-top:14px">
+        <span class="badge teal">TT99/2025/TT-BTC</span>
+        <h3 style="margin-top:10px">Chế độ kế toán doanh nghiệp – nhánh áp dụng trực tiếp</h3>
+        <p>TT99 áp dụng cho doanh nghiệp thuộc mọi lĩnh vực, mọi thành phần kinh tế, trừ các tổ chức tín dụng và chi nhánh ngân hàng nước ngoài thuộc nhánh NHNN. TT99 có hiệu lực từ 01/01/2026 và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày này. Một công ty con của ngân hàng nhưng bản thân không phải TCTD/chi nhánh ngân hàng nước ngoài hoặc CTCK không tự động thừa hưởng chế độ của công ty mẹ; phải xác định theo tư cách pháp nhân và quy định áp dụng cho chính công ty con.</p>
+      </div>
+
+      <h3 style="margin-top:20px">Ma trận cấu hình chế độ kế toán nên dùng trong phần mềm</h3>
+      <div class="table-wrap"><table><thead><tr><th>Accounting profile (đề xuất)</th><th>Pháp nhân</th><th>Chế độ gốc</th><th>Quy tắc cho phần chưa được hướng dẫn</th></tr></thead><tbody>
+        <tr><td><strong>BANK_TCTD_SBV</strong></td><td>Ngân hàng / TCTD / chi nhánh ngân hàng nước ngoài thuộc phạm vi NHNN</td><td>QĐ479 + các sửa đổi; báo cáo theo QĐ16 và văn bản sửa đổi trong phạm vi áp dụng</td><td>TT70/2025, điểm 6.3 Hệ thống tài khoản TCTD: căn cứ bản chất giao dịch, Luật Kế toán, văn bản hướng dẫn, VAS và quy định hiện hành về nguyên tắc kế toán áp dụng cho doanh nghiệp. Không tự động nhập toàn bộ TK/báo cáo TT99.</td></tr>
+        <tr><td><strong>SECURITIES_TT210</strong></td><td>Công ty chứng khoán</td><td>TT210 + TT334 cho nội dung chuyên ngành</td><td>Khoản 3 Điều 3 TT210: áp dụng chế độ kế toán doanh nghiệp hiện hành cho nội dung chưa được hướng dẫn; TT99 cho kỳ thuộc phạm vi hiệu lực từ 2026.</td></tr>
+        <tr><td><strong>ENTERPRISE_TT99</strong></td><td>Doanh nghiệp thông thường không thuộc chế độ chuyên ngành khác</td><td>TT99/2025/TT-BTC</td><td>Áp dụng TT99 và các văn bản liên quan; xác định classification theo bản chất/mục đích nắm giữ.</td></tr>
       </tbody></table></div>
-      <div class="card" style="margin-top:14px"><h3>Một số nhóm phân loại thường gặp trong tài liệu chuyên ngành</h3><div class="table-wrap"><table><thead><tr><th>Ký hiệu</th><th>Chú thích tiếng Việt</th><th>Cách hiểu khái quát</th></tr></thead><tbody>
-        <tr><td><strong>FVTPL</strong></td><td>Tài sản tài chính ghi nhận theo giá trị hợp lý, chênh lệch vào lãi/lỗ</td><td>Giá trị được cập nhật theo giá trị hợp lý; biến động ghi nhận vào kết quả kinh doanh theo chế độ áp dụng.</td></tr>
-        <tr><td><strong>AFS</strong></td><td>Tài sản tài chính sẵn sàng để bán</td><td>Nhóm phân loại tài sản tài chính theo chế độ chuyên ngành; cách ghi nhận chênh lệch định giá phải theo văn bản áp dụng.</td></tr>
-        <tr><td><strong>HTM</strong></td><td>Đầu tư nắm giữ đến đáo hạn</td><td>Nhóm tài sản giữ để thu dòng tiền hợp đồng đến đáo hạn; phải đối chiếu tiêu chí phân loại và hệ thống tài khoản của chế độ áp dụng.</td></tr>
-        <tr><td><strong>Loans and Receivables</strong></td><td>Các khoản cho vay và phải thu</td><td>Theo dõi khoản gốc phải thu, lãi, lịch thu hồi và tổn thất tín dụng theo quy định áp dụng.</td></tr>
-      </tbody></table></div><p class="tiny">Các nhãn trên là thuật ngữ phân loại thường gặp trong tài liệu kế toán chuyên ngành. Không tự động ánh xạ chúng sang TK 121/128 hoặc cho phép chọn tất cả trong cùng một pháp nhân.</p></div>
-      <div class="callout warn"><strong>Không phân loại theo thời hạn đơn thuần:</strong> trái phiếu trên 12 tháng không mặc nhiên là TK 128. Mục đích nắm giữ và khả năng/ý định giữ đến đáo hạn mới là điểm phải xem xét theo hướng dẫn kế toán. Trái phiếu nắm giữ để mua bán kiếm lời thuộc nhánh TK 121 theo TT99.</div>
-      <div class="callout danger"><strong>Phạm vi của tài liệu:</strong> phần TK 121 và TK 128 bên dưới minh họa theo TT99/2025. Nếu pháp nhân là công ty chứng khoán, cần Finance xác nhận cách ánh xạ theo TT210/334 và các quy định hiện hành áp dụng cho chính pháp nhân đó.</div>
+
+      <div class="callout warn"><strong>Điểm pháp lý riêng cho ngân hàng – TT70/2025/TT-NHNN:</strong> nghiệp vụ đã có quy định trong hệ thống tài khoản và hướng dẫn NHNN thì áp dụng quy định đó. Với nghiệp vụ chưa được hướng dẫn, tổ chức tín dụng căn cứ nội dung, bản chất giao dịch, Luật Kế toán, văn bản hướng dẫn Luật Kế toán, Chuẩn mực kế toán Việt Nam và quy định hiện hành hướng dẫn các nguyên tắc kế toán áp dụng cho doanh nghiệp. Đây không phải chỉ dẫn để dùng nguyên bộ hệ thống tài khoản và mẫu BCTC TT99 thay cho chế độ NHNN.</div>
+      <div class="callout info"><strong>Ảnh hưởng tới Portfolio:</strong> công thức quản trị WAC/Exit Cost có thể dùng chung khi Finance phê duyệt, nhưng tài khoản đối ứng, phương pháp đo Book Value, dự phòng và mẫu báo cáo phải lấy từ Accounting Profile của từng pháp nhân và từng loại tài sản.</div>
+      <div class="callout danger"><strong>Không phân loại theo thời hạn đơn thuần:</strong> trái phiếu trên 12 tháng không mặc nhiên là TK 128 hoặc HTM. Phải căn cứ mục đích nắm giữ, điều kiện phân loại và văn bản áp dụng cho đúng loại pháp nhân. Các phần TK 121/TK 128 phía dưới là nhánh minh họa theo TT99; không phải mặc định cho ngân hàng và không thay thế mapping chuyên ngành của CTCK.</div>
     </section>
 
     <section class="section" id="wac">
-      <div class="section-head"><div><div class="section-no">03 / Giá vốn nội bộ</div><h2>WAC Pool – Giá vốn bình quân gia quyền</h2><p class="intro">WAC (Weighted Average Cost – giá vốn bình quân gia quyền) là giá vốn trung bình của mỗi đơn vị tài sản trong một Pool xác định. Pool là phạm vi tài sản được doanh nghiệp quyết định gộp chung để quản trị giá vốn.</p></div><span class="badge blue">Quản trị + TK 121 khi áp dụng</span></div>
+      <div class="section-head"><div><div class="section-no">03 / Giá vốn nội bộ</div><h2>WAC Pool – Giá vốn bình quân gia quyền</h2><p class="intro">WAC (Weighted Average Cost – giá vốn bình quân gia quyền) là giá vốn trung bình của mỗi đơn vị tài sản trong một Pool xác định. Pool là phạm vi tài sản được doanh nghiệp quyết định gộp chung để quản trị giá vốn.</p></div><span class="badge blue">Quản trị · kế toán theo profile</span></div>
+      <div class="callout info"><strong>Phạm vi áp dụng cho phần mềm ngân hàng + CTCK:</strong> WAC trong mục này trước hết là giá vốn quản trị Portfolio, có thể cấu hình cho cả hai nhóm khách hàng. Việc dùng kết quả WAC để ghi sổ kế toán chỉ được bật khi Accounting Profile của pháp nhân cho phép. <strong>Ngân hàng:</strong> không mặc định dùng TK 121/128 hoặc mẫu B01-DN/B02-DN/B09-DN; phải map theo hệ thống tài khoản và BCTC TCTD của NHNN, đồng thời xử lý nghiệp vụ chưa có hướng dẫn theo điểm 6.3 được bổ sung bởi TT70/2025. <strong>CTCK:</strong> dùng TT210/334 cho nội dung chuyên ngành; TT99 chỉ bổ sung nội dung TT210 chưa hướng dẫn theo khoản 3 Điều 3. Các ghi chú TK 121/TK 128 và B01-DN/B02-DN/B09-DN bên dưới là nhánh TT99, không phải cấu hình mặc định cho ngân hàng.</div>
       <h3>3.1. Xác định phạm vi Pool</h3>
       <p class="small muted">Một khóa Pool có thể được cấu thành từ các chiều sau. Đây là đề xuất quản trị cho Portfolio, không phải bộ chiều bắt buộc được quy định cứng trong TT99.</p>
       <div class="field-list">
@@ -317,7 +344,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
         <div class="card"><h4>Giá trị thuần</h4><p>Giá trị phân tích sau khi trừ khoản dự phòng tương ứng, phục vụ đối chiếu và báo cáo.</p></div>
       </div>
       <div class="table-wrap"><table><thead><tr><th>Field gợi ý</th><th>Chú thích tiếng Việt</th><th>Cần lưu gì</th></tr></thead><tbody>
-        <tr><td><strong>ACCOUNTING_REGIME</strong></td><td>Chế độ kế toán</td><td>TT99 doanh nghiệp / chế độ chuyên ngành công ty chứng khoán / chế độ khác được phê duyệt.</td></tr>
+        <tr><td><strong>ACCOUNTING_REGIME</strong></td><td>Chế độ kế toán</td><td>BANK_TCTD_SBV / SECURITIES_TT210 / ENTERPRISE_TT99; phiên bản và thời gian hiệu lực của từng profile.</td></tr>
         <tr><td><strong>ACCOUNTING_CLASS</strong></td><td>Phân loại kế toán</td><td>Loại tài sản theo chế độ được áp dụng; không suy ra chỉ từ mã sản phẩm.</td></tr>
         <tr><td><strong>MEASUREMENT_BASIS</strong></td><td>Cơ sở đo lường</td><td>WAC/FIFO, giá trị phân bổ theo đường thẳng/lãi suất thực hoặc cơ sở khác theo loại tài sản.</td></tr>
         <tr><td><strong>INITIAL_RECOGNITION</strong></td><td>Ghi nhận ban đầu</td><td>Ngày có quyền sở hữu, khối lượng, giá thực tế, đồng tiền và chứng từ.</td></tr>
@@ -331,7 +358,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
 
     <section class="section" id="tk121">
       <div class="section-head"><div><div class="section-no">06 / TT99 – TK 121</div><h2>TK 121 – Chứng khoán kinh doanh</h2><p class="intro">Áp dụng với chứng khoán được nắm giữ để mua bán kiếm lời. TT99 quy định theo dõi chi tiết theo từng loại chứng khoán, giá mua thực tế và đồng tiền đầu tư.</p></div><span class="badge violet">Trading</span></div>
-      <h3>6.1. Ghi nhận ban đầu và chi phí mua</h3>
+      <div class="callout warn"><strong>Phạm vi của mục này:</strong> đây là hướng dẫn theo TT99/2025 cho pháp nhân thuộc chế độ kế toán doanh nghiệp và đủ điều kiện phân loại vào tài khoản nêu trên. Không dùng số hiệu TK 121/TK 128 làm mặc định cho ngân hàng; ngân hàng theo hệ thống tài khoản NHNN. Với CTCK, chỉ dùng mapping TT210/334 đã được Finance xác nhận; TT99 áp dụng cho phần TT210 chưa hướng dẫn theo khoản 3 Điều 3.</div><h3>6.1. Ghi nhận ban đầu và chi phí mua</h3>
       <div class="pair"><b>Giá trị ghi nhận TK 121</b><span>Căn cứ giá thực tế mua chứng khoán tại thời điểm quyền sở hữu được xác lập theo quy tắc áp dụng.</span></div>
       <div class="pair"><b>Phí mua</b><span>Phí môi giới, phí giao dịch, phí thông tin, phí ngân hàng… được hạch toán vào chi phí tài chính TK 635 theo hướng dẫn TK 121, không cộng mặc định vào giá trị TK 121.</span></div>
       <div class="callout info"><strong>Ảnh hưởng:</strong> mua thêm chứng khoán làm tăng TK 121; chi phí mua làm tăng chi phí tài chính TK 635, không làm tăng nguyên giá khoản đầu tư theo cách xử lý TK 121 trong TT99.</div>
@@ -356,7 +383,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
 
     <section class="section" id="tk128">
       <div class="section-head"><div><div class="section-no">07 / TT99 – TK 128</div><h2>TK 128 – Đầu tư nắm giữ đến ngày đáo hạn</h2><p class="intro">Dùng cho khoản đầu tư có khả năng và ý định nắm giữ đến đáo hạn để thu lãi/thu hồi vốn. Với trái phiếu, tài khoản này phản ánh khoản đầu tư không được nắm giữ nhằm mục đích mua bán kiếm lời; không phản ánh công cụ phái sinh.</p></div><span class="badge teal">Held to maturity</span></div>
-      <h3>7.1. Chiết khấu và phụ trội là gì?</h3>
+      <div class="callout warn"><strong>Phạm vi của mục này:</strong> đây là hướng dẫn theo TT99/2025 cho pháp nhân thuộc chế độ kế toán doanh nghiệp và đủ điều kiện phân loại vào tài khoản nêu trên. Không dùng số hiệu TK 121/TK 128 làm mặc định cho ngân hàng; ngân hàng theo hệ thống tài khoản NHNN. Với CTCK, chỉ dùng mapping TT210/334 đã được Finance xác nhận; TT99 áp dụng cho phần TT210 chưa hướng dẫn theo khoản 3 Điều 3.</div><h3>7.1. Chiết khấu và phụ trội là gì?</h3>
       <div class="grid2">
         <div class="card teal"><h4>Chiết khấu</h4><div class="metric">Mua thấp hơn mệnh giá</div><p>Ví dụ mệnh giá 1.000.000, giá mua 980.000. Chiết khấu 20.000. Khi phân bổ dần, giá trị ghi sổ TK 128 tăng dần về mệnh giá nếu không có yếu tố khác.</p></div>
         <div class="card amber"><h4>Phụ trội</h4><div class="metric">Mua cao hơn mệnh giá</div><p>Ví dụ mệnh giá 1.000.000, giá mua 1.020.000. Phụ trội 20.000. Khi phân bổ dần, giá trị ghi sổ TK 128 giảm dần về mệnh giá nếu không có yếu tố khác.</p></div>
@@ -389,7 +416,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
 
     <section class="section" id="exit">
       <div class="section-head"><div><div class="section-no">08 / Khi bán hoặc tất toán</div><h2>Exit Cost và Realized P&amp;L</h2><p class="intro">Exit Cost là giá trị vốn của phần tài sản đã xuất/ghi giảm. Realized P&amp;L là lãi/lỗ thực hiện khi so sánh khoản thu từ giao dịch với giá trị tài sản bị ghi giảm và các chi phí liên quan.</p></div><span class="badge teal">Quản trị và kế toán</span></div>
-      <h3>8.1. Management Exit Cost – Giá vốn xuất quản trị</h3>
+      <div class="callout info"><strong>Accounting Exit Cost không dùng chung một bộ tài khoản:</strong> WAC-based Management Exit Cost có thể dùng cho báo cáo quản trị của cả ngân hàng và CTCK nếu được phê duyệt. Phần ghi giảm kế toán phải map theo profile: ngân hàng theo chart of accounts và BCTC TCTD của NHNN; CTCK theo TT210/334 và TT99 cho phần không được hướng dẫn; TK 121/TK 128 là ví dụ của nhánh doanh nghiệp TT99.</div><h3>8.1. Management Exit Cost – Giá vốn xuất quản trị</h3>
       <div class="formula">Management Exit Cost = Exit Quantity × WAC ngay_trước_khi_xuất<span class="sub">Exit Quantity: số lượng thực sự bị loại khỏi Pool quản trị. WAC trước khi xuất: WAC tại thời điểm ngay trước bút toán xuất.</span></div>
       <p class="small muted">Ví dụ: xuất 100 trái phiếu, WAC ngay trước xuất là 101,875. Giá vốn xuất quản trị = 100 × 101,875 = 10.187,50. Không dùng WAC sau khi đã xử lý giao dịch để tính ngược.</p>
       <h3 style="margin-top:20px">8.2. Accounting Exit Cost – Giá trị ghi giảm kế toán</h3>
@@ -442,7 +469,7 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
         <div class="step"><div class="num">03 · GIỮ CHỖ</div><strong>Đổi trạng thái</strong><p>CONFIRM/PAY thường không làm thay đổi WAC hoặc giá trị sở hữu.</p></div>
         <div class="step"><div class="num">04 · GHI GIẢM</div><strong>Xuất / tất toán</strong><p>Chỉ khi đủ điều kiện mới giảm quyền sở hữu và tính Exit Cost.</p></div>
       </div>
-    </section>
+    <div class="callout warn"><strong>Lưu ý phạm vi:</strong> các dòng có nhắc TK 121/TK 128 mô tả nhánh TT99. Với ngân hàng và CTCK, giữ nguyên logic quản trị/lifecycle nếu phù hợp nghiệp vụ nhưng thay mapping Book Value, impairment/provision, account và report theo Accounting Profile của pháp nhân.</div></section>
 
     <section class="section solution" id="solution">
       <div class="section-head"><div><div class="section-no" style="color:#99b4d2">10 / KẾT LUẬN GIẢI PHÁP</div><h2>Giải pháp Portfolio: dùng Arrangement làm nguồn, tách allocation khỏi transaction</h2><p class="intro">Ưu tiên chuẩn hóa và mở rộng DB hiện tại; không tạo Asset Lot. Chỉ bổ sung một bảng detail cho quan hệ một giao dịch sử dụng nhiều nguồn Arrangement.</p></div><span class="badge teal">Đề xuất chốt</span></div>
@@ -461,18 +488,22 @@ tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right
       <div class="callout" style="background:rgba(255,255,255,.09);border-color:#55c4b8;color:#e0f0f5"><strong>Chuẩn hóa khóa:</strong> `ARRANGEMENT.ID` là NUMBER nhưng `PORT_TRANSACTION.ARRANGEMENT_ID` hiện là VARCHAR2(100); `PORT_VIEW_ARRANGEMENT` và `PORT_VIEW_HISTORY` hiện lưu `ARRANGEMENT_CODE`. Nên chuyển dần liên kết nội bộ sang `ARRANGEMENT_ID NUMBER` và giữ CODE để hiển thị/tương thích.</div>
       <div class="callout" style="background:rgba(255,255,255,.09);border-color:#e1b96b;color:#f2e7d4"><strong>Giới hạn nguồn:</strong> mô hình trên theo dõi nguồn ở cấp Arrangement. Nếu một Arrangement có nhiều lần nhận độc lập với giá khác nhau và bắt buộc truy vết riêng từng lần nhận, cần liên kết đến transaction nhận/pricing detail hiện có hoặc bổ sung khóa detail tương ứng. Chưa có lý do để tạo Asset Lot master chỉ vì một giao dịch sử dụng nhiều Arrangement.</div>
       <div class="formula">Kết luận thiết kế = ARRANGEMENT (source) + PORT_TRANSACTION (header) + PORT_TRANSACTION_ALLOCATION_DETAIL (1–N) + PORT_VIEW_ARRANGEMENT / PORT_VIEW_HISTORY (balance & audit)<span class="sub">WAC quản trị, Book Value và Exit Cost tiếp tục được đo lường thành các lớp giá trị riêng.</span></div>
-    </section>
+    <div class="card blue" style="margin-top:16px"><h3>3. Cấu hình chế độ kế toán theo pháp nhân và nghiệp vụ</h3><p>Không tạo một cờ ACCOUNTING_REGIME duy nhất cho toàn hệ thống. Đề xuất quản lý Accounting Profile có effective date và version, liên kết với Legal Entity, product / instrument class, account mapping, báo cáo và policy định giá.</p><div class="table-wrap"><table><thead><tr><th>Field đề xuất</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><strong>LEGAL_ENTITY_ID / ENTITY_TYPE</strong></td><td>Phân biệt ngân hàng/TCTD, CTCK và công ty thông thường.</td></tr><tr><td><strong>ACCOUNTING_PROFILE_CODE</strong></td><td>BANK_TCTD_SBV / SECURITIES_TT210 / ENTERPRISE_TT99.</td></tr><tr><td><strong>ASSET_CLASS / MEASUREMENT_BASIS</strong></td><td>Phân loại tài sản và cơ sở đo lường đã được Finance duyệt.</td></tr><tr><td><strong>COA_MAPPING_VERSION / REPORT_TEMPLATE_VERSION</strong></td><td>Map tài khoản và biểu mẫu BCTC theo đúng chế độ, không hardcode TK 121/128 cho mọi khách hàng.</td></tr><tr><td><strong>EFFECTIVE_FROM / EFFECTIVE_TO</strong></td><td>Quản lý chuyển đổi văn bản và thay đổi policy theo kỳ hiệu lực.</td></tr><tr><td><strong>APPROVAL_REF / SOURCE_REGULATION</strong></td><td>Lưu quyết định Finance và văn bản pháp lý làm căn cứ cấu hình.</td></tr></tbody></table></div></div></section>
 
     <section class="section" id="sources">
-      <div class="section-head"><div><div class="section-no">11 / Tài liệu tham chiếu</div><h2>Nguồn pháp lý và cách sử dụng tài liệu</h2><p class="intro">Phần khái niệm và công thức trong tài liệu phân biệt giữa nội dung quy định trong văn bản kế toán, cách diễn giải để BA hiểu nghiệp vụ và các đề xuất quản trị cho Portfolio.</p></div><span class="badge">Nguồn</span></div>
+      <div class="section-head"><div><div class="section-no">11 / Tài liệu tham chiếu</div><h2>Văn bản pháp lý theo từng nhóm khách hàng</h2><p class="intro">Danh mục dưới đây tách quy định chuyên ngành của NHNN đối với ngân hàng khỏi quy định chuyên ngành của Bộ Tài chính đối với công ty chứng khoán. Kiểm tra phiên bản và phạm vi áp dụng trước khi cấu hình chính thức.</p></div><span class="badge">Nguồn</span></div>
       <div class="source-list">
-        <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">Thông tư 99/2025/TT-BTC – Công báo Chính phủ<span>Văn bản hướng dẫn chế độ kế toán doanh nghiệp; hiệu lực 01/01/2026. Các nội dung TK 121, TK 128, chiết khấu/phụ trội, dự phòng và thanh lý được tham chiếu trong tài liệu.</span></a>
+        <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">Thông tư 99/2025/TT-BTC – Chế độ kế toán doanh nghiệp<span>Hiệu lực 01/01/2026; áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày này. Điều 2 loại tổ chức tín dụng và chi nhánh ngân hàng nước ngoài khỏi chế độ này và dẫn chiếu sang hướng dẫn của NHNN.</span></a>
+        <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-70-2025-tt-nhnn-468441.htm" target="_blank" rel="noopener">Thông tư 70/2025/TT-NHNN<span>Hiệu lực 01/01/2026; bổ sung điểm 6.3 của Hệ thống tài khoản kế toán TCTD về cách hạch toán nghiệp vụ chưa được hướng dẫn.</span></a>
+        <a href="https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-nhnn-469027/63084.htm" target="_blank" rel="noopener">19/VBHN-NHNN ngày 16/01/2026 – Hệ thống tài khoản kế toán các TCTD<span>Văn bản hợp nhất hệ thống tài khoản kế toán TCTD; nền tảng tham chiếu cho cấu hình ngân hàng/TCTD.</span></a>
+        <a href="https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-nhnn-469026.htm" target="_blank" rel="noopener">18/VBHN-NHNN ngày 16/01/2026 – Chế độ chứng từ kế toán ngân hàng<span>Văn bản hợp nhất chế độ chứng từ kế toán ngân hàng; dùng khi thiết kế chứng từ và luồng posting.</span></a>
+        <a href="https://congbao.chinhphu.vn/tai-ve-van-ban-so-04-vbhn-nhnn-25722-21077?format=pdf" target="_blank" rel="noopener">04/VBHN-NHNN – Chế độ báo cáo tài chính các tổ chức tín dụng<span>Văn bản hợp nhất Quyết định 16/2007/QĐ-NHNN và các sửa đổi tại thời điểm ban hành bản hợp nhất; khi cấu hình triển khai phải rà soát thêm các văn bản sửa đổi sau đó, trong đó có TT27/2021/TT-NHNN.</span></a>
+        <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 210/2014/TT-BTC – Kế toán áp dụng đối với công ty chứng khoán<span>Điều 1–3 xác định phạm vi CTCK và quy tắc: nội dung chưa được TT210 hướng dẫn áp dụng chế độ kế toán doanh nghiệp hiện hành.</span></a>
+        <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 334/2016/TT-BTC<span>Sửa đổi, bổ sung và thay thế Phụ lục 02 (hệ thống tài khoản) và Phụ lục 04 (mẫu BCTC) của TT210.</span></a>
         <a href="https://ttcg.mof.gov.vn/hoidapcstc/home/cthoidap/159555" target="_blank" rel="noopener">Bộ Tài chính – Hỏi đáp về thời điểm áp dụng TT99 theo năm tài chính<span>Giải thích trường hợp năm tài chính bắt đầu 01/07 thì áp dụng TT99 từ ngày 01/07/2026.</span></a>
-        <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 210/2014/TT-BTC – Kế toán áp dụng đối với công ty chứng khoán<span>Văn bản chuyên ngành đối với công ty chứng khoán.</span></a>
-        <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 334/2016/TT-BTC<span>Sửa đổi, bổ sung và thay thế Phụ lục 02 và Phụ lục 04 của TT210.</span></a>
       </div>
-      <div class="callout warn"><strong>Giới hạn áp dụng:</strong> đây là tài liệu giải thích nghiệp vụ và khung thiết kế hệ thống, không thay thế chính sách kế toán được Finance phê duyệt. Các điểm phải xác nhận gồm: pháp nhân và chế độ kế toán, phân loại tài sản, phạm vi Pool, chi phí được đưa vào WAC quản trị, phương pháp WAC/FIFO, phương pháp phân bổ TK128, nguồn giá thị trường, dự phòng và thời điểm ghi giảm quyền sở hữu.</div>
-      <p class="tiny">Bản nội dung độc lập · 04/12/2026 · Không chỉnh sửa hoặc thay thế file Portfolio Design hiện tại.</p>
+      <div class="callout warn"><strong>Giới hạn áp dụng:</strong> tài liệu là khung giải thích nghiệp vụ và thiết kế hệ thống, không thay thế chính sách kế toán đã được Finance phê duyệt. Với ngân hàng, phải map đúng hệ thống NHNN và quy tắc xử lý nghiệp vụ chưa được hướng dẫn tại điểm 6.3 sau TT70/2025. Với CTCK, dùng TT210/334 cho nội dung chuyên ngành và TT99 cho phần chưa hướng dẫn theo khoản 3 Điều 3. Các nhãn TK 121/TK 128 và báo cáo B01-DN/B02-DN/B09-DN trong tài liệu chỉ minh họa cho nhánh doanh nghiệp TT99, không áp đặt sang ngân hàng.</div>
+      <p class="tiny">Cập nhật căn cứ cho phần mềm Portfolio phục vụ ngân hàng và công ty chứng khoán · 04/12/2026.</p>
     </section>
   </main>
 </div>
