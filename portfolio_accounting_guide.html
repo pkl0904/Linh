@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tài liệu giải thích WAC, Book Value, Exit Cost và cách áp dụng vào thiết kế Portfolio theo Arrangement.">
+<title>Portfolio | Cẩm nang WAC, Book Value & Exit Cost</title>
+<style>
+:root{
+  --ink:#18243a;--muted:#65738a;--paper:#f3f6fa;--panel:#fff;--navy:#14213a;
+  --blue:#326fe5;--teal:#138b7d;--violet:#7257c8;--amber:#b77a18;--red:#b74f4f;
+  --line:#e3e9f1;--soft-blue:#eef4ff;--soft-teal:#edf9f5;--soft-violet:#f3f0ff;
+  --soft-amber:#fff7e9;--soft-red:#fff1f1;--shadow:0 12px 36px rgba(24,42,74,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#285fc3;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(20,33,58,.97);color:#fff;backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(10,20,40,.16)}
+.topbar-inner{max-width:1480px;margin:auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em;font-size:13px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#43b9ae,#3979ec);font-size:17px}
+.brand small{display:block;color:#aebdd2;font-weight:600;font-size:10px;letter-spacing:.13em;margin-top:1px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.top-actions a,.top-actions button{border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.07);color:#fff;padding:8px 11px;font:700 11px inherit;cursor:pointer}
+.top-actions a:hover,.top-actions button:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.progress{height:3px;background:#273854}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#3ab7aa,#74a9ff);transition:width .2s}
+.layout{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;padding:24px 24px 70px}
+.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:7px 0}
+.toc-title{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8997ac;padding:0 11px 10px}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:8px 10px;margin:2px 0;border-radius:9px;color:#607089;font-size:11px;font-weight:750}
+.toc a:hover,.toc a.active{background:#e7efff;color:#245dc4;text-decoration:none}
+.toc .n{font-size:9px;color:#94a2b7;font-weight:900;min-width:18px}
+main{min-width:0}
+.hero,.section{background:var(--panel);border:1px solid #e6ebf3;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.hero{background:linear-gradient(125deg,#14213a 0%,#1b3557 65%,#1c5b65 100%);color:#fff;padding:42px 46px;position:relative}
+.hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-110px;top:-190px;background:radial-gradient(circle,rgba(94,203,195,.26),transparent 70%);pointer-events:none}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#94b6d5;margin-bottom:13px}
+h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.045em;line-height:1.07;margin:0 0 16px;max-width:870px}
+.hero p{color:#c6d5e7;max-width:820px;font-size:16px;margin:0}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.hero-pills span{font-size:10px;font-weight:800;border:1px solid rgba(255,255,255,.19);padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.06);color:#e4eef9}
+.section{padding:34px 38px;scroll-margin-top:88px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+.section-no{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#90a0b6;font-weight:900;margin-bottom:7px}
+h2{font-size:clamp(25px,3vw,35px);letter-spacing:-.035em;line-height:1.18;margin:0 0 9px}
+h3{font-size:17px;line-height:1.3;margin:0 0 8px;letter-spacing:-.015em}
+h4{font-size:13px;margin:0 0 7px}
+.intro{color:var(--muted);font-size:13px;max-width:900px;margin:0}
+.badge{white-space:nowrap;border-radius:99px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#edf2f9;color:#65758d}
+.badge.blue{background:var(--soft-blue);color:#2d62c8}.badge.teal{background:var(--soft-teal);color:#117d70}.badge.violet{background:var(--soft-violet);color:#6d55bf}.badge.amber{background:var(--soft-amber);color:#a56c12}.badge.red{background:var(--soft-red);color:#a84545}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:17px;min-width:0}
+.card.blue{background:var(--soft-blue);border-color:#dce7ff}.card.teal{background:var(--soft-teal);border-color:#d5eee6}.card.violet{background:var(--soft-violet);border-color:#e4ddff}.card.amber{background:var(--soft-amber);border-color:#f4e4c4}.card.red{background:var(--soft-red);border-color:#f3dada}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.card .metric{font-size:26px;letter-spacing:-.04em;font-weight:900;margin:8px 0 4px;line-height:1.15}
+.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px;color:var(--muted)}
+.callout{border-left:4px solid var(--teal);background:#eff9f6;border-radius:0 12px 12px 0;padding:13px 16px;font-size:12px;color:#315d57;margin:16px 0}
+.callout.warn{border-color:var(--amber);background:#fff8eb;color:#735726}.callout.danger{border-color:var(--red);background:#fff2f2;color:#794444}.callout.info{border-color:var(--blue);background:#f0f5ff;color:#34588e}
+.rule{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:#8493a8;margin-bottom:8px}
+.formula{margin:10px 0;background:#17243d;color:#edf4ff;border-radius:12px;padding:15px 17px;overflow:auto;font:600 13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+.formula .sub{display:block;color:#b9c9df;font:500 10px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;margin-top:6px}
+.formula.light{background:#f5f7fb;color:#1d2c45;border:1px solid var(--line)}.formula.light .sub{color:#65738a}
+ul,ol{padding-left:20px;margin:9px 0}li{margin:5px 0;font-size:12px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:600px;font-size:11px}
+th{background:#f1f5fa;color:#60718a;font-size:9px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid #eaf0f6;vertical-align:top}
+tr:last-child td{border-bottom:0}td{color:#33425b}td strong{color:#1d2b43}.right{text-align:right;font-variant-numeric:tabular-nums}.total td{font-weight:900;background:#f7f9fc}
+.field-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.field strong{font-size:11px;display:block;color:#22314b;margin-bottom:3px}
+.field span{font-size:10px;color:var(--muted);display:block}
+.pair{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.pair:last-child{border-bottom:0}.pair b{color:#24334d}.pair span{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.step .num{font-size:9px;font-weight:900;letter-spacing:.1em;color:#8d9bb0}.step strong{display:block;font-size:12px;margin:5px 0}.step p{font-size:10px;color:var(--muted);margin:0}
+.solution{background:linear-gradient(130deg,#15243f,#1b3b5a);color:#fff;border:0}
+.solution .intro{color:#c4d3e7}.solution h2{color:#fff}.solution h3{color:#fff}.solution p,.solution li{color:#d4e0ef}.solution .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}.solution .card p{color:#c5d2e1}.solution .formula{background:rgba(3,12,27,.5);border:1px solid rgba(255,255,255,.12)}
+.use-note{margin:12px 0 16px;padding:12px 15px;border:1px solid #dce6f3;border-left:4px solid #4778bd;border-radius:0 11px 11px 0;background:#f5f8fd;color:#33445f;font-size:11px;line-height:1.6}
+.use-note .use-label{font-size:9px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;color:#315f9f;margin-bottom:6px}
+.use-note p{margin:4px 0}.use-note strong{color:#203754}.use-note a{font-weight:800}
+.use-note .fine{color:#6b7890;font-size:10px}
+.mini-use{margin:-4px 0 12px;padding:8px 11px;border-radius:9px;background:#f5f8fd;border:1px solid #e0e8f3;color:#50617a;font-size:10px;line-height:1.55}
+.mini-use strong{color:#263d5c}
+.source-list{display:grid;gap:8px}.source-list a{font-size:11px;font-weight:750}.source-list span{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.footer{color:#8290a5;font-size:10px;text-align:center;padding:8px 20px 38px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr;padding:16px}.toc{position:relative;top:auto;display:flex;gap:5px;overflow:auto;max-height:none;padding:0 0 8px}.toc-title{display:none}.toc a{white-space:nowrap}.hero{padding:32px}.section{padding:28px}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.topbar-inner{padding:11px 13px}.brand{font-size:10px}.top-actions a,.top-actions button{font-size:9px;padding:7px}.layout{padding:10px}.hero{padding:25px 21px}.section{padding:23px 18px}.section-head{display:block}.section-head .badge{display:inline-block;margin-top:10px}.grid2,.grid3,.field-list{grid-template-columns:1fr}.pair{grid-template-columns:1fr;gap:3px}.steps{grid-template-columns:1fr}table{min-width:560px}}
+@media print{body{background:#fff}.topbar,.progress,.toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.section{box-shadow:none;border-radius:0;margin:0;border:0;padding:14mm 15mm;break-after:page}.section:last-of-type{break-after:auto}.solution{print-color-adjust:exact;-webkit-print-color-adjust:exact}.table-wrap,.card,.callout{break-inside:avoid}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO ACCOUNTING GUIDE<small>WAC · BOOK VALUE · EXIT COST</small></div></div>
+    <div class="top-actions"><a href="#solution">Giải pháp Portfolio</a><button onclick="window.print()">In / Lưu PDF</button></div>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Mục lục">
+    <div class="toc-title">Nội dung</div>
+    <a href="#overview"><span class="n">01</span>Ba lớp giá trị</a>
+    <a href="#framework"><span class="n">02</span>Chọn chế độ kế toán</a>
+    <a href="#wac"><span class="n">03</span>WAC và FIFO</a>
+    <a href="#bond"><span class="n">04</span>Thành phần giá trái phiếu</a>
+    <a href="#book"><span class="n">05</span>Book Value</a>
+    <a href="#tk121"><span class="n">06</span>TK 121</a>
+    <a href="#tk128"><span class="n">07</span>TK 128</a>
+    <a href="#exit"><span class="n">08</span>Exit Cost và P&amp;L</a>
+    <a href="#movement"><span class="n">09</span>Biến động theo nghiệp vụ</a>
+    <a href="#solution"><span class="n">10</span>Giải pháp Portfolio</a>
+    <a href="#sources"><span class="n">11</span>Nguồn tham chiếu</a>
+  </nav>
+  <main>
+    <header class="hero" id="top">
+      <div class="kicker">Tài liệu nghiệp vụ · Bản độc lập với Portfolio Design</div>
+      <h1>Hiểu đúng giá vốn, giá trị ghi sổ và giá vốn xuất</h1>
+      <p>Tài liệu giải thích các khái niệm kế toán được dùng trong bài toán Portfolio: mỗi công thức có định nghĩa, cách đo thành phần, ví dụ số và diễn giải điều gì làm chỉ tiêu tăng, giảm hoặc không đổi. Phần cuối chuyển các nguyên tắc này thành giải pháp dữ liệu/nghiệp vụ ngắn gọn.</p>
+      <div class="hero-pills"><span>WAC Pool · Giá vốn bình quân quản trị</span><span>Book Value · Giá trị ghi sổ</span><span>Exit Cost · Giá vốn xuất</span><span>Không tạo Asset Lot</span></div>
+    </header>
+
+    <section class="section" id="overview">
+      <div class="section-head"><div><div class="section-no">01 / Khung tư duy</div><h2>Một tài sản – ba câu hỏi giá trị</h2><p class="intro">Không dùng một trường COST_PRICE để đại diện đồng thời cho giá vốn quản trị, giá trị kế toán và giá vốn của tài sản đã bán. Ba chỉ tiêu liên quan với nhau nhưng đo lường các mục tiêu khác nhau.</p></div><span class="badge blue">Nền tảng</span></div>
+      <div class="grid3">
+        <div class="card blue"><div class="rule">A · Quản trị nội bộ</div><h3>WAC Pool</h3><div class="metric">Giá vốn bình quân</div><p>Giá trị vốn bình quân trên mỗi đơn vị tài sản còn thuộc Pool. Dùng để quản lý tồn kho, hiệu quả vận hành và tính giá vốn quản trị khi xuất.</p></div>
+        <div class="card violet"><div class="rule">B · Kế toán</div><h3>Book Value</h3><div class="metric">Giá trị ghi sổ</div><p>Giá trị được ghi nhận trên sổ kế toán tại ngày báo cáo. Phụ thuộc loại tài sản, cơ sở đo lường, phân bổ chiết khấu/phụ trội và dự phòng.</p></div>
+        <div class="card teal"><div class="rule">C · Khi bán / tất toán</div><h3>Exit Cost</h3><div class="metric">Giá vốn xuất</div><p>Giá trị của phần tài sản được ghi giảm khi bán, thanh lý hoặc tất toán. Phương pháp xác định phụ thuộc mục đích quản trị và chế độ kế toán.</p></div>
+      </div>
+      <div class="callout info"><strong>Cách phân biệt nhanh:</strong> WAC hỏi “bình quân mỗi đơn vị trong Pool có giá vốn bao nhiêu?”; Book Value hỏi “sổ kế toán đang ghi nhận khoản đầu tư bao nhiêu?”; Exit Cost hỏi “phần tài sản vừa xuất làm giảm giá trị bao nhiêu?”.</div>
+      <div class="grid2">
+        <div class="card"><h3>Ví dụ cùng một tài sản</h3><p>Pool có 800 trái phiếu, tổng giá vốn quản trị 81.500. WAC là 101,875/đơn vị. Nhưng nếu khoản đầu tư được phân loại TK 128, giá trị ghi sổ có thể đang tăng dần do phân bổ chiết khấu hoặc giảm dần do phân bổ phụ trội.</p></div>
+        <div class="card"><h3>Điểm dễ nhầm</h3><p>Giá mua theo Arrangement không tự động là WAC; WAC không tự động là Book Value; số lượng Hold/Block/Wait Delivery không tự động đồng nghĩa với tài sản đã bị bán hoặc đã ghi giảm.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="framework">
+      <div class="section-head"><div><div class="section-no">02 / Căn cứ kế toán</div><h2>Phải xác định chế độ và phân loại tài sản trước khi chọn công thức</h2><p class="intro">Cùng là trái phiếu nhưng mục đích nắm giữ có thể dẫn đến cách hạch toán khác nhau. Không nên suy ra loại tài khoản kế toán từ Arrangement Type, Vanilla Code hoặc Derivative Code.</p></div><span class="badge amber">Finance xác nhận</span></div>
+      <div class="grid2">
+        <div class="card violet"><span class="badge violet">TT99/2025/TT-BTC</span><h3 style="margin-top:10px">Chế độ kế toán doanh nghiệp</h3><p>Thông tư 99 có hiệu lực từ 01/01/2026 và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày này. Vì vậy, nếu năm tài chính bắt đầu 01/07, ngày áp dụng cho năm tài chính đó là 01/07/2026, không phải tự động là 01/01/2026.</p></div>
+        <div class="card blue"><span class="badge blue">TT210/2014 + TT334/2016</span><h3 style="margin-top:10px">Chế độ chuyên ngành công ty chứng khoán</h3><p>TT210 hướng dẫn kế toán cho công ty chứng khoán; TT334 sửa đổi, bổ sung và thay thế Phụ lục 02 và 04 của TT210. Nếu pháp nhân thuộc phạm vi này, Finance cần ánh xạ các nhóm tài sản và tài khoản theo chế độ chuyên ngành, không tự động áp nguyên xi TK 121/128.</p></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Phân loại theo TT99</th><th>Diễn giải</th><th>Nguyên tắc đo lường liên quan trong tài liệu</th></tr></thead><tbody>
+        <tr><td><strong>TK 121 – Chứng khoán kinh doanh</strong></td><td>Chứng khoán nắm giữ với mục đích mua bán để kiếm lời.</td><td>Giá thực tế mua; khi thanh lý/nhượng bán, giá vốn theo bình quân gia quyền hoặc FIFO; xem xét dự phòng khi giá thị trường cuối kỳ thấp hơn giá gốc.</td></tr>
+        <tr><td><strong>TK 128 – Đầu tư nắm giữ đến ngày đáo hạn</strong></td><td>Các khoản đầu tư doanh nghiệp có khả năng và ý định nắm giữ đến ngày đáo hạn để thu lãi/thu hồi vốn; có thể gồm trái phiếu và cho vay; không gồm công cụ phái sinh.</td><td>Giá trị ghi sổ; chiết khấu/phụ trội được phân bổ theo đường thẳng hoặc lãi suất thực; lập dự phòng khi có dấu hiệu/bằng chứng tổn thất.</td></tr>
+      </tbody></table></div>
+      <div class="card" style="margin-top:14px"><h3>Một số nhóm phân loại thường gặp trong tài liệu chuyên ngành</h3><div class="table-wrap"><table><thead><tr><th>Ký hiệu</th><th>Chú thích tiếng Việt</th><th>Cách hiểu khái quát</th></tr></thead><tbody>
+        <tr><td><strong>FVTPL</strong></td><td>Tài sản tài chính ghi nhận theo giá trị hợp lý, chênh lệch vào lãi/lỗ</td><td>Giá trị được cập nhật theo giá trị hợp lý; biến động ghi nhận vào kết quả kinh doanh theo chế độ áp dụng.</td></tr>
+        <tr><td><strong>AFS</strong></td><td>Tài sản tài chính sẵn sàng để bán</td><td>Nhóm phân loại tài sản tài chính theo chế độ chuyên ngành; cách ghi nhận chênh lệch định giá phải theo văn bản áp dụng.</td></tr>
+        <tr><td><strong>HTM</strong></td><td>Đầu tư nắm giữ đến đáo hạn</td><td>Nhóm tài sản giữ để thu dòng tiền hợp đồng đến đáo hạn; phải đối chiếu tiêu chí phân loại và hệ thống tài khoản của chế độ áp dụng.</td></tr>
+        <tr><td><strong>Loans and Receivables</strong></td><td>Các khoản cho vay và phải thu</td><td>Theo dõi khoản gốc phải thu, lãi, lịch thu hồi và tổn thất tín dụng theo quy định áp dụng.</td></tr>
+      </tbody></table></div><p class="tiny">Các nhãn trên là thuật ngữ phân loại thường gặp trong tài liệu kế toán chuyên ngành. Không tự động ánh xạ chúng sang TK 121/128 hoặc cho phép chọn tất cả trong cùng một pháp nhân.</p></div>
+      <div class="callout warn"><strong>Không phân loại theo thời hạn đơn thuần:</strong> trái phiếu trên 12 tháng không mặc nhiên là TK 128. Mục đích nắm giữ và khả năng/ý định giữ đến đáo hạn mới là điểm phải xem xét theo hướng dẫn kế toán. Trái phiếu nắm giữ để mua bán kiếm lời thuộc nhánh TK 121 theo TT99.</div>
+      <div class="callout danger"><strong>Phạm vi của tài liệu:</strong> phần TK 121 và TK 128 bên dưới minh họa theo TT99/2025. Nếu pháp nhân là công ty chứng khoán, cần Finance xác nhận cách ánh xạ theo TT210/334 và các quy định hiện hành áp dụng cho chính pháp nhân đó.</div>
+    </section>
+
+    <section class="section" id="wac">
+      <div class="section-head"><div><div class="section-no">03 / Giá vốn nội bộ</div><h2>WAC Pool – Giá vốn bình quân gia quyền</h2><p class="intro">WAC (Weighted Average Cost – giá vốn bình quân gia quyền) là giá vốn trung bình của mỗi đơn vị tài sản trong một Pool xác định. Pool là phạm vi tài sản được doanh nghiệp quyết định gộp chung để quản trị giá vốn.</p></div><span class="badge blue">Quản trị + TK 121 khi áp dụng</span></div>
+      <h3>3.1. Xác định phạm vi Pool</h3>
+      <p class="small muted">Một khóa Pool có thể được cấu thành từ các chiều sau. Đây là đề xuất quản trị cho Portfolio, không phải bộ chiều bắt buộc được quy định cứng trong TT99.</p>
+      <div class="field-list">
+        <div class="field"><strong>Pháp nhân</strong><span>Đơn vị sở hữu tài sản và lập sổ kế toán.</span></div>
+        <div class="field"><strong>Tài khoản / kho</strong><span>Nơi tài sản được quản lý và ghi nhận quyền sở hữu.</span></div>
+        <div class="field"><strong>Mã công cụ / mã Vanilla</strong><span>Loại chứng khoán và tài sản gốc cần được gộp.</span></div>
+        <div class="field"><strong>Mã tài sản</strong><span>Định danh cụ thể của trái phiếu/chứng khoán.</span></div>
+        <div class="field"><strong>Đồng tiền</strong><span>Không gộp giá trị khác đồng tiền nếu chưa quy đổi theo chính sách.</span></div>
+        <div class="field"><strong>Phương pháp / ngày hiệu lực</strong><span>Moving WAC hay Periodic WAC; thời điểm áp dụng kết quả.</span></div>
+      </div>
+      <h3 style="margin-top:22px">3.2. Công thức WAC cơ bản</h3>
+      <div class="formula">WAC = Pool Cost Value / Owned Quantity<span class="sub">WAC = Tổng giá trị vốn của Pool / Tổng số lượng tài sản doanh nghiệp còn sở hữu trong Pool.</span></div>
+      <div class="use-note">
+        <div class="use-label">Ý nghĩa khi đưa vào sử dụng</div>
+        <p><strong>Dùng cho:</strong> xác định giá vốn bình quân/đơn vị của lượng tài sản còn sở hữu; dùng trong báo cáo vị thế và giá vốn Portfolio nội bộ, đồng thời là đầu vào để tính giá vốn phần chứng khoán kinh doanh khi bán/nhượng bán/hoán đổi nếu doanh nghiệp chọn phương pháp bình quân gia quyền.</p>
+        <p><strong>Báo cáo và tài khoản:</strong> với tài sản thực sự được phân loại là <strong>TK 121</strong>, giá trị còn lại được phản ánh qua số dư TK 121 trên <strong>Báo cáo tình hình tài chính B01-DN, mã số 121</strong>; dự phòng theo TK 2291 trình bày riêng tại mã số 122. Khi bán, phần lãi/lỗ đi qua <strong>TK 515/TK 635</strong>, lên B02-DN mã số 22/23 và thuyết minh B09-DN. B09-DN còn yêu cầu thuyết minh đầu tư theo giá gốc, giá trị hợp lý, dự phòng và biến động số lượng/giá trị. Đây không phải TK 632 – Giá vốn hàng bán.</p>
+        <p><strong>Căn cứ:</strong> <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">TT99/2025/TT-BTC</a> – Phụ lục II, TK 121 mục 1.5–1.6 và phương pháp hạch toán mục 3.1–3.5; Phụ lục IV, mẫu B01-DN, B02-DN, B09-DN.</p>
+        <p class="fine"><strong>Giới hạn:</strong> WAC Pool quản trị không mặc nhiên là giá trị ghi sổ kế toán. Ghi chú TK 121 chỉ áp dụng khi khoản đầu tư đáp ứng phân loại “chứng khoán kinh doanh”; không áp dụng WAC/FIFO cho TK 128 (đầu tư nắm giữ đến ngày đáo hạn).</p>
+      </div>
+      <div class="card blue"><h4>Ví dụ tính WAC tại một thời điểm</h4><div class="pair"><b>Arrangement A</b><span>100 trái phiếu × 98 = 9.800</span></div><div class="pair"><b>Arrangement B</b><span>200 trái phiếu × 101 = 20.200</span></div><div class="pair"><b>Arrangement C</b><span>500 trái phiếu × 103 = 51.500</span></div><div class="pair"><b>Tổng Pool</b><span>800 trái phiếu; tổng giá trị vốn 81.500</span></div><div class="formula light">WAC = 81.500 / 800 = 101,875 / trái phiếu<span class="sub">Mẫu số là 800 đơn vị còn thuộc sở hữu, không phải riêng số lượng Available. Nếu một phần đang Hold/Block nhưng quyền sở hữu chưa chuyển, phần đó vẫn nằm trong Owned Quantity.</span></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Biến số</th><th>Tiếng Việt</th><th>Cách đo lường</th><th>Tác động</th></tr></thead><tbody>
+        <tr><td><strong>Pool Cost Value</strong></td><td>Tổng giá trị vốn của Pool</td><td>Giá trị vốn đầu kỳ + giá trị tài sản nhận đủ điều kiện + điều chỉnh được phép − giá trị trả lại/xuất.</td><td>Tăng khi nhận thêm tài sản hoặc cộng điều chỉnh; giảm khi xuất, trả lại hoặc giảm điều chỉnh.</td></tr>
+        <tr><td><strong>Owned Quantity</strong></td><td>Số lượng còn thuộc sở hữu</td><td>Tổng số lượng tài sản mà doanh nghiệp vẫn có quyền sở hữu, kể cả khi đang Hold, Block hoặc Wait Delivery nếu quyền sở hữu chưa chuyển.</td><td>Tăng khi nhận tài sản; giảm khi trả lại hoặc ghi giảm do bán/chuyển giao quyền sở hữu.</td></tr>
+        <tr><td><strong>WAC</strong></td><td>Giá vốn bình quân đơn vị</td><td>Pool Cost Value chia Owned Quantity.</td><td>Tăng/giảm tùy giá vốn của lượng nhận mới và điều chỉnh so với WAC đang có.</td></tr>
+      </tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Field dữ liệu</th><th>Chú thích tiếng Việt</th><th>Cách đo lường / vai trò</th></tr></thead><tbody>
+        <tr><td><strong>OPENING_QTY</strong></td><td>Số lượng đầu kỳ</td><td>Lượng tài sản thuộc Pool ở đầu kỳ.</td></tr>
+        <tr><td><strong>OPENING_COST_VALUE</strong></td><td>Giá trị vốn đầu kỳ</td><td>Tổng giá trị vốn tương ứng với OPENING_QTY.</td></tr>
+        <tr><td><strong>RECEIPT_QTY / RECEIPT_COST_VALUE</strong></td><td>Số lượng và giá trị nhận vào</td><td>Tổng các lần nhận đủ điều kiện trong kỳ.</td></tr>
+        <tr><td><strong>ELIGIBLE_COST_ADJUSTMENT</strong></td><td>Điều chỉnh giá vốn được phép</td><td>Phí/hoàn phí/điều chỉnh được policy quản trị chấp thuận; không tự động gồm mọi chi phí kế toán.</td></tr>
+        <tr><td><strong>RETURN_QTY / RETURN_VALUE</strong></td><td>Số lượng và giá trị trả lại</td><td>Phải xác định chiều trả: trả nhà cung cấp hay khách hàng trả lại cho doanh nghiệp.</td></tr>
+        <tr><td><strong>EXIT_QTY / EXIT_COST</strong></td><td>Số lượng và giá vốn xuất</td><td>EXIT_COST tính theo WAC trước xuất hoặc phương pháp được cấu hình.</td></tr>
+        <tr><td><strong>CLOSING_QTY / CLOSING_COST_VALUE</strong></td><td>Số lượng và giá trị vốn cuối kỳ</td><td>Phần còn lại sau nhận, điều chỉnh, trả lại và xuất.</td></tr>
+        <tr><td><strong>WAC_UNIT_COST / COST_METHOD / APPLIED_DATE</strong></td><td>WAC đơn vị / phương pháp / ngày hiệu lực</td><td>Lưu kết quả, cách tính và thời điểm có hiệu lực.</td></tr>
+      </tbody></table></div>
+      <div class="callout info"><strong>Vì sao không dùng Available làm mẫu số?</strong> Available chỉ là lượng có thể dùng cho giao dịch mới. Hold, Block hoặc Wait Delivery có thể vẫn là tài sản doanh nghiệp sở hữu. WAC quản trị cần tính trên lượng còn thuộc Pool, không chỉ trên lượng đang rảnh để bán.</div>
+
+      <h3 style="margin-top:22px">3.3. Bình quân liên hoàn (Moving WAC)</h3>
+      <p class="small muted">Tính lại giá vốn bình quân sau mỗi lần nhận tài sản đủ điều kiện ghi nhận. Đây là một cách triển khai WAC; doanh nghiệp phải xác định và áp dụng nhất quán.</p>
+      <div class="formula">WAC_mới = (Q_cũ × WAC_cũ + Q_nhận × Giá_vốn_nhận + Điều_chỉnh_đủ_điều_kiện) / (Q_cũ + Q_nhận)<span class="sub">Q_cũ: số lượng trước khi nhận · WAC_cũ: giá vốn bình quân cũ · Q_nhận: số lượng mới nhận · Giá_vốn_nhận: giá vốn mỗi đơn vị mới nhận · Điều_chỉnh_đủ_điều_kiện: tổng giá trị chi phí/điều chỉnh được policy cho phép cộng vào Pool.</span></div>
+      <div class="use-note">
+        <div class="use-label">Ý nghĩa khi đưa vào sử dụng</div>
+        <p><strong>Dùng cho:</strong> cập nhật ngay đơn giá vốn sau mỗi lần nhận tài sản; hữu ích cho báo cáo giá vốn theo thời gian thực, kiểm soát giá vốn trước giao dịch và ước tính lãi/lỗ khi xuất.</p>
+        <p><strong>Báo cáo và tài khoản:</strong> báo cáo Portfolio nội bộ là nơi dùng trực tiếp. Nếu dùng để xác định giá vốn xuất của chứng khoán kinh doanh TK 121, kết quả ảnh hưởng số ghi giảm TK 121 và lãi/lỗ qua TK 515 hoặc TK 635; trình bày trên B01-DN, B02-DN và thuyết minh B09-DN như ghi chú tại công thức WAC cơ bản.</p>
+        <p><strong>Căn cứ:</strong> TT99/2025/TT-BTC, Phụ lục II, TK 121 mục 1.5 cho phép phương pháp bình quân gia quyền và yêu cầu nhất quán; mục 1.2, 3.1–3.2 quy định giá ghi nhận ban đầu và chi phí mua chứng khoán kinh doanh.</p>
+        <p class="fine"><strong>Điểm cần Finance chốt:</strong> TT99 quy định phương pháp “bình quân gia quyền”, không bắt buộc gọi cụ thể là “bình quân liên hoàn/Moving”. Phần “Điều chỉnh đủ điều kiện” trong công thức là quy tắc của Pool quản trị; không tự động cộng phí môi giới, phí giao dịch, phí thông tin, phí ngân hàng vào giá gốc TK 121 vì TT99 hướng dẫn các chi phí mua này vào TK 635.</p>
+      </div>
+      <div class="card blue"><h4>Ví dụ tính sau một lần nhận</h4><div class="pair"><b>Pool hiện tại</b><span>100 trái phiếu × 98 = 9.800</span></div><div class="pair"><b>Nhận thêm</b><span>200 trái phiếu × 101 = 20.200</span></div><div class="pair"><b>Điều chỉnh đủ điều kiện</b><span>+300 chi phí quản trị được policy phê duyệt</span></div><div class="pair"><b>Tổng sau nhận</b><span>300 trái phiếu; tổng giá trị 30.300</span></div><div class="formula light">WAC mới = (9.800 + 20.200 + 300) / 300 = 101<span class="sub">WAC tăng từ 98 lên 101. Khoản +300 chỉ được cộng nếu thuộc loại điều chỉnh được policy cho phép; khoản này làm tăng giá trị Pool nhưng không làm tăng số lượng.</span></div></div>
+
+      <h3 style="margin-top:22px">3.4. Bình quân định kỳ (Periodic WAC)</h3>
+      <p class="small muted">Tổng hợp giá trị đầu kỳ và các lần nhận trong kỳ để tính một mức bình quân cho kỳ. Khi có trả lại nhà cung cấp, cần loại trừ cả số lượng và giá trị tương ứng.</p>
+      <div class="formula">WAC_kỳ = (Giá_trị_đầu_kỳ + Giá_trị_nhận_trong_kỳ + Điều_chỉnh − Giá_trị_trả_lại) / (Số_lượng_đầu_kỳ + Số_lượng_nhận − Số_lượng_trả_lại)<span class="sub">Giá trị và số lượng nhận/trả phải cùng phạm vi Pool và cùng kỳ tính.</span></div>
+      <div class="use-note">
+        <div class="use-label">Ý nghĩa khi đưa vào sử dụng</div>
+        <p><strong>Dùng cho:</strong> chốt một đơn giá vốn bình quân cho cả kỳ (tháng/quý hoặc kỳ do doanh nghiệp chọn); phù hợp với báo cáo giá vốn cuối kỳ và đối chiếu tổng số lượng – tổng giá trị Pool. Không nhất thiết phản ánh một mức giá vốn được cập nhật ngay sau từng lần nhận.</p>
+        <p><strong>Báo cáo và tài khoản:</strong> dùng trực tiếp cho báo cáo quản trị Portfolio. Đối với TK 121, nếu Finance lựa chọn bình quân gia quyền và phê duyệt cách tính bình quân theo kỳ, kết quả có thể dùng xác định giá vốn phần thanh lý/nhượng bán/hoán đổi; ảnh hưởng TK 121, TK 515/TK 635 và B01-DN, B02-DN, B09-DN.</p>
+        <p><strong>Căn cứ:</strong> TT99/2025/TT-BTC, Phụ lục II, TK 121 mục 1.5 (bình quân gia quyền; áp dụng nhất quán và thuyết minh khi thay đổi phương pháp).</p>
+        <p class="fine"><strong>Giới hạn:</strong> TT99 không gọi riêng thuật toán “Periodic WAC” hay quy định cách xử lý trả lại theo Arrangement như ví dụ này. Chu kỳ, thời điểm khóa sổ, cách định giá hàng trả lại và phạm vi Pool phải được Finance phê duyệt; phí mua thuộc TK 121 cần tuân thủ riêng mục 1.2 và 3.2, không tự động vốn hóa vào Pool kế toán.</p>
+      </div>
+      <div class="card blue"><h4>Ví dụ tính WAC cuối kỳ có nhận, điều chỉnh và trả lại</h4><div class="pair"><b>Đầu kỳ</b><span>100 trái phiếu; giá trị 9.800</span></div><div class="pair"><b>Nhận trong kỳ</b><span>200 × 101 + 500 × 103 = 71.700</span></div><div class="pair"><b>Điều chỉnh đủ điều kiện</b><span>+500</span></div><div class="pair"><b>Trả nhà cung cấp</b><span>20 trái phiếu thuộc Arrangement B × 101 = 2.020</span></div><div class="pair"><b>Số lượng cuối kỳ</b><span>100 + 200 + 500 − 20 = 780</span></div><div class="pair"><b>Giá trị Pool cuối kỳ</b><span>9.800 + 71.700 + 500 − 2.020 = 79.980</span></div><div class="formula light">WAC_kỳ = 79.980 / 780 = 102,5385 ≈ 102,54 / trái phiếu<span class="sub">Ví dụ giả định 20 trái phiếu trả lại chính là lượng đã nhận từ Arrangement B nên giá trị trả lại được tính theo giá vốn nguồn B là 101/đơn vị. Thực tế phải lấy giá trị trả lại theo chứng từ và policy đã duyệt.</span></div></div>
+      <div class="callout warn"><strong>Phân biệt trả lại nhà cung cấp và khách hàng trả lại doanh nghiệp:</strong> trả lại nhà cung cấp làm giảm Pool; khách hàng trả lại tài sản có thể làm tăng lại tài sản của doanh nghiệp. Phải xác định giá trị hoàn nhập và ngày hiệu lực theo policy, không gom cả hai chiều vào một phép trừ.</div>
+
+      <h3 style="margin-top:22px">3.5. FIFO – Nhập trước, xuất trước</h3>
+      <p class="small muted">FIFO (First In, First Out) giả định tài sản nhận trước được tính xuất trước. Mỗi lần xuất có thể sử dụng nhiều mức giá vốn theo thứ tự các lần nhận.</p>
+      <div class="formula">FIFO_Exit_Cost = Σ (Số_lượng_lấy_từ_từng_lớp_nhận × Giá_vốn_đơn_vị_của_lớp_nhận)<span class="sub">Phân bổ số lượng xuất lần lượt từ lớp nhận cũ nhất sang lớp nhận mới hơn cho đến khi đủ số lượng xuất.</span></div>
+      <div class="use-note">
+        <div class="use-label">Ý nghĩa khi đưa vào sử dụng</div>
+        <p><strong>Dùng cho:</strong> xác định giá vốn phần tài sản xuất theo giả định nhận trước – xuất trước; tạo báo cáo giá vốn/realized P&amp;L theo thứ tự nhận và kiểm tra giá trị nguồn còn lại sau xuất.</p>
+        <p><strong>Báo cáo và tài khoản:</strong> với chứng khoán kinh doanh TK 121, FIFO là một trong hai phương pháp được phép để xác định giá vốn khi thanh lý, nhượng bán hoặc hoán đổi. Giá trị xuất làm giảm TK 121; chênh lệch lãi/lỗ được ghi nhận qua TK 515/TK 635; số dư cuối kỳ lên B01-DN và kết quả lên B02-DN, chi tiết ở B09-DN.</p>
+        <p><strong>Căn cứ:</strong> TT99/2025/TT-BTC, Phụ lục II, TK 121 mục 1.4–1.5 và mục 3.4–3.5; Phụ lục IV, mẫu B01-DN, B02-DN, B09-DN.</p>
+        <p class="fine"><strong>Điều kiện dữ liệu:</strong> hệ thống phải giữ được ngày nhận, số lượng và giá vốn còn lại theo từng nguồn/lớp nhận để phân bổ đúng thứ tự. Có thể tận dụng Arrangement/Allocation Detail nếu dữ liệu nguồn đủ chi tiết; quy định cho phép FIFO không đồng nghĩa pháp luật bắt buộc phải có một bảng Asset Lot riêng. Không áp dụng FIFO này cho TK 128.</p>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Nguồn nhận</th><th class="right">Số lượng</th><th class="right">Giá vốn/đơn vị</th><th class="right">Giá trị vốn</th></tr></thead><tbody>
+        <tr><td>Arrangement A</td><td class="right">100</td><td class="right">98</td><td class="right">9.800</td></tr>
+        <tr><td>Arrangement B</td><td class="right">200</td><td class="right">101</td><td class="right">20.200</td></tr>
+        <tr><td>Arrangement C</td><td class="right">500</td><td class="right">103</td><td class="right">51.500</td></tr>
+        <tr class="total"><td>Tổng Pool</td><td class="right">800</td><td class="right">101,875 bình quân</td><td class="right">81.500</td></tr>
+      </tbody></table></div>
+      <div class="grid2">
+        <div class="card blue"><h4>Bán 100 theo WAC</h4><div class="metric">10.187,50</div><p>100 × 101,875. Phần xuất được định giá theo giá vốn bình quân chung.</p></div>
+        <div class="card teal"><h4>Bán 100 theo FIFO</h4><div class="metric">9.800</div><p>100 × 98 từ nguồn nhận đầu tiên. Khi xuất vượt 100, phần tiếp theo lấy giá vốn của nguồn nhận kế tiếp.</p></div>
+      </div>
+      <div class="card blue"><h4>Ví dụ tính FIFO khi xuất qua nhiều lớp nhận</h4><p>Giả sử xuất 250 trái phiếu từ Pool gồm Arrangement A (100 × 98), B (200 × 101) và C (500 × 103).</p><div class="pair"><b>Lớp A – nhận trước</b><span>100 × 98 = 9.800</span></div><div class="pair"><b>Lớp B – lấy phần còn thiếu</b><span>150 × 101 = 15.150</span></div><div class="pair"><b>Tổng giá vốn xuất FIFO</b><span>9.800 + 15.150 = 24.950</span></div><div class="formula light">FIFO_Exit_Cost = 100 × 98 + 150 × 101 = 24.950<span class="sub">Sau xuất còn 550 trái phiếu: 50 từ B và 500 từ C, giá trị còn lại = 50 × 101 + 500 × 103 = 56.550. Đối chiếu: 24.950 + 56.550 = 81.500, bằng tổng giá trị Pool trước xuất.</span></div></div>
+      <p class="small muted">Theo TT99, với chứng khoán kinh doanh TK 121, khi thanh lý/nhượng bán/hoán đổi, giá vốn được xác định theo bình quân gia quyền hoặc FIFO, tính theo từng loại chứng khoán; phương pháp đã chọn phải nhất quán qua các kỳ. Moving/Periodic là cách tổ chức phép tính bình quân cần được Finance xác nhận cho chính sách kế toán và báo cáo quản trị của doanh nghiệp.</p>
+
+      <h3 style="margin-top:22px">3.6. Điều gì làm WAC thay đổi?</h3>
+      <div class="table-wrap"><table><thead><tr><th>Sự kiện</th><th>Số lượng sở hữu</th><th>Tổng giá trị Pool</th><th>WAC đơn vị</th></tr></thead><tbody>
+        <tr><td>Nhận tài sản có giá vốn cao hơn WAC</td><td>Tăng</td><td>Tăng</td><td>Thường tăng</td></tr>
+        <tr><td>Nhận tài sản có giá vốn thấp hơn WAC</td><td>Tăng</td><td>Tăng</td><td>Thường giảm</td></tr>
+        <tr><td>Thêm chi phí quản trị được duyệt vào Pool</td><td>Không đổi</td><td>Tăng</td><td>Tăng</td></tr>
+        <tr><td>Hoàn phí/điều chỉnh giảm giá vốn</td><td>Không đổi</td><td>Giảm</td><td>Giảm</td></tr>
+        <tr><td>MAKE chuyển tài sản giữa Vanilla/Derivative</td><td>Không đổi nếu chỉ chuyển layer</td><td>Không đổi</td><td>Không đổi</td></tr>
+        <tr><td>CONFIRM / PAY / HOLD / BLOCK</td><td>Không đổi nếu quyền sở hữu còn nguyên</td><td>Không đổi</td><td>Không đổi</td></tr>
+        <tr><td>Xuất theo đúng WAC hiện tại</td><td>Giảm</td><td>Giảm theo lượng xuất × WAC trước xuất</td><td>Thường không đổi ngay sau xuất</td></tr>
+        <tr><td>Giá thị trường tăng/giảm</td><td>Không đổi</td><td>Không đổi theo WAC lịch sử</td><td>Không đổi; xử lý kế toán khác nếu cần</td></tr>
+      </tbody></table></div>
+      <div class="callout info"><strong>Điều kiện để giữ nguyên giá vốn trong CONFIRM / PAY / HOLD / BLOCK:</strong> chỉ xem đây là thay đổi trạng thái/phân bổ nội bộ khi doanh nghiệp vẫn giữ quyền sở hữu tài sản. Theo TT99, TK 121 được ghi nhận tại thời điểm nhà đầu tư có quyền sở hữu (Phụ lục II, TK 121 mục 1.2); vì vậy tên trạng thái trong hệ thống không thay thế việc kiểm tra hợp đồng, thời điểm chuyển quyền và bản chất giao dịch.</div>
+      <div class="card teal"><h4>Ví dụ số về tác động lên WAC</h4><p>Pool ban đầu có 800 trái phiếu, tổng giá trị 81.500, WAC = 101,875.</p>
+        <div class="pair"><b>Cộng 500 chi phí quản trị đủ điều kiện</b><span>Giá trị Pool mới = 81.500 + 500 = 82.000</span></div>
+        <div class="formula light">WAC sau điều chỉnh = 82.000 / 800 = 102,50</div>
+        <div class="mini-use"><strong>Dùng cho:</strong> báo cáo giá vốn quản trị sau khi ghi nhận khoản điều chỉnh được policy cho phép. <strong>Tài khoản/BCTC:</strong> chỉ tiêu quản trị Portfolio; không tự động ghi Nợ TK 121. Nếu bản chất là phí mua chứng khoán kinh doanh thuộc TT99, hạch toán TK 635 theo Phụ lục II, TK 121 mục 1.2 và 3.2; không cộng khoản đó vào giá vốn kế toán TK 121.</div>
+
+        <div class="pair"><b>MAKE chỉ chuyển giữa các layer</b><span>Không thay đổi tổng số lượng sở hữu và tổng giá trị Pool</span></div>
+        <div class="formula light">WAC sau MAKE = 81.500 / 800 = 101,875</div>
+        <div class="mini-use"><strong>Dùng cho:</strong> kiểm soát tổng giá vốn khi chuyển phân loại/layer Vanilla – Derivative trên báo cáo vận hành. <strong>Tài khoản/BCTC:</strong> không phát sinh bút toán TK 121 chỉ vì chuyển layer nội bộ nếu cùng pháp nhân, cùng chủ sở hữu và không có chuyển giao quyền; đây là logic quản trị/thiết kế hệ thống, không phải công thức được TT99 quy định. Nếu giao dịch thực tế làm thay đổi quyền sở hữu hoặc phân loại kế toán, Finance phải đánh giá theo bản chất giao dịch.</div>
+
+        <div class="pair"><b>Xuất 100 theo WAC hiện tại</b><span>Đơn giá xuất lấy bằng WAC trước thời điểm xuất</span></div>
+        <div class="formula light">Exit Cost = 100 × 101,875 = 10.187,50</div>
+        <div class="mini-use"><strong>Dùng cho:</strong> tính giá vốn phần đã bán/nhượng bán/hoán đổi và lãi/lỗ thực hiện. <strong>Tài khoản/BCTC:</strong> nếu là TK 121, ghi giảm TK 121; phần lãi ghi TK 515, phần lỗ ghi TK 635; chi phí bán ghi TK 635. Kết quả đi vào B01-DN và B02-DN (mã số 22/23), thuyết minh B09-DN. <strong>Căn cứ:</strong> TT99, Phụ lục II, TK 121 mục 1.5 và 3.4–3.5.</div>
+
+        <div class="pair"><b>Sau xuất theo đúng WAC</b><span>Giá trị và số lượng còn lại đều giảm theo cùng đơn giá xuất</span></div>
+        <div class="formula light">WAC còn lại = (81.500 − 10.187,50) / (800 − 100) = 101,875</div>
+        <div class="mini-use"><strong>Dùng cho:</strong> đối chiếu giá trị Pool còn lại sau giao dịch, chứng minh phép xuất theo WAC không tự làm thay đổi đơn giá bình quân. <strong>Tài khoản/BCTC:</strong> báo cáo Pool nội bộ; với TK 121, phần giá trị còn lại là số dư TK 121 trên B01-DN mã số 121. Đây là phép kiểm tra số học/đối soát, không phải một bút toán kế toán độc lập.</div>
+        <p class="small muted">Giá thị trường thay đổi nhưng không phát sinh nhận, xuất hoặc điều chỉnh giá vốn thì WAC lịch sử vẫn là 101,875; việc đánh giá tổn thất kế toán được theo dõi riêng.</p>
+      </div>
+      <div class="use-note">
+        <div class="use-label">Ý nghĩa khi theo dõi biến động thị trường</div>
+        <p><strong>Dùng cho:</strong> giữ riêng giá vốn lịch sử với giá thị trường để báo cáo Portfolio không biến động WAC chỉ vì giá tham chiếu lên/xuống.</p>
+        <p><strong>Báo cáo và tài khoản:</strong> nếu chứng khoán kinh doanh TK 121 có giá trị thị trường thấp hơn giá gốc tại thời điểm cuối kỳ, đánh giá dự phòng theo TK 2291; trình bày riêng tại B01-DN mã số 122 và chi phí dự phòng trong B02-DN mã số 23/TK 635 theo hướng dẫn áp dụng. Không điều chỉnh ngược WAC lịch sử của Pool.</p>
+        <p><strong>Căn cứ:</strong> TT99/2025/TT-BTC, Phụ lục II, TK 121 mục 1.6 và hướng dẫn TK 229; Phụ lục IV, mẫu B01-DN, B02-DN, B09-DN.</p>
+        <p class="fine">Việc trích lập dự phòng không áp dụng máy móc cho mọi tài sản hoặc cho TK 128 theo cùng phép thử giá thị trường; TK 128 có điều kiện dự phòng dựa trên dấu hiệu/bằng chứng tổn thất riêng.</p>
+      </div>
+      <div class="callout danger"><strong>Không đưa dự phòng kế toán vào WAC quản trị một cách tự động.</strong> WAC phản ánh giá vốn theo policy của Pool; dự phòng là điều chỉnh kế toán theo cơ sở và quy định áp dụng. Nên lưu riêng để tránh làm sai cả hai chỉ tiêu.</div>
+    </section>
+
+    <section class="section" id="bond">
+      <div class="section-head"><div><div class="section-no">04 / Giá trái phiếu</div><h2>Các thành phần tạo nên giá mua, tiền thanh toán và lãi</h2><p class="intro">Một giao dịch trái phiếu có thể có mệnh giá, giá sạch, lãi coupon dồn tích và tổng tiền thanh toán. Nếu không tách chúng, giá vốn, lãi phải thu và tiền bán có thể bị tính trùng.</p></div><span class="badge teal">Dữ liệu đầu vào</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Thành phần</th><th>Tiếng Việt</th><th>Cách xác định / đo lường</th><th>Lưu ý</th></tr></thead><tbody>
+        <tr><td><strong>Face Value</strong></td><td>Mệnh giá</td><td>Giá trị gốc được ghi trên trái phiếu.</td><td>Căn cứ tính lãi coupon và gốc thu hồi theo điều khoản.</td></tr>
+        <tr><td><strong>Coupon Rate</strong></td><td>Lãi suất coupon</td><td>Lãi suất danh nghĩa quy định trong điều khoản trái phiếu.</td><td>Có thể cố định hoặc thả nổi.</td></tr>
+        <tr><td><strong>Clean Price</strong></td><td>Giá sạch</td><td>Giá giao dịch trái phiếu chưa cộng phần lãi coupon dồn tích giữa hai kỳ trả lãi.</td><td>Quy ước thị trường; cần biết API đang trả giá sạch hay giá thanh toán.</td></tr>
+        <tr><td><strong>Accrued Coupon Interest</strong></td><td>Lãi coupon dồn tích</td><td>Lãi đã phát sinh theo số ngày nắm giữ/tích lũy nhưng chưa đến ngày thanh toán.</td><td>Phải tách phần trước và sau ngày doanh nghiệp mua tài sản.</td></tr>
+        <tr><td><strong>Dirty Price / Settlement Amount</strong></td><td>Giá thanh toán gồm lãi dồn tích</td><td>Giá sạch + lãi coupon dồn tích theo quy ước thanh toán.</td><td>Nếu giá API đã là giá thanh toán thì không cộng lãi dồn tích lần thứ hai.</td></tr>
+        <tr><td><strong>Discount</strong></td><td>Chiết khấu</td><td>Phần giá mua thấp hơn mệnh giá, sau khi tách lãi dồn tích và các thành phần liên quan.</td><td>Với TK 128, phân bổ dần làm giá trị ghi sổ tăng dần.</td></tr>
+        <tr><td><strong>Premium</strong></td><td>Phụ trội</td><td>Phần giá mua cao hơn mệnh giá, sau khi tách lãi dồn tích và các thành phần liên quan.</td><td>Với TK 128, phân bổ dần làm giá trị ghi sổ giảm dần.</td></tr>
+        <tr><td><strong>Direct Transaction Cost</strong></td><td>Chi phí giao dịch trực tiếp</td><td>Phí môi giới, phí giao dịch, phí ngân hàng và khoản chi trực tiếp khác.</td><td>Cách xử lý khác nhau giữa TK 121 và TK 128.</td></tr>
+      </tbody></table></div>
+      <h3>4.1. Công thức lãi coupon dồn tích – ví dụ theo lãi suất cố định</h3>
+      <div class="formula">Lãi_dồn_tích = Mệnh_giá × Lãi_suất_coupon_năm × Số_ngày_tích_lũy / Cơ_sở_tính_ngày<span class="sub">Cơ sở tính ngày (Day Count Basis – quy ước số ngày) lấy từ điều khoản trái phiếu, ví dụ Actual/365 hoặc quy ước khác. Công thức trên là cách tính minh họa; lịch trả lãi, ngày bắt đầu/kết thúc và quy ước ngày phải lấy theo điều khoản phát hành.</span></div>
+      <div class="card blue"><h4>Ví dụ</h4><p>Mệnh giá 1.000.000; lãi suất coupon 10%/năm; tích lũy 45 ngày; cơ sở 365 ngày.</p><div class="formula light">1.000.000 × 10% × 45 / 365 = 12.328,77<span class="sub">Nếu chu kỳ coupon không đều hoặc lãi suất thả nổi, phải tính theo lịch và công thức trong điều khoản công cụ.</span></div></div>
+      <h3 style="margin-top:20px">4.2. Phân biệt lãi trước ngày mua và lãi sau ngày mua</h3>
+      <div class="grid2">
+        <div class="card amber"><h4>Lãi dồn tích trước ngày mua</h4><p>Thuộc giai đoạn trước khi doanh nghiệp trở thành chủ sở hữu. Theo hướng dẫn TK 121 của TT99, khi thu lãi bằng tiền, phần lãi dồn tích trước khi mua được ghi giảm giá trị khoản đầu tư; không phải doanh thu lãi của giai đoạn doanh nghiệp nắm giữ.</p></div>
+        <div class="card teal"><h4>Lãi phát sinh sau ngày mua</h4><p>Thuộc thời gian doanh nghiệp nắm giữ. Lãi của các kỳ sau ngày mua được ghi nhận vào doanh thu hoạt động tài chính theo quy định áp dụng. Cần tách lãi phải thu và tiền coupon thu thực tế.</p></div>
+      </div>
+      <div class="callout warn"><strong>Điểm BA cần kiểm tra trên API:</strong> `price` / `unitPrice` là giá sạch hay tổng tiền thanh toán? `principal` có phải mệnh giá hay phần gốc của giao dịch? `interestAmount` là lãi trước ngày mua, lãi trong kỳ hay tổng lãi phải thu? Không kết luận chỉ từ tên field.</div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="section-head"><div><div class="section-no">05 / Giá trị kế toán</div><h2>Book Value – Giá trị ghi sổ</h2><p class="intro">Book Value là giá trị được phản ánh trên sổ kế toán tại một ngày cụ thể. Muốn tính được phải biết tài sản thuộc loại nào, được đo lường theo cơ sở nào và có khoản dự phòng/điều chỉnh nào.</p></div><span class="badge violet">Theo phân loại</span></div>
+      <div class="formula">Giá_trị_ghi_sổ_thuần (cách nhìn phân tích) = Giá_trị_ghi_sổ_trước_dự_phòng − Dự_phòng_tương_ứng<span class="sub">Đây là cách trình bày để phân tích giá trị thuần. Tài khoản tài sản và tài khoản dự phòng vẫn được theo dõi riêng theo hệ thống tài khoản kế toán.</span></div>
+      <div class="grid3">
+        <div class="card"><h4>Giá trị trước dự phòng</h4><p>Giá trị đang ghi nhận của khoản đầu tư theo phương pháp kế toán được áp dụng.</p></div>
+        <div class="card"><h4>Dự phòng / tổn thất</h4><p>Khoản giảm trừ đã ghi nhận theo quy định và bằng chứng tổn thất; không phải chỉ tiêu do Portfolio tự suy ra từ giá thị trường.</p></div>
+        <div class="card"><h4>Giá trị thuần</h4><p>Giá trị phân tích sau khi trừ khoản dự phòng tương ứng, phục vụ đối chiếu và báo cáo.</p></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Field gợi ý</th><th>Chú thích tiếng Việt</th><th>Cần lưu gì</th></tr></thead><tbody>
+        <tr><td><strong>ACCOUNTING_REGIME</strong></td><td>Chế độ kế toán</td><td>TT99 doanh nghiệp / chế độ chuyên ngành công ty chứng khoán / chế độ khác được phê duyệt.</td></tr>
+        <tr><td><strong>ACCOUNTING_CLASS</strong></td><td>Phân loại kế toán</td><td>Loại tài sản theo chế độ được áp dụng; không suy ra chỉ từ mã sản phẩm.</td></tr>
+        <tr><td><strong>MEASUREMENT_BASIS</strong></td><td>Cơ sở đo lường</td><td>WAC/FIFO, giá trị phân bổ theo đường thẳng/lãi suất thực hoặc cơ sở khác theo loại tài sản.</td></tr>
+        <tr><td><strong>INITIAL_RECOGNITION</strong></td><td>Ghi nhận ban đầu</td><td>Ngày có quyền sở hữu, khối lượng, giá thực tế, đồng tiền và chứng từ.</td></tr>
+        <tr><td><strong>PRICE_COMPONENTS</strong></td><td>Thành phần giá</td><td>Mệnh giá, giá sạch, lãi dồn tích, chiết khấu, phụ trội và chi phí giao dịch.</td></tr>
+        <tr><td><strong>AMORTIZATION</strong></td><td>Phân bổ</td><td>Phương pháp, lãi suất thực, số kỳ, lịch coupon, tiền coupon, gốc thu hồi.</td></tr>
+        <tr><td><strong>VALUATION_ADJUSTMENT</strong></td><td>Điều chỉnh định giá</td><td>Dự phòng, điều chỉnh tỷ giá, điều chỉnh giá trị hợp lý nếu chế độ yêu cầu.</td></tr>
+        <tr><td><strong>OUTPUT_VALUES</strong></td><td>Kết quả định giá</td><td>Giá trị trước dự phòng, dự phòng, giá trị thuần, ngày định giá.</td></tr>
+      </tbody></table></div>
+      <div class="callout danger"><strong>Không nên lưu một field BOOK_VALUE duy nhất.</strong> Cần lưu/đối chiếu riêng giá trị trước dự phòng, loại dự phòng, số dự phòng, ngày định giá và giá trị thuần để giải thích được số liệu và đối chiếu sổ cái. Với tài sản có gốc ngoại tệ, phải theo dõi và đánh giá chênh lệch tỷ giá theo hướng dẫn tài khoản liên quan; chênh lệch tỷ giá không phải WAC.</div>
+    </section>
+
+    <section class="section" id="tk121">
+      <div class="section-head"><div><div class="section-no">06 / TT99 – TK 121</div><h2>TK 121 – Chứng khoán kinh doanh</h2><p class="intro">Áp dụng với chứng khoán được nắm giữ để mua bán kiếm lời. TT99 quy định theo dõi chi tiết theo từng loại chứng khoán, giá mua thực tế và đồng tiền đầu tư.</p></div><span class="badge violet">Trading</span></div>
+      <h3>6.1. Ghi nhận ban đầu và chi phí mua</h3>
+      <div class="pair"><b>Giá trị ghi nhận TK 121</b><span>Căn cứ giá thực tế mua chứng khoán tại thời điểm quyền sở hữu được xác lập theo quy tắc áp dụng.</span></div>
+      <div class="pair"><b>Phí mua</b><span>Phí môi giới, phí giao dịch, phí thông tin, phí ngân hàng… được hạch toán vào chi phí tài chính TK 635 theo hướng dẫn TK 121, không cộng mặc định vào giá trị TK 121.</span></div>
+      <div class="callout info"><strong>Ảnh hưởng:</strong> mua thêm chứng khoán làm tăng TK 121; chi phí mua làm tăng chi phí tài chính TK 635, không làm tăng nguyên giá khoản đầu tư theo cách xử lý TK 121 trong TT99.</div>
+      <h3 style="margin-top:20px">6.2. Giá vốn khi bán: bình quân gia quyền hoặc FIFO</h3>
+      <div class="formula">Giá_vốn_chứng_khoán_bán = Số_lượng_bán × Giá_vốn_đơn_vị_theo_WAC_hoặc_FIFO<span class="sub">Phải tính theo từng loại chứng khoán và áp dụng nhất quán phương pháp đã chọn giữa các kỳ kế toán.</span></div>
+      <p class="small muted">Ví dụ ở phần WAC: nếu bán 100 trái phiếu, giá vốn theo WAC là 10.187,50; theo FIFO là 9.800. Đây là hai kết quả từ hai phương pháp được TT99 cho phép đối với chứng khoán kinh doanh, không phải hai con số được cộng với nhau.</p>
+      <h3 style="margin-top:20px">6.3. Lãi coupon và phần lãi dồn tích trước ngày mua</h3>
+      <ul>
+        <li>Nếu lãi trái phiếu được chia bằng tiền, phần lãi dồn tích trước khi doanh nghiệp mua khoản đầu tư được ghi giảm TK 121 khi thu.</li>
+        <li>Phần lãi của các kỳ sau ngày doanh nghiệp mua được ghi nhận vào doanh thu hoạt động tài chính TK 515.</li>
+        <li>Nếu tiền lãi được sử dụng để mua bổ sung chứng khoán ngay, cách ghi nhận theo hướng dẫn TK 121 có thể làm tăng TK 121 và ghi nhận TK 515 tương ứng.</li>
+      </ul>
+      <h3 style="margin-top:20px">6.4. Dự phòng giảm giá chứng khoán kinh doanh</h3>
+      <p class="small muted">Tại thời điểm kết thúc kỳ kế toán, nếu giá trị thị trường của chứng khoán kinh doanh thấp hơn giá gốc thì doanh nghiệp phải trích lập dự phòng tổn thất theo hướng dẫn TK 229.</p>
+      <div class="formula light">Dự_phòng: xác định theo hướng dẫn TK 229 và dữ liệu giá thị trường hợp lệ<span class="sub">Không tự đặt công thức dự phòng trong Portfolio nếu chưa chốt nguồn giá, ngày giá, đơn vị tính và cách tính theo hướng dẫn TK 229.</span></div>
+      <p class="small muted">Khi giá thị trường cải thiện hoặc khi bán chứng khoán, khoản dự phòng tương ứng có thể được hoàn nhập/xử lý. Phần dự phòng được giải phóng phải được ghi riêng, không trộn vào WAC quản trị.</p>
+      <h3 style="margin-top:20px">6.5. Kết quả khi bán chứng khoán kinh doanh</h3>
+      <div class="formula">Lãi_lỗ_bán_trước_chi_phí_bán = Tiền_thu_bán + Dự_phòng_tương_ứng_được_hoàn_nhập − Giá_trị_ghi_sổ_chứng_khoán_bán<span class="sub">Nếu kết quả dương: phần chênh lệch lãi ghi nhận theo hướng dẫn TK 515. Nếu âm: phần chênh lệch lỗ ghi nhận theo hướng dẫn TK 635. Chi phí bán chứng khoán được ghi nhận riêng vào TK 635.</span></div>
+      <div class="card blue"><h4>Ví dụ minh họa</h4><p>Tiền thu bán 10.800; giá trị ghi sổ của chứng khoán bán 10.000; dự phòng tương ứng được hoàn nhập 200.</p><div class="formula light">10.800 + 200 − 10.000 = 1.000 lãi trước phí bán</div><p>Nếu phí bán là 100, chi phí bán được ghi riêng; kết quả sau khi xét phí bán còn 900.</p></div>
+      <div class="callout warn"><strong>Phân biệt giá trị ghi sổ và giá bán:</strong> giá bán không tự động trở thành giá trị ghi sổ mới của phần chứng khoán còn lại. Khi bán, phải ghi giảm phần tài sản đã bán theo giá trị ghi sổ và phương pháp giá vốn phù hợp.</div>
+    </section>
+
+    <section class="section" id="tk128">
+      <div class="section-head"><div><div class="section-no">07 / TT99 – TK 128</div><h2>TK 128 – Đầu tư nắm giữ đến ngày đáo hạn</h2><p class="intro">Dùng cho khoản đầu tư có khả năng và ý định nắm giữ đến đáo hạn để thu lãi/thu hồi vốn. Với trái phiếu, tài khoản này phản ánh khoản đầu tư không được nắm giữ nhằm mục đích mua bán kiếm lời; không phản ánh công cụ phái sinh.</p></div><span class="badge teal">Held to maturity</span></div>
+      <h3>7.1. Chiết khấu và phụ trội là gì?</h3>
+      <div class="grid2">
+        <div class="card teal"><h4>Chiết khấu</h4><div class="metric">Mua thấp hơn mệnh giá</div><p>Ví dụ mệnh giá 1.000.000, giá mua 980.000. Chiết khấu 20.000. Khi phân bổ dần, giá trị ghi sổ TK 128 tăng dần về mệnh giá nếu không có yếu tố khác.</p></div>
+        <div class="card amber"><h4>Phụ trội</h4><div class="metric">Mua cao hơn mệnh giá</div><p>Ví dụ mệnh giá 1.000.000, giá mua 1.020.000. Phụ trội 20.000. Khi phân bổ dần, giá trị ghi sổ TK 128 giảm dần về mệnh giá nếu không có yếu tố khác.</p></div>
+      </div>
+      <div class="callout warn"><strong>Lưu ý về giá mua thứ cấp:</strong> TT99 mô tả chiết khấu/phụ trội ở phần TK 128 theo chênh lệch giá phát hành và mệnh giá trong hướng dẫn. Với trái phiếu mua lại trên thị trường thứ cấp, phải tách lãi dồn tích và xác định cơ sở giá trị mua/chiết khấu/phụ trội theo hồ sơ và chính sách kế toán cụ thể; không lấy chênh lệch giữa mệnh giá và dirty price một cách máy móc.</div>
+
+      <h3 style="margin-top:20px">7.2. Phương pháp đường thẳng</h3>
+      <p class="small muted">Phân bổ đều tổng chiết khấu hoặc phụ trội trong thời gian còn lại của khoản đầu tư theo số kỳ được xác định.</p>
+      <div class="formula">Chiết_khấu_phân_bổ_mỗi_kỳ = Tổng_chiết_khấu / Số_kỳ_phân_bổ<span class="sub">Với phụ trội, dùng Tổng phụ trội / Số kỳ phân bổ để tính phần phụ trội giảm dần qua từng kỳ.</span></div>
+      <div class="formula">GCA_cuối_kỳ = GCA_đầu_kỳ + Chiết_khấu_phân_bổ − Phụ_trội_phân_bổ − Gốc_đã_thu_hồi<span class="sub">GCA (Gross Carrying Amount – giá trị ghi sổ gộp) là giá trị trước khi trừ dự phòng tổn thất. Công thức minh họa biến động giá trị gốc; coupon tiền mặt và doanh thu lãi được theo dõi riêng theo cách nhận lãi.</span></div>
+      <div class="card blue"><h4>Ví dụ chiết khấu theo đường thẳng</h4><p>Mệnh giá 1.000.000; giá mua 980.000; tổng chiết khấu 20.000; thời hạn phân bổ 2 kỳ bằng nhau.</p><div class="formula light">Chiết khấu mỗi kỳ = 20.000 / 2 = 10.000</div><div class="formula light">GCA sau kỳ 1 = 980.000 + 10.000 = 990.000</div><p>Giá trị ghi sổ gộp tăng vì doanh nghiệp phân bổ thêm chiết khấu vào doanh thu tài chính. Với phụ trội, phần phân bổ làm giá trị ghi sổ giảm.</p></div>
+
+      <h3 style="margin-top:20px">7.3. Phương pháp lãi suất thực</h3>
+      <p class="small muted">Lãi suất thực là tỷ lệ dùng để tính doanh thu lãi từng kỳ trên cơ sở số tiền đầu tư, lãi danh nghĩa, chiết khấu/phụ trội và chi phí mua khoản đầu tư. Theo TT99, doanh nghiệp xác định lãi suất thực để tính và phân bổ số lãi từng kỳ.</p>
+      <div class="formula">GCA_ban_đầu = Σ [Dòng_tiền_tương_lai_t / (1 + r)^t]<span class="sub">r là lãi suất thực theo kỳ. Công thức giá trị hiện tại này diễn giải cách tìm r sao cho giá trị hiện tại của các dòng tiền coupon và gốc theo hợp đồng bằng giá trị ghi nhận ban đầu đã xét các thành phần chi phí/chiết khấu/phụ trội liên quan. Đây là diễn giải toán học của phép xác định lãi suất thực, không phải câu chữ nguyên văn của TT99.</span></div>
+      <div class="formula">Lãi_theo_lãi_suất_thực = GCA_đầu_kỳ × Lãi_suất_thực_của_kỳ<span class="sub">Lãi suất thực theo kỳ phải được suy ra từ dòng tiền hợp đồng và cơ sở tính lãi suất tương ứng; không lấy nguyên lãi suất năm nhân một kỳ nếu chưa quy đổi.</span></div>
+      <div class="formula">GCA_cuối_kỳ = GCA_đầu_kỳ + Lãi_theo_lãi_suất_thực − Coupon_tiền_mặt − Gốc_thu_hồi<span class="sub">Coupon tiền mặt là khoản lãi danh nghĩa nhận trong kỳ; gốc thu hồi là phần mệnh giá được hoàn trả trong kỳ.</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Tình huống</th><th>So sánh lãi</th><th>Ảnh hưởng GCA</th><th>Diễn giải</th></tr></thead><tbody>
+        <tr><td>Mua chiết khấu</td><td>Lãi theo lãi suất thực thường lớn hơn coupon danh nghĩa</td><td>GCA tăng</td><td>Phần chênh lệch lãi được cộng vào giá trị khoản đầu tư.</td></tr>
+        <tr><td>Mua phụ trội</td><td>Lãi theo lãi suất thực thường nhỏ hơn coupon danh nghĩa</td><td>GCA giảm</td><td>Phần chênh lệch được trừ vào giá trị khoản đầu tư; doanh thu lãi được ghi theo lãi suất thực.</td></tr>
+        <tr><td>Thu hồi gốc</td><td>Không phụ thuộc chênh lệch lãi</td><td>GCA giảm</td><td>Giảm theo phần gốc đã được thanh toán.</td></tr>
+      </tbody></table></div>
+      <div class="callout info"><strong>Điểm riêng theo TT99:</strong> khi phân bổ phụ trội, nếu phần phụ trội phân bổ trong kỳ lớn hơn phần lãi theo lãi suất danh nghĩa của kỳ, phần chênh lệch được hạch toán vào chi phí tài chính. Với trái phiếu lãi suất thả nổi được xác định lại định kỳ, thời gian phân bổ chiết khấu/phụ trội cần xem xét theo điều kiện triệt tiêu lợi thế/bất lợi khi cập nhật lãi suất.</div>
+
+      <h3 style="margin-top:20px">7.4. Dự phòng tổn thất và thanh lý trước hạn</h3>
+      <p class="small muted">Đối với TK 128, tại cuối kỳ nếu có dấu hiệu hoặc bằng chứng cho thấy khoản đầu tư có thể bị tổn thất thì phải xem xét lập dự phòng theo hướng dẫn TK 229. Không áp dụng máy móc quy tắc “giá thị trường thấp hơn giá gốc” của TK 121 cho mọi khoản TK 128.</p>
+      <div class="formula">Lãi_lỗ_thanh_lý_trước_hạn = Tiền_thu_thanh_lý + Dự_phòng_tương_ứng_được_xử_lý − Giá_trị_ghi_sổ_của_phần_đầu_tư_thanh_lý<span class="sub">Phần chênh lệch được ghi nhận vào doanh thu hoạt động tài chính nếu lãi hoặc chi phí tài chính nếu lỗ, theo hướng dẫn TK 128. Chi phí giao dịch phát sinh được xử lý riêng theo bản chất và chính sách áp dụng.</span></div>
+      <div class="card teal"><h4>Ví dụ bán 40% khoản đầu tư</h4><p>100 trái phiếu có GCA 990.000 và dự phòng tương ứng 5.000. Bán 40 trái phiếu; giả định phân bổ theo tỷ lệ số lượng.</p><div class="pair"><b>GCA ghi giảm</b><span>990.000 × 40% = 396.000</span></div><div class="pair"><b>Dự phòng được giải phóng</b><span>5.000 × 40% = 2.000</span></div><div class="pair"><b>Tiền thu bán</b><span>400.000</span></div><div class="formula light">400.000 + 2.000 − 396.000 = 6.000 lãi trước chi phí khác</div><p class="tiny">Giả định phân bổ theo tỷ lệ số lượng, không có coupon/lãi phải thu hoặc khoản điều chỉnh khác. Cách phân bổ thực tế phải do Finance xác nhận.</p></div>
+    </section>
+
+    <section class="section" id="exit">
+      <div class="section-head"><div><div class="section-no">08 / Khi bán hoặc tất toán</div><h2>Exit Cost và Realized P&amp;L</h2><p class="intro">Exit Cost là giá trị vốn của phần tài sản đã xuất/ghi giảm. Realized P&amp;L là lãi/lỗ thực hiện khi so sánh khoản thu từ giao dịch với giá trị tài sản bị ghi giảm và các chi phí liên quan.</p></div><span class="badge teal">Quản trị và kế toán</span></div>
+      <h3>8.1. Management Exit Cost – Giá vốn xuất quản trị</h3>
+      <div class="formula">Management Exit Cost = Exit Quantity × WAC ngay_trước_khi_xuất<span class="sub">Exit Quantity: số lượng thực sự bị loại khỏi Pool quản trị. WAC trước khi xuất: WAC tại thời điểm ngay trước bút toán xuất.</span></div>
+      <p class="small muted">Ví dụ: xuất 100 trái phiếu, WAC ngay trước xuất là 101,875. Giá vốn xuất quản trị = 100 × 101,875 = 10.187,50. Không dùng WAC sau khi đã xử lý giao dịch để tính ngược.</p>
+      <h3 style="margin-top:20px">8.2. Accounting Exit Cost – Giá trị ghi giảm kế toán</h3>
+      <div class="grid2">
+        <div class="card violet"><h4>TK 121</h4><p>Giá trị ghi giảm là giá trị ghi sổ của phần chứng khoán bán, với giá vốn tính theo phương pháp bình quân gia quyền hoặc FIFO đã chọn và áp dụng nhất quán.</p></div>
+        <div class="card teal"><h4>TK 128</h4><p>Giá trị ghi giảm là giá trị ghi sổ của phần khoản đầu tư được thanh lý tại ngày bán. Không thay bằng WAC quản trị; chiết khấu/phụ trội đã phân bổ phải được cập nhật đến ngày thanh lý.</p></div>
+      </div>
+      <h3 style="margin-top:20px">8.3. Tiền bán thuần – Net Sale Proceeds</h3>
+      <div class="formula">Tiền_bán_thuần = Tổng_tiền_bán − Phí_bán − Chi_phí_trực_tiếp_khác<span class="sub">Tổng tiền bán phải được tách phần giá bán tài sản và khoản lãi coupon/lãi phải thu nếu tiền thanh toán đang bao gồm cả lãi dồn tích. Không trừ hai lần cùng một khoản phí.</span></div>
+      <h3 style="margin-top:20px">8.4. Lãi/lỗ quản trị</h3>
+      <div class="formula">Management P&amp;L (lãi/lỗ quản trị) = Tiền_bán_thuần − Management_Exit_Cost<span class="sub">Kết quả dương là lãi quản trị; kết quả âm là lỗ quản trị. Đây không phải mặc nhiên là số lãi/lỗ ghi trên sổ kế toán.</span></div>
+      <h3 style="margin-top:20px">8.5. Dữ liệu đầu vào cần lưu cho một giao dịch xuất</h3>
+      <div class="table-wrap"><table><thead><tr><th>Field</th><th>Chú thích tiếng Việt</th><th>Mục đích</th></tr></thead><tbody>
+        <tr><td><strong>EXIT_QTY</strong></td><td>Số lượng xuất / ghi giảm</td><td>Lượng tài sản thực sự bị ghi giảm.</td></tr>
+        <tr><td><strong>GROSS_PROCEEDS / NET_PROCEEDS</strong></td><td>Tiền bán trước/sau chi phí</td><td>Tách tiền bán tài sản khỏi coupon/lãi phải thu và khoản phí.</td></tr>
+        <tr><td><strong>SELLING_EXPENSE</strong></td><td>Chi phí bán</td><td>Phí môi giới, giao dịch và chi phí trực tiếp được xử lý riêng.</td></tr>
+        <tr><td><strong>WAC_BEFORE_EXIT</strong></td><td>WAC trước khi xuất</td><td>Cơ sở tính giá vốn xuất quản trị.</td></tr>
+        <tr><td><strong>TRANSACTION_ALLOCATION_DETAIL</strong></td><td>Chi tiết phân bổ nguồn giao dịch</td><td>Cho biết số lượng xuất lấy từ từng Arrangement.</td></tr>
+        <tr><td><strong>ACCOUNTING_CLASS / ACCOUNTING_METHOD</strong></td><td>Phân loại / phương pháp kế toán</td><td>Chọn cách tính giá trị ghi giảm phù hợp.</td></tr>
+        <tr><td><strong>GROSS_CARRYING_DERECOGNIZED</strong></td><td>Giá trị ghi sổ gộp bị ghi giảm</td><td>Phần giá trị trước dự phòng bị loại khỏi sổ.</td></tr>
+        <tr><td><strong>PROVISION_RELEASED</strong></td><td>Dự phòng tương ứng được giải phóng</td><td>Phần dự phòng đã trích trước đây gắn với lượng bán.</td></tr>
+        <tr><td><strong>MANAGEMENT_EXIT_COST / ACCOUNTING_EXIT_COST</strong></td><td>Giá vốn xuất quản trị / kế toán</td><td>Giữ riêng hai cách đo nếu phương pháp khác nhau.</td></tr>
+        <tr><td><strong>MGMT_REALIZED_PNL / ACCOUNTING_REALIZED_PNL</strong></td><td>Lãi/lỗ thực hiện quản trị / kế toán</td><td>Đầu ra báo cáo theo từng mục tiêu.</td></tr>
+      </tbody></table></div>
+      <h3 style="margin-top:20px">8.6. Lãi/lỗ kế toán khi ghi giảm</h3>
+      <div class="formula">Accounting P&amp;L (lãi/lỗ kế toán) = Tiền_thu_bán + Dự_phòng_tương_ứng_được_giải_phóng − Giá_trị_ghi_sổ_bị_ghi_giảm − Chi_phí_bán_được_hạch_toán_riêng<span class="sub">Dự phòng chỉ được cộng khi thực sự có số dự phòng đã trích tương ứng với phần tài sản bán. Chi phí bán phải theo cách hạch toán của loại tài sản và chế độ kế toán áp dụng.</span></div>
+      <div class="grid2">
+        <div class="card blue"><h4>Ví dụ quản trị</h4><p>Tiền bán thuần 10.800; giá vốn xuất WAC 10.187,50.</p><div class="formula light">10.800 − 10.187,50 = 612,50 lãi quản trị</div></div>
+        <div class="card violet"><h4>Ví dụ kế toán</h4><p>Tiền thu 10.800; dự phòng được giải phóng 200; giá trị ghi sổ bị ghi giảm 10.000; chi phí bán 100.</p><div class="formula light">10.800 + 200 − 10.000 − 100 = 900 lãi kế toán</div></div>
+      </div>
+      <div class="callout danger"><strong>Điểm ghi nhận xuất:</strong> CONFIRM/PAY thường là giữ chỗ hoặc chuyển trạng thái. Chỉ ghi giảm tài sản khi doanh nghiệp đã đáp ứng điều kiện ghi giảm theo quyền sở hữu, hợp đồng và chính sách kế toán. Không suy ra thời điểm ghi giảm chỉ từ tên trạng thái kỹ thuật DELIVERY.</div>
+    </section>
+
+    <section class="section" id="movement">
+      <div class="section-head"><div><div class="section-no">09 / Theo dõi qua vòng đời</div><h2>WAC, Book Value và Exit Cost biến động theo từng nghiệp vụ</h2><p class="intro">Bảng dưới đây mô tả nguyên tắc nếu nghiệp vụ chỉ thay đổi trạng thái mà không làm thay đổi quyền sở hữu. Cần đối chiếu hợp đồng và điều kiện chuyển giao thực tế để xác định thời điểm ghi giảm.</p></div><span class="badge blue">Đối chiếu nghiệp vụ</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Sự kiện</th><th>WAC Pool</th><th>Book Value</th><th>Exit Cost / P&amp;L</th></tr></thead><tbody>
+        <tr><td><strong>Nhận mua / nhận tài sản</strong></td><td>Owned Qty và Pool Value tăng; WAC mới phụ thuộc giá vốn nhận vào.</td><td>Ghi nhận khoản đầu tư theo cơ sở áp dụng; TK 128 bắt đầu theo dõi phân bổ chiết khấu/phụ trội nếu có.</td><td>Chưa phát sinh giá vốn xuất.</td></tr>
+        <tr><td><strong>Ghi nhận lãi coupon</strong></td><td>Không tự động cộng lãi coupon vào WAC quản trị.</td><td>Ghi nhận lãi/dự thu theo thời kỳ và quy tắc; phân biệt lãi trước ngày mua với lãi sau ngày mua.</td><td>Chưa phát sinh giá vốn xuất.</td></tr>
+        <tr><td><strong>MAKE</strong></td><td>Không đổi nếu chỉ chuyển từ Vanilla sang Derivative trong cùng phạm vi sở hữu.</td><td>Không đổi nếu không có mua/bán, chuyển giao quyền sở hữu hoặc điều chỉnh giá trị.</td><td>Không phát sinh chỉ vì MAKE.</td></tr>
+        <tr><td><strong>CONFIRM</strong></td><td>Không đổi nếu chỉ giữ chỗ Available → Hold.</td><td>Không đổi nếu doanh nghiệp vẫn sở hữu.</td><td>Không phát sinh.</td></tr>
+        <tr><td><strong>PAY</strong></td><td>Không đổi nếu chỉ chuyển Hold → Wait Delivery.</td><td>Không đổi cho đến thời điểm ghi giảm phù hợp.</td><td>Không phát sinh chỉ vì thanh toán/đổi trạng thái.</td></tr>
+        <tr><td><strong>BLOCK / Restriction</strong></td><td>Không đổi nếu chỉ hạn chế khả năng sử dụng.</td><td>Không đổi nếu không có tổn thất hoặc điều chỉnh theo policy.</td><td>Không phát sinh.</td></tr>
+        <tr><td><strong>Giá thị trường giảm</strong></td><td>WAC lịch sử không tự đổi.</td><td>TK 121 có thể phát sinh dự phòng khi giá thị trường cuối kỳ thấp hơn giá gốc; TK 128 xem xét dấu hiệu/bằng chứng tổn thất.</td><td>Chưa phải P&amp;L đã thực hiện từ bán; có thể phát sinh chi phí dự phòng.</td></tr>
+        <tr><td><strong>DELIVERY / bán đủ điều kiện ghi giảm</strong></td><td>Owned Qty và Pool Value giảm; giá vốn xuất quản trị dùng WAC trước xuất.</td><td>Ghi giảm phần giá trị ghi sổ tương ứng; xử lý dự phòng tương ứng nếu có.</td><td>Phát sinh Exit Cost và Realized P&amp;L.</td></tr>
+        <tr><td><strong>Thu hồi gốc khi đáo hạn</strong></td><td>Giảm lượng và giá trị Pool theo chính sách quản trị.</td><td>TK 128 giảm theo gốc thu hồi/giá trị ghi sổ; phần lãi cuối kỳ được ghi nhận riêng.</td><td>Không nhất thiết là “bán”; là sự kiện tất toán/thu hồi đầu tư và ghi giảm khoản đầu tư.</td></tr>
+      </tbody></table></div>
+      <div class="steps">
+        <div class="step"><div class="num">01 · NHẬN</div><strong>Tăng tài sản</strong><p>Ghi nhận lượng và giá trị nguồn đủ điều kiện.</p></div>
+        <div class="step"><div class="num">02 · PHÂN BỔ</div><strong>Chuyển layer</strong><p>MAKE/Derivative không tạo thêm tài sản mới nếu chỉ chuyển vị trí quản lý.</p></div>
+        <div class="step"><div class="num">03 · GIỮ CHỖ</div><strong>Đổi trạng thái</strong><p>CONFIRM/PAY thường không làm thay đổi WAC hoặc giá trị sở hữu.</p></div>
+        <div class="step"><div class="num">04 · GHI GIẢM</div><strong>Xuất / tất toán</strong><p>Chỉ khi đủ điều kiện mới giảm quyền sở hữu và tính Exit Cost.</p></div>
+      </div>
+    </section>
+
+    <section class="section solution" id="solution">
+      <div class="section-head"><div><div class="section-no" style="color:#99b4d2">10 / KẾT LUẬN GIẢI PHÁP</div><h2>Giải pháp Portfolio: dùng Arrangement làm nguồn, tách allocation khỏi transaction</h2><p class="intro">Ưu tiên chuẩn hóa và mở rộng DB hiện tại; không tạo Asset Lot. Chỉ bổ sung một bảng detail cho quan hệ một giao dịch sử dụng nhiều nguồn Arrangement.</p></div><span class="badge teal">Đề xuất chốt</span></div>
+      <div class="grid2">
+        <div class="card"><h3>1. Giữ các bảng hiện có</h3><ul><li><strong>ARRANGEMENT:</strong> định danh hợp đồng/nguồn gốc bằng `ID NUMBER`; dùng `CODE` để hiển thị.</li><li><strong>PORT_TRANSACTION:</strong> một dòng header cho một giao dịch logic, lưu account, action, product, tổng volume, thời điểm và trạng thái.</li><li><strong>PORT_VIEW_ARRANGEMENT:</strong> số dư theo account/product/Arrangement/asset.</li><li><strong>PORT_VIEW_HISTORY:</strong> biến động và đối chiếu theo transaction/nguồn.</li><li><strong>PORT_VIEW_VANILLA / DERIVATIVE:</strong> giữ góc nhìn tổng hợp hiện có; không cộng trùng hai view.</li></ul></div>
+        <div class="card"><h3>2. Bổ sung bảng con 1–N</h3><p><strong>PORT_TRANSACTION_ALLOCATION_DETAIL</strong> – mỗi dòng ghi một nguồn Arrangement được sử dụng trong giao dịch.</p><div class="formula"><span style="color:#8ec9ff">TRANSACTION_ID</span> → PORT_TRANSACTION.ID<br><span style="color:#8ec9ff">ARRANGEMENT_ID</span> → ARRANGEMENT.ID<br>ALLOCATED_VOLUME = số lượng lấy từ nguồn<br>ALLOCATION_SEQ = thứ tự dòng<br>STATUS / REVERSAL_OF_ID = xử lý và hoàn tác</div><p>Ví dụ: một transaction 250 đơn vị có thể có ba dòng detail 100 + 80 + 70 từ ba Arrangement.</p></div>
+      </div>
+      <h3 style="margin-top:20px">Các nguyên tắc xử lý bắt buộc</h3>
+      <ol>
+        <li><strong>Đối chiếu tổng:</strong> tổng `ALLOCATED_VOLUME` của các dòng detail phải bằng `PORT_TRANSACTION.VOLUME` trước khi commit.</li>
+        <li><strong>Kiểm tra từng nguồn:</strong> account, product, asset, trạng thái và Available/Hold phải đúng; cập nhật số dư theo từng Arrangement trong `PORT_VIEW_ARRANGEMENT`.</li>
+        <li><strong>Ghi lịch sử theo dòng nguồn:</strong> liên kết `PORT_VIEW_HISTORY` đến `TRANSACTION_ID`, `ARRANGEMENT_ID` và dòng allocation tương ứng để biết giao dịch đã sử dụng nguồn nào.</li>
+        <li><strong>Đồng bộ:</strong> cập nhật header, detail, source balance, aggregate view và history trong cùng đơn vị xử lý DB; có idempotency, khóa đồng thời, rollback/reversal theo đúng nguồn ban đầu.</li>
+        <li><strong>Tách định giá:</strong> WAC Pool được tính trên lượng còn sở hữu; Book Value được đo theo phân loại kế toán; Exit Cost được chốt khi ghi giảm. Không suy ra một chỉ tiêu từ chỉ một field `UNIT_PRICE` hoặc `TOTAL_INVEST` nếu chưa truy vết công thức code.</li>
+      </ol>
+      <div class="callout" style="background:rgba(255,255,255,.09);border-color:#55c4b8;color:#e0f0f5"><strong>Chuẩn hóa khóa:</strong> `ARRANGEMENT.ID` là NUMBER nhưng `PORT_TRANSACTION.ARRANGEMENT_ID` hiện là VARCHAR2(100); `PORT_VIEW_ARRANGEMENT` và `PORT_VIEW_HISTORY` hiện lưu `ARRANGEMENT_CODE`. Nên chuyển dần liên kết nội bộ sang `ARRANGEMENT_ID NUMBER` và giữ CODE để hiển thị/tương thích.</div>
+      <div class="callout" style="background:rgba(255,255,255,.09);border-color:#e1b96b;color:#f2e7d4"><strong>Giới hạn nguồn:</strong> mô hình trên theo dõi nguồn ở cấp Arrangement. Nếu một Arrangement có nhiều lần nhận độc lập với giá khác nhau và bắt buộc truy vết riêng từng lần nhận, cần liên kết đến transaction nhận/pricing detail hiện có hoặc bổ sung khóa detail tương ứng. Chưa có lý do để tạo Asset Lot master chỉ vì một giao dịch sử dụng nhiều Arrangement.</div>
+      <div class="formula">Kết luận thiết kế = ARRANGEMENT (source) + PORT_TRANSACTION (header) + PORT_TRANSACTION_ALLOCATION_DETAIL (1–N) + PORT_VIEW_ARRANGEMENT / PORT_VIEW_HISTORY (balance & audit)<span class="sub">WAC quản trị, Book Value và Exit Cost tiếp tục được đo lường thành các lớp giá trị riêng.</span></div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head"><div><div class="section-no">11 / Tài liệu tham chiếu</div><h2>Nguồn pháp lý và cách sử dụng tài liệu</h2><p class="intro">Phần khái niệm và công thức trong tài liệu phân biệt giữa nội dung quy định trong văn bản kế toán, cách diễn giải để BA hiểu nghiệp vụ và các đề xuất quản trị cho Portfolio.</p></div><span class="badge">Nguồn</span></div>
+      <div class="source-list">
+        <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">Thông tư 99/2025/TT-BTC – Công báo Chính phủ<span>Văn bản hướng dẫn chế độ kế toán doanh nghiệp; hiệu lực 01/01/2026. Các nội dung TK 121, TK 128, chiết khấu/phụ trội, dự phòng và thanh lý được tham chiếu trong tài liệu.</span></a>
+        <a href="https://ttcg.mof.gov.vn/hoidapcstc/home/cthoidap/159555" target="_blank" rel="noopener">Bộ Tài chính – Hỏi đáp về thời điểm áp dụng TT99 theo năm tài chính<span>Giải thích trường hợp năm tài chính bắt đầu 01/07 thì áp dụng TT99 từ ngày 01/07/2026.</span></a>
+        <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 210/2014/TT-BTC – Kế toán áp dụng đối với công ty chứng khoán<span>Văn bản chuyên ngành đối với công ty chứng khoán.</span></a>
+        <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">Thông tư 334/2016/TT-BTC<span>Sửa đổi, bổ sung và thay thế Phụ lục 02 và Phụ lục 04 của TT210.</span></a>
+      </div>
+      <div class="callout warn"><strong>Giới hạn áp dụng:</strong> đây là tài liệu giải thích nghiệp vụ và khung thiết kế hệ thống, không thay thế chính sách kế toán được Finance phê duyệt. Các điểm phải xác nhận gồm: pháp nhân và chế độ kế toán, phân loại tài sản, phạm vi Pool, chi phí được đưa vào WAC quản trị, phương pháp WAC/FIFO, phương pháp phân bổ TK128, nguồn giá thị trường, dự phòng và thời điểm ghi giảm quyền sở hữu.</div>
+      <p class="tiny">Bản nội dung độc lập · 04/12/2026 · Không chỉnh sửa hoặc thay thế file Portfolio Design hiện tại.</p>
+    </section>
+  </main>
+</div>
+<div class="footer">Portfolio Accounting Guide · WAC / Book Value / Exit Cost · Tài liệu hỗ trợ BA, Business, Finance và Dev</div>
+<script>
+(() => {
+  const sections=[...document.querySelectorAll('main section[id], main header[id]')];
+  const links=[...document.querySelectorAll('.toc a')];
+  const bar=document.getElementById('progressBar');
+  const setActive=(id)=>links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(visible){setActive(visible.target.id);const i=sections.indexOf(visible.target);bar.style.width=((Math.max(i,0)+1)/sections.length*100)+'%';}
+  },{rootMargin:'-18% 0px -65% 0px',threshold:[0,.2,.5]});
+  sections.forEach(s=>observer.observe(s));
+})();
+</script>
+</body>
+</html>
