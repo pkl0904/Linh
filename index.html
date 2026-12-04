@@ -381,29 +381,50 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <div class="card"><h3>Policy</h3><p>Moving WAC hoặc Periodic WAC; cost component được bao gồm; xử lý return, FX, fee và rounding.</p></div>
     <div class="card"><h3>Outputs</h3><p>WAC unit cost; opening/closing cost value; cost method; applied date; valuation history và version.</p></div>
   </div>
-  <div class="callout warn"><strong>Ranh giới kế toán:</strong> với TK 121 theo TT99, khi bán/nhượng bán/hoán đổi, giá vốn kế toán có thể theo bình quân gia quyền hoặc FIFO và phải nhất quán. Chi phí mua chứng khoán kinh doanh được hạch toán TK 635; không tự động cộng vào giá gốc TK 121. WAC quản trị có thể có policy riêng nhưng phải lưu riêng.</div>
+  <div class="callout warn"><strong>Ranh giới kế toán theo khách hàng:</strong> WAC trong Portfolio là dịch vụ quản trị dùng được cho cả ngân hàng và CTCK nếu Finance phê duyệt. Không mặc định kết quả WAC map vào TK 121. Với ngân hàng, map theo hệ thống tài khoản NHNN; nghiệp vụ chưa có hướng dẫn xử lý theo điểm 6.3 được TT70/2025 bổ sung. Với CTCK, dùng TT210/334 cho nội dung chuyên ngành và TT99 cho phần TT210 chưa hướng dẫn. Chỉ nhánh doanh nghiệp áp dụng TT99 mới dùng ghi chú TK 121: giá vốn bán theo bình quân gia quyền hoặc FIFO, áp dụng nhất quán; chi phí mua chứng khoán kinh doanh vào TK 635 theo TT99.</div>
   <div class="disclaimer">Moving WAC và Periodic WAC là lựa chọn triển khai phép bình quân; TT99 không bắt buộc dùng riêng một cách gọi này. Công thức, ví dụ số và báo cáo áp dụng được giải thích chi tiết trong tài liệu kế toán đi kèm.</div>
 </section>
 
     <!-- 09 -->
-    <section class="slide" id="s9" data-title="Thiết kế Book Value">
+    <section class="slide" id="s9" data-title="Book Value theo accounting profile">
   <div class="slide-kicker"><span class="kicker-dot"></span> 08 / ACCOUNTING VALUATION</div>
-  <h2>Book Value là sổ định giá theo classification</h2>
-  <p class="sublead">Không dùng một BOOK_VALUE chung để ghi đè kết quả WAC. Mỗi khoản đầu tư cần regime, classification, measurement basis, lịch phân bổ và adjustment riêng.</p>
+  <h2>Book Value phải chạy theo profile pháp nhân và nghiệp vụ</h2>
+  <p class="sublead">Phần mềm phục vụ ngân hàng và CTCK nên tách framework kế toán theo pháp nhân. Không sử dụng một bộ tài khoản hoặc một mẫu báo cáo chung cho cả hai nhóm khách hàng.</p>
   <div class="grid-2">
-    <div class="card tint-blue"><span class="tag blue">Nhánh TT99 · TK 121</span><h3 style="margin-top:10px">Chứng khoán kinh doanh</h3><ul><li>Ghi nhận theo giá thực tế mua / khoản thanh toán theo quy định.</li><li>Phí môi giới, giao dịch, thông tin, ngân hàng: chi phí tài chính TK 635.</li><li>Khi bán: giá vốn theo WAC hoặc FIFO đã chọn, nhất quán.</li><li>Xem xét dự phòng giảm giá cuối kỳ theo quy định TK 2291.</li></ul><div class="callout">Output: cost basis, provision 2291, net carrying value, disposal cost và P&amp;L.</div></div>
-    <div class="card tint-violet"><span class="tag violet">Nhánh TT99 · TK 128</span><h3 style="margin-top:10px">Đầu tư nắm giữ đến đáo hạn</h3><ul><li>Ghi nhận theo khoản đầu tư và các thành phần giá trị phù hợp.</li><li>Chiết khấu / phụ trội phân bổ theo đường thẳng hoặc lãi suất thực.</li><li>Theo dõi coupon, gốc thu hồi và gross carrying amount qua từng kỳ.</li><li>Dự phòng khi có dấu hiệu / bằng chứng tổn thất theo quy định.</li></ul><div class="callout">Output: gross carrying amount, impairment allowance, net carrying amount, lịch phân bổ.</div></div>
+    <div class="card tint-blue">
+      <span class="tag blue">BANK / TCTD</span>
+      <h3 style="margin-top:10px">Chế độ kế toán theo NHNN</h3>
+      <ul>
+        <li>Hệ thống tài khoản: QĐ479/2004/QĐ-NHNN và các sửa đổi; bản hợp nhất 19/VBHN-NHNN ngày 16/01/2026.</li>
+        <li>Chế độ BCTC TCTD: QĐ16/2007/QĐ-NHNN và các văn bản sửa đổi trong phạm vi áp dụng.</li>
+        <li>TT70/2025/TT-NHNN có hiệu lực 01/01/2026; bổ sung quy tắc xử lý nghiệp vụ chưa được hướng dẫn tại điểm 6.3.</li>
+      </ul>
+      <div class="callout">Không map mặc định sang TK 121/128, TK 2291 hoặc mẫu B01-DN/B02-DN/B09-DN. Dùng account mapping và BCTC theo NHNN.</div>
+    </div>
+    <div class="card tint-violet">
+      <span class="tag violet">SECURITIES COMPANY</span>
+      <h3 style="margin-top:10px">TT210/2014 + TT334/2016</h3>
+      <ul>
+        <li>TT210 là chế độ chuyên ngành cho công ty chứng khoán; TT334 thay thế/sửa đổi Phụ lục 02 (tài khoản) và Phụ lục 04 (mẫu BCTC).</li>
+        <li>Khoản 3 Điều 3 TT210: nội dung chưa được TT210 hướng dẫn thì theo chế độ kế toán doanh nghiệp hiện hành.</li>
+        <li>TT99/2025 là chế độ kế toán doanh nghiệp hiện hành từ năm tài chính thuộc phạm vi áp dụng bắt đầu từ 01/01/2026.</li>
+      </ul>
+      <div class="callout">Không dùng TT99 để bỏ qua quy định đặc thù TT210/334; không ánh xạ FVTPL / AFS / HTM tự động sang TK 121 / 128.</div>
+    </div>
   </div>
-  <div class="card tint-amber" style="margin-top:15px"><span class="tag amber">Gate bắt buộc</span><h3 style="margin-top:10px">Finance chốt accounting regime trước khi mở cấu hình</h3><p>Nếu pháp nhân là công ty chứng khoán, phải kiểm tra chế độ chuyên ngành TT210/2014 và TT334/2016, ánh xạ nhóm phân loại và tài khoản theo đúng phạm vi áp dụng. Không tự động chuyển FVTPL / AFS / HTM sang TK 121 / 128.</p></div>
-  <h3 style="margin-top:18px">Dữ liệu tối thiểu của valuation record</h3>
-  <div class="table-wrap"><table><thead><tr><th>Nhóm field</th><th>Trường / nội dung</th><th>Mục đích</th></tr></thead><tbody>
-    <tr><td>Classification</td><td>ACCOUNTING_REGIME, ACCOUNTING_CLASS, MEASUREMENT_BASIS</td><td>Chọn đúng policy kế toán</td></tr>
-    <tr><td>Initial recognition</td><td>Recognition date, quantity, currency, purchase amount, clean/dirty and accrued interest components</td><td>Khởi tạo sổ giá trị</td></tr>
-    <tr><td>Amortization</td><td>Method, EIR, coupon schedule, discount/premium, principal repayment</td><td>Cập nhật TK 128 nếu áp dụng</td></tr>
-    <tr><td>Adjustments</td><td>Impairment / provision, fair value, FX, valuation date</td><td>Ghi nhận điều chỉnh riêng</td></tr>
-    <tr><td>Outputs</td><td>GROSS_CARRYING_AMOUNT, IMPAIRMENT_ALLOWANCE, NET_CARRYING_AMOUNT</td><td>Đối chiếu sổ cái và báo cáo</td></tr>
+  <div class="card tint-amber" style="margin-top:15px">
+    <span class="tag amber">BANK · TT70/2025/TT-NHNN · ĐIỂM 6.3</span>
+    <h3 style="margin-top:10px">Xử lý nghiệp vụ ngân hàng chưa có hướng dẫn chuyên ngành</h3>
+    <p>Áp dụng theo bản chất giao dịch, Luật Kế toán, văn bản hướng dẫn Luật Kế toán, Chuẩn mực kế toán Việt Nam và quy định hiện hành hướng dẫn các nguyên tắc kế toán áp dụng cho doanh nghiệp. Điều này không đồng nghĩa đưa toàn bộ hệ thống tài khoản và biểu mẫu TT99 vào ngân hàng.</p>
+  </div>
+  <h3 style="margin-top:20px">Mô hình cấu hình đề xuất</h3>
+  <div class="table-wrap"><table><thead><tr><th>Profile code</th><th>Áp dụng cho</th><th>Mapping bắt buộc</th></tr></thead><tbody>
+    <tr><td><strong>BANK_TCTD_SBV</strong></td><td>Ngân hàng / TCTD / chi nhánh NH nước ngoài theo phạm vi NHNN</td><td>COA version; financial statement template; SBV rules; fallback policy theo TT70 điểm 6.3.</td></tr>
+    <tr><td><strong>SECURITIES_TT210</strong></td><td>Công ty chứng khoán</td><td>TT210/334 account + report mapping; TT99 gap-fill cho nội dung chưa hướng dẫn.</td></tr>
+    <tr><td><strong>ENTERPRISE_TT99</strong></td><td>Doanh nghiệp thuộc chế độ kế toán doanh nghiệp</td><td>TT99 account, classification, measurement basis và biểu mẫu BCTC.</td></tr>
   </tbody></table></div>
-  <div class="disclaimer">Không xác định classification từ Arrangement Type, Vanilla Code hoặc Derivative Code. Cần mapping do Finance phê duyệt theo pháp nhân và mục đích nắm giữ.</div>
+  <p style="font-size:11px;color:var(--muted)">Profile nên có LEGAL_ENTITY_ID, ENTITY_TYPE, ACCOUNTING_PROFILE_CODE, ACCOUNTING_CLASS, MEASUREMENT_BASIS, COA_MAPPING_VERSION, REPORT_TEMPLATE_VERSION, EFFECTIVE_FROM / EFFECTIVE_TO và APPROVAL_REF. Tập đoàn có ngân hàng và CTCK phải cấu hình độc lập theo từng pháp nhân; công ty con không tự động kế thừa chế độ của công ty mẹ.</p>
+  <div class="disclaimer">TK 121 / TK 128 trong các phần công thức chi tiết là ví dụ của nhánh TT99, không phải default cho ngân hàng hoặc mọi công ty chứng khoán. Classification phải do Finance phê duyệt theo pháp nhân, sản phẩm, mục đích nắm giữ và ngày hiệu lực.</div>
 </section>
 
     <!-- 10 -->
@@ -422,7 +443,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
   </div>
   <div class="formula" style="margin-top:14px">Management P&amp;L = Net Sale Proceeds − Management Exit Cost</div>
   <div class="formula" style="margin-top:8px">Accounting P&amp;L = Proceeds + Provision Released − Carrying Amount Derecognized − Selling Expenses</div>
-  <div class="callout warn"><strong>Controls:</strong> tách tiền bán tài sản khỏi coupon / lãi phải thu; kiểm tra API trả Clean Price hay Dirty / Settlement Amount để tránh tính trùng accrued interest; phí bán TK 121 được xử lý riêng theo TT99. Bút toán cuối cùng phụ thuộc classification và chart of accounts của pháp nhân.</div>
+  <div class="callout info"><strong>Mapping kế toán:</strong> hai công thức Accounting Exit Cost TK 121 / TK 128 là nhánh TT99; ngân hàng phải map theo chart of accounts NHNN, còn CTCK theo TT210/334 và TT99 ở phần chưa được hướng dẫn. <strong>Controls:</strong> tách tiền bán tài sản khỏi coupon / lãi phải thu; kiểm tra API trả Clean Price hay Dirty / Settlement Amount để tránh tính trùng accrued interest; phí bán TK 121 được xử lý riêng theo TT99. Bút toán cuối cùng phụ thuộc classification và chart of accounts của pháp nhân.</div>
 </section>
 
     <!-- 11 -->
@@ -436,6 +457,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <tr><td><strong>PORT_TRANSACTION_ALLOCATION_DETAIL</strong></td><td><span class="tag blue">New</span> ID, TRANSACTION_ID, ARRANGEMENT_ID NUMBER, ALLOCATION_SEQ, ALLOCATED_VOLUME, STATUS, REVERSAL_OF_ID; optional source pricing reference.</td><td>Quan hệ transaction–source 1–N</td></tr>
     <tr><td><strong>PORT_VIEW_ARRANGEMENT</strong></td><td>Bổ sung ARRANGEMENT_ID NUMBER / FK; giữ ARRANGEMENT_CODE phục vụ hiển thị.</td><td>Số dư projection theo nguồn</td></tr>
     <tr><td><strong>PORT_VIEW_HISTORY</strong></td><td>Bổ sung ARRANGEMENT_ID và allocation detail reference; giữ transaction id, property, open/close.</td><td>Audit theo từng nguồn</td></tr>
+    <tr><td><strong>ACCOUNTING_PROFILE / POLICY MAPPING</strong></td><td><span class="tag blue">New config</span> Legal Entity, ENTITY_TYPE, ACCOUNTING_PROFILE_CODE, ACCOUNTING_CLASS, MEASUREMENT_BASIS, COA_MAPPING_VERSION, REPORT_TEMPLATE_VERSION, EFFECTIVE_FROM/TO, APPROVAL_REF.</td><td>Chọn chế độ và policy theo pháp nhân / nghiệp vụ</td></tr>
     <tr><td><strong>PORT_VIEW_VANILLA / DERIVATIVE</strong></td><td>Giữ vai trò aggregate hiện tại; xác minh công thức UNIT_PRICE / TOTAL_INVEST trước khi tái sử dụng làm WAC.</td><td>Projection tổng và phần phân bổ</td></tr>
   </tbody></table></div>
   <h3 style="margin-top:20px">Lộ trình chuyển đổi dữ liệu</h3>
@@ -465,7 +487,7 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <div class="card tint-violet"><span class="tag violet">Financial reporting</span><h3 style="margin-top:10px">Book Value</h3><p>Gross carrying amount, allowance / valuation adjustment, net carrying amount và classification theo ngày báo cáo.</p></div>
     <div class="card tint-teal"><span class="tag teal">Realized P&amp;L</span><h3 style="margin-top:10px">Exit</h3><p>Proceeds, exit cost quản trị, carrying amount derecognized, provision release, selling expense và realized P&amp;L.</p></div>
   </div>
-  <div class="callout"><strong>Mapping báo cáo:</strong> với chế độ TT99, Finance đối chiếu TK 121 / 128 và dự phòng trên B01-DN; doanh thu/chi phí tài chính trên B02-DN; thuyết minh khoản đầu tư và biến động trên B09-DN. Nếu áp dụng TT210/334, dùng mapping báo cáo chuyên ngành đã được Finance xác nhận.</div>
+  <div class="callout"><strong>Mapping báo cáo theo profile:</strong> <strong>Ngân hàng/TCTD</strong> dùng hệ thống tài khoản và mẫu BCTC TCTD theo quy định NHNN (QĐ479, QĐ16 và văn bản sửa đổi trong phạm vi áp dụng); <strong>CTCK</strong> dùng mẫu và tài khoản theo TT210/334, TT99 chỉ bổ sung nội dung TT210 chưa hướng dẫn; <strong>doanh nghiệp TT99</strong> mới map theo B01-DN/B02-DN/B09-DN và TK 121/128 khi phân loại phù hợp. Các dashboard Portfolio là báo cáo quản trị, không mặc nhiên thay thế BCTC theo luật định.</div>
 </section>
 
     <!-- 13 -->
@@ -512,27 +534,27 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
     <!-- 15 -->
     <section class="slide" id="s15" data-title="Quyết định cần chốt và nguồn">
   <div class="slide-kicker"><span class="kicker-dot"></span> 14 / OPEN DECISIONS & SOURCES</div>
-  <h2>Những quyết định cần đóng trước khi baseline BRD</h2>
-  <p class="sublead">Phần kiến trúc đề xuất đã xác định. Các mục dưới đây là input còn thiếu để cấu hình đúng và viết acceptance criteria cuối cùng.</p>
+  <h2>Chốt Accounting Profile theo pháp nhân, không theo toàn hệ thống</h2>
+  <p class="sublead">Phần mềm phục vụ đồng thời ngân hàng và công ty chứng khoán. Vì vậy cần đóng cấu hình và mapping riêng cho từng pháp nhân, sản phẩm và ngày hiệu lực.</p>
   <div class="decision-grid">
-    <div class="decision"><span class="tag violet">Finance · P0</span><h3 style="margin-top:11px">Regime & classification</h3><p>Pháp nhân áp dụng TT99 hay TT210/334; từng nhóm đầu tư thuộc classification nào?</p><div class="ask">Cần bảng mapping legal entity + instrument + accounting class + GL account.</div></div>
-    <div class="decision"><span class="tag blue">Finance · P0</span><h3 style="margin-top:11px">WAC Pool policy</h3><p>Pool key, Moving / Periodic WAC, cost component, return, FX và rounding.</p><div class="ask">Cần policy có hiệu lực theo ngày và người phê duyệt.</div></div>
-    <div class="decision"><span class="tag teal">Business · P0</span><h3 style="margin-top:11px">Allocation source rule</h3><p>Ưu tiên nguồn chỉ định hay tự động; tiêu chí theo ngày nhận, kỳ hạn hoặc priority?</p><div class="ask">Cần rule deterministic và khả năng giải thích kết quả chọn nguồn.</div></div>
-    <div class="decision"><span class="tag blue">Finance + Business</span><h3 style="margin-top:11px">Derecognition event</h3><p>Điểm chuyển quyền sở hữu đối với Delivery, bán, tất toán và xử lý giao dịch lỗi.</p><div class="ask">Cần xác định event làm giảm Owned Qty và Book Value.</div></div>
-    <div class="decision"><span class="tag">Dev · P0</span><h3 style="margin-top:11px">Runtime configuration</h3><p>Confirm Mode thực tế, org accounts cần trace, lock scope và DB transaction boundary.</p><div class="ask">Cần xác nhận bằng config + test UAT, không chỉ dựa trên code review.</div></div>
-    <div class="decision"><span class="tag">Dev + BA</span><h3 style="margin-top:11px">Arrangement granularity</h3><p>Trong một Arrangement có nhiều lần receipt với giá khác nhau không; receipt detail hiện tại có đáp ứng không?</p><div class="ask">Chỉ thêm khóa receipt detail nếu có yêu cầu truy vết riêng được xác nhận.</div></div>
+    <div class="decision"><span class="tag violet">Finance · P0 · BANK</span><h3 style="margin-top:11px">Bank / TCTD regime</h3><p>Xác định loại TCTD, phạm vi áp dụng QĐ479/QĐ16, các văn bản sửa đổi, tài khoản và mẫu BCTC NHNN.</p><div class="ask">Cần COA mapping, report template và rule cho giao dịch chưa được NHNN hướng dẫn theo TT70 điểm 6.3.</div></div>
+    <div class="decision"><span class="tag blue">Finance · P0 · CTCK</span><h3 style="margin-top:11px">Securities company regime</h3><p>Ánh xạ quy tắc chuyên ngành TT210/334 và xác định phần nội dung chưa được TT210 hướng dẫn.</p><div class="ask">Cần cấu hình TT210/334 core + TT99 gap-fill, không chọn một trong hai.</div></div>
+    <div class="decision"><span class="tag teal">Finance</span><h3 style="margin-top:11px">Asset classification</h3><p>Phân loại từng nhóm đầu tư theo pháp nhân và mục đích nắm giữ; không suy ra từ Arrangement Type hoặc mã Vanilla/Derivative.</p><div class="ask">Cần mapping legal entity + instrument + accounting class + GL account.</div></div>
+    <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">WAC Pool policy</h3><p>Pool key, Moving / Periodic WAC, cost component, return, FX và rounding.</p><div class="ask">Cần policy quản trị có hiệu lực theo ngày và người phê duyệt.</div></div>
+    <div class="decision"><span class="tag blue">Finance + Business</span><h3 style="margin-top:11px">Derecognition event</h3><p>Điểm chuyển quyền sở hữu đối với Delivery, bán, tất toán và xử lý giao dịch lỗi.</p><div class="ask">Cần xác định event làm giảm Owned Qty và Book Value cho từng framework.</div></div>
+    <div class="decision"><span class="tag">Dev · P0</span><h3 style="margin-top:11px">Runtime configuration</h3><p>Profile version, effective date, account mapping, report template, Confirm Mode và DB transaction boundary.</p><div class="ask">Cần hỗ trợ nhiều profile đồng thời trong cùng một cài đặt / tập đoàn.</div></div>
   </div>
   <div class="card tint-blue" style="margin-top:18px;border:0">
     <div class="eyebrow">Kết luận giải pháp</div>
-    <h3 style="font-size:20px;line-height:1.35;margin:8px 0">ARRANGEMENT (source) + PORT_TRANSACTION (header) + PORT_TRANSACTION_ALLOCATION_DETAIL (1–N) + PORT_VIEW_ARRANGEMENT / PORT_VIEW_HISTORY (source balance & audit) + Vanilla / Derivative (aggregate projections) + các valuation service tách biệt.</h3>
-    <p>Đây là phương án ưu tiên mở rộng DB hiện tại, không tạo Asset Lot master, đồng thời bảo đảm một nguồn tài sản có thể được truy vết xuyên suốt từ nhận, phân bổ, giữ chỗ, giao cho đến bán / tất toán.</p>
+    <h3 style="font-size:20px;line-height:1.35;margin:8px 0">ARRANGEMENT + PORT_TRANSACTION + PORT_TRANSACTION_ALLOCATION_DETAIL + source / aggregate views + Accounting Profile theo pháp nhân + valuation services tách riêng.</h3>
+    <p>WAC quản trị có thể là dịch vụ dùng chung. Book Value, account mapping, provision, report template và Accounting Exit Cost phải được chọn theo framework áp dụng cho từng pháp nhân/nghiệp vụ.</p>
   </div>
   <div class="grid-2" style="margin-top:16px">
-    <div class="card"><h3>Tài liệu giải thích chi tiết</h3><p>Khái niệm, ví dụ tính WAC, Book Value, Exit Cost, tài khoản kế toán, báo cáo và căn cứ pháp lý.</p><p style="margin-top:12px"><a href="./portfolio_accounting_guide.html" target="_blank" rel="noopener">Mở cẩm nang kế toán giá vốn →</a></p></div>
-    <div class="card"><h3>Nguồn tham chiếu pháp lý</h3><p><a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">TT99/2025/TT-BTC</a> · <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">TT210/2014/TT-BTC</a> · <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">TT334/2016/TT-BTC</a>.</p></div>
+    <div class="card"><h3>Tài liệu giải thích chi tiết</h3><p>Khái niệm, ví dụ tính WAC, Book Value, Exit Cost, tài khoản và căn cứ pháp lý theo từng nhánh khách hàng.</p><p style="margin-top:12px"><a href="./portfolio_accounting_guide.html" target="_blank" rel="noopener">Mở cẩm nang kế toán giá vốn →</a></p></div>
+    <div class="card"><h3>Nguồn pháp lý chính</h3><p><a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">TT99/2025/TT-BTC</a> · <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-70-2025-tt-nhnn-468441.htm" target="_blank" rel="noopener">TT70/2025/TT-NHNN</a> · <a href="https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-nhnn-469027/63084.htm" target="_blank" rel="noopener">19/VBHN-NHNN</a> · <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">TT210/2014/TT-BTC</a> · <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">TT334/2016/TT-BTC</a>.</p></div>
   </div>
-  <div class="callout warn"><strong>Phạm vi bằng chứng:</strong> schema được đối chiếu từ DDL; ví dụ balance và action từ file matrix; các điểm Confirm Mode, org account exclusion và concurrency là source review của Dev, cần xác nhận bằng test tại UAT/PROD. Công thức valuation không thay thế policy Finance.</div>
-  <div class="footer-note">Portfolio Target Solution · BR-01 · 04/12/2026 · Bản giải pháp tập trung, đi cùng tài liệu Portfolio Accounting Guide.</div>
+  <div class="callout warn"><strong>Phạm vi bằng chứng:</strong> QĐ479/QĐ16 và các văn bản NHNN là nhánh ngân hàng; TT210/334 là nhánh CTCK; TT99 là chế độ doanh nghiệp và là chế độ bổ sung cho phần TT210 chưa hướng dẫn. Việc mapping tài khoản, báo cáo và công thức đo lường cuối cùng vẫn cần Finance xác nhận theo tư cách pháp nhân, phân loại tài sản và phiên bản văn bản có hiệu lực.</div>
+  <div class="footer-note">Portfolio Target Solution · BR-01 · 04/12/2026 · Banking + Securities Company Accounting Profiles.</div>
 </section>
 
     <div class="footer-nav">
