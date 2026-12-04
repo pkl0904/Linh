@@ -2,8 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
+<meta name="description" content="Giải pháp Portfolio tập trung vào source allocation 1-N, lifecycle posting, inventory reconciliation, valuation separation và implementation roadmap." />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Portfolio – Arrangement Allocation, Inventory, Book Value & Exit Cost</title>
+<title>Portfolio – Target Solution: Arrangement Allocation, Inventory & Valuation</title>
 <style>
 :root{
   --ink:#17233b; --muted:#65728a; --paper:#f4f7fb; --white:#fff;
@@ -152,11 +153,15 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
 @media(max-width:700px){.topbar{padding:0 13px}.brand{font-size:10px}.tool-btn{padding:7px 8px;font-size:10px}.layout{padding:12px}.slide{padding:24px 20px;border-radius:17px}.grid-3,.grid-2,.outputs,.compare-cols,.model,.decision-grid{grid-template-columns:1fr}.hero-outcomes{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.balance-scene{grid-template-columns:1fr}.transfer-arrow{transform:rotate(90deg)}.risk{grid-template-columns:40px 1fr}.risk .priority{grid-column:2;justify-self:start}.ledger-line{grid-template-columns:110px 1fr}.ledger-line .value{grid-column:2;text-align:left}.footer-nav{gap:8px}.footer-nav span{display:none}}
 @media print{
   body{background:#fff}.topbar,.progress-wrap,.sidebar,.footer-nav{display:none!important}.layout{display:block;max-width:none;padding:0}.slide{box-shadow:none;border:0;border-radius:0;min-height:0;margin:0;padding:18mm 15mm;page-break-after:always;break-after:page;overflow:visible}.slide:last-of-type{page-break-after:auto}.slide.dark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card,.diagram,.table-wrap,.balance-box,.model-card,.risk,.decision{break-inside:avoid}.slide:after{display:none}@page{size:landscape;margin:0}}
+
+.solution-label{font-size:10px;color:#8290a5;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:1050px){.outputs{grid-template-columns:1fr}.layer-stack{gap:5px}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO DESIGN<small>ARRANGEMENT · ALLOCATION · COSTING</small></div></div>
+  <div class="brand"><div class="brand-mark">P</div><div>PORTFOLIO DESIGN<small>TARGET SOLUTION · SOURCE · VALUATION</small></div></div>
   <div class="toolbar">
     <button class="tool-btn" id="printBtn">In / Xuất PDF</button>
     <button class="tool-btn" id="fullBtn">Toàn màn hình</button>
@@ -165,506 +170,370 @@ kbd{font:10px ui-monospace,monospace;background:#eef2f7;border:1px solid #dfe6ef
 <div class="progress-wrap"><div class="progress" id="progress"></div></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <div class="side-label">Nội dung trình bày</div>
-    <a class="side-link active" href="#s1"><span class="num">01</span> Định hướng</a>
-    <a class="side-link" href="#s2"><span class="num">02</span> Ba mục đích</a>
+    <div class="side-label">Giải pháp đích</div>
+<a class="side-link active" href="#s1"><span class="num">01</span> Định hướng</a>
+    <a class="side-link" href="#s2"><span class="num">02</span> Quyết định thiết kế</a>
     <a class="side-link" href="#s3"><span class="num">03</span> Kiến trúc đích</a>
-    <a class="side-link" href="#s4"><span class="num">04</span> Transaction Allocation</a>
-    <a class="side-link" href="#s5"><span class="num">05</span> Vòng đời tài sản</a>
-    <a class="side-link" href="#s6"><span class="num">06</span> Đối chiếu tồn kho</a>
-    <a class="side-link" href="#s7"><span class="num">07</span> Ba lớp giá trị</a>
+    <a class="side-link" href="#s4"><span class="num">04</span> Allocation 1–N</a>
+    <a class="side-link" href="#s5"><span class="num">05</span> Vòng đời</a>
+    <a class="side-link" href="#s6"><span class="num">06</span> Luồng posting</a>
+    <a class="side-link" href="#s7"><span class="num">07</span> Đối chiếu tồn kho</a>
     <a class="side-link" href="#s8"><span class="num">08</span> WAC Pool</a>
     <a class="side-link" href="#s9"><span class="num">09</span> Book Value</a>
     <a class="side-link" href="#s10"><span class="num">10</span> Exit Cost</a>
-    <a class="side-link" href="#s11"><span class="num">11</span> Ví dụ tính giá</a>
-    <a class="side-link" href="#s12"><span class="num">12</span> Mô hình dữ liệu</a>
-    <a class="side-link" href="#s13"><span class="num">13</span> Rủi ro & kiểm soát</a>
-    <a class="side-link" href="#s14"><span class="num">14</span> Quyết định cần chốt</a>
-    <a class="side-link" href="#s15"><span class="num">15</span> Nguồn & phạm vi</a>
+    <a class="side-link" href="#s11"><span class="num">11</span> Dữ liệu & migration</a>
+    <a class="side-link" href="#s12"><span class="num">12</span> API & báo cáo</a>
+    <a class="side-link" href="#s13"><span class="num">13</span> Kiểm soát kỹ thuật</a>
+    <a class="side-link" href="#s14"><span class="num">14</span> Roadmap & nghiệm thu</a>
+    <a class="side-link" href="#s15"><span class="num">15</span> Quyết định & nguồn</a>
   </aside>
   <main class="content" id="deck">
     <!-- 01 -->
-    <section class="slide dark" id="s1" data-title="Định hướng">
-      <div class="slide-kicker"><span class="kicker-dot"></span> BR-01 · PORTFOLIO / TARGET CONCEPT</div>
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Đề xuất thiết kế nghiệp vụ & dữ liệu</div>
-          <h1>Một nguồn tài sản.<br><span style="color:#63d0c5">Ba góc nhìn</span> giá trị.</h1>
-          <p class="lead">Quản lý được tài sản đến từ Arrangement nào, đang nằm ở layer nào, có WAC bao nhiêu và giá trị ghi sổ kế toán là bao nhiêu — mà không đếm trùng tồn kho.</p>
-          <div class="pill-row">
-            <span class="pill">Arrangement là source identity · Không tạo bảng Lot riêng</span>
-            <span class="pill">Vanilla = tổng tài sản gốc</span>
-            <span class="pill">Derivative = phần phân bổ sản phẩm</span>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="eyebrow">Luồng dữ liệu mục tiêu</div>
-          <div class="hero-equation">
-            <div class="hero-node"><div style="font-size:23px">▤</div><strong>Arrangement</strong><span>Hợp đồng nguồn</span></div>
-            <div class="arrow">→</div>
-            <div class="hero-node"><div style="font-size:23px">▦</div><strong>Allocation Detail</strong><span>Dòng phân bổ nguồn</span></div>
-            <div class="arrow">→</div>
-            <div class="hero-node"><div style="font-size:23px">⇄</div><strong>Allocation</strong><span>Phân bổ / dịch chuyển</span></div>
-          </div>
-          <div class="hero-outcomes">
-            <div class="hero-outcome"><b>WAC Pool</b>Giá vốn quản trị</div>
-            <div class="hero-outcome"><b>Book Value</b>Giá trị ghi sổ</div>
-            <div class="hero-outcome"><b>Realized P&amp;L</b>Lãi/lỗ khi xuất</div>
-          </div>
-        </div>
+    <section class="slide dark" id="s1" data-title="Định hướng giải pháp">
+  <div class="slide-kicker"><span class="kicker-dot"></span> BR-01 · PORTFOLIO / TARGET SOLUTION</div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Thiết kế đích · Nghiệp vụ, dữ liệu và xử lý</div>
+      <h1>Một nguồn tài sản.<br><span style="color:#63d0c5">Một luồng xử lý chuẩn.</span></h1>
+      <p class="lead">Giữ Arrangement làm định danh nguồn; một giao dịch có thể lấy tài sản từ nhiều Arrangement; số dư được cập nhật theo nguồn và tổng hợp đúng layer; định giá được tách theo mục đích quản trị, kế toán và bán/tất toán.</p>
+      <div class="pill-row">
+        <span class="pill">Không tạo Asset Lot master</span>
+        <span class="pill">One Transaction Header · Many Allocation Details</span>
+        <span class="pill">Vanilla là tổng tài sản gốc</span>
+        <span class="pill">Derivative là phần phân bổ</span>
       </div>
-      <div style="margin-top:34px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9eb0c8;font-size:10px">
-        <span>Đối tượng trình bày: BA · Business · Finance · Dev</span>
-        <span>Ví dụ số liệu trong tài liệu là minh họa nghiệp vụ, không phải số liệu thực tế.</span>
+    </div>
+    <div class="hero-visual">
+      <div class="eyebrow">Target operating model</div>
+      <div class="hero-equation">
+        <div class="hero-node"><div>▤</div><strong>ARRANGEMENT</strong><span>Nguồn tài sản</span></div>
+        <div class="arrow">→</div>
+        <div class="hero-node"><div>▦</div><strong>TRANSACTION</strong><span>Header + Allocation Detail</span></div>
       </div>
-    </section>
+      <div class="hero-equation">
+        <div class="hero-node"><div>⇄</div><strong>POSITION</strong><span>Source · Vanilla · Derivative</span></div>
+        <div class="arrow">→</div>
+        <div class="hero-node"><div>◈</div><strong>VALUATION</strong><span>WAC · Book Value · Exit Cost</span></div>
+      </div>
+      <div class="hero-outcomes">
+        <div class="hero-outcome"><b>Traceable</b>Biết giao dịch dùng nguồn nào</div>
+        <div class="hero-outcome"><b>Consistent</b>Tồn kho không đếm trùng</div>
+        <div class="hero-outcome"><b>Auditable</b>Đối chiếu được từng biến động</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-3" style="margin-top:26px">
+    <div class="card tint-blue"><span class="tag blue">Decision 01</span><h3 style="margin-top:10px">Tái sử dụng nguồn hiện có</h3><p>ARRANGEMENT là source identity; giữ CODE để hiển thị, chuẩn hóa ID NUMBER cho liên kết nội bộ.</p></div>
+    <div class="card tint-teal"><span class="tag teal">Decision 02</span><h3 style="margin-top:10px">Bổ sung quan hệ 1–N</h3><p>PORT_TRANSACTION giữ một header; PORT_TRANSACTION_ALLOCATION_DETAIL ghi từng nguồn và số lượng được sử dụng.</p></div>
+    <div class="card tint-violet"><span class="tag violet">Decision 03</span><h3 style="margin-top:10px">Tách ba lớp giá trị</h3><p>WAC quản trị, Book Value kế toán và Exit Cost được tính, lưu và báo cáo riêng.</p></div>
+  </div>
+  <div class="callout" style="margin-top:18px"><strong>Phạm vi trang này:</strong> tập trung vào giải pháp đích và cách triển khai. Phân tích công thức, ví dụ tính toán và căn cứ kế toán chi tiết nằm trong tài liệu <em>portfolio_accounting_guide.html</em>.</div>
+</section>
 
     <!-- 02 -->
-    <section class="slide" id="s2" data-title="Ba mục đích">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 01 / BUSINESS OUTCOME</div>
-      <div class="section-title"><div><h2>Một tài sản, ba mục đích quản lý</h2><p class="sublead">Cùng một lô trái phiếu cần phục vụ vận hành, kế toán và đo lường hiệu quả bán/tất toán. Không nên ép cả ba mục đích dùng chung một con số giá vốn.</p></div><span class="mini">Yêu cầu đã thống nhất</span></div>
-      <div class="grid-3">
-        <div class="card tint-blue">
-          <div class="icon-box">▤</div><span class="tag blue">Mục đích 01</span>
-          <h3 style="margin-top:12px">Giá vốn nội bộ</h3>
-          <div class="big">WAC Pool</div>
-          <p>Phục vụ quản lý tồn kho, vận hành, kiểm soát lượng còn lại và giá vốn bình quân của pool tài sản.</p>
-        </div>
-        <div class="card tint-violet">
-          <div class="icon-box violet">▣</div><span class="tag violet">Mục đích 02</span>
-          <h3 style="margin-top:12px">Giá trị ghi sổ kế toán</h3>
-          <div class="big">Book Value</div>
-          <p>Phản ánh giá trị tài sản được ghi nhận theo cơ sở đo lường và chính sách kế toán do Finance xác định.</p>
-        </div>
-        <div class="card tint-teal">
-          <div class="icon-box teal">↗</div><span class="tag teal">Mục đích 03</span>
-          <h3 style="margin-top:12px">Giá vốn tính lãi/lỗ</h3>
-          <div class="big">Realized P&amp;L</div>
-          <p>So sánh giá bán thuần với giá vốn xuất theo phương pháp được chọn cho báo cáo quản trị và kế toán.</p>
-        </div>
-      </div>
-      <div class="callout"><strong>Nguyên tắc thiết kế:</strong> nguồn gốc tài sản chỉ có một; nhưng có thể tồn tại nhiều phép định giá trên cùng tài sản. WAC không tự động bằng giá trị ghi sổ kế toán.</div>
-    </section>
+    <section class="slide" id="s2" data-title="Tóm tắt vấn đề và quyết định">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 01 / DESIGN DECISIONS</div>
+  <h2>Chốt nguyên tắc trước khi thiết kế chi tiết</h2>
+  <p class="sublead">Các điểm cần xử lý được rút gọn thành bốn nhóm. Trang này không lặp lại phân tích chi tiết; mỗi nhóm được gắn với một quyết định thiết kế cụ thể.</p>
+  <div class="grid-2">
+    <div class="card tint-amber"><span class="tag amber">Tóm tắt vấn đề</span><h3 style="margin-top:10px">Nguồn giao dịch chưa thể hiện 1–N</h3><p>Một PORT_TRANSACTION hiện chỉ có một ARRANGEMENT_ID, trong khi một giao dịch thực tế có thể lấy tài sản từ nhiều Arrangement.</p><div class="callout"><strong>Quyết định:</strong> thêm bảng Allocation Detail; không nhân bản header.</div></div>
+    <div class="card tint-amber"><span class="tag amber">Tóm tắt vấn đề</span><h3 style="margin-top:10px">Các view có nguy cơ đếm trùng</h3><p>Vanilla và Derivative có thể phản ánh cùng một tài sản ở hai layer; cần quy định rõ view nào là tổng, view nào là phần phân bổ.</p><div class="callout"><strong>Quyết định:</strong> Vanilla là tổng tài sản gốc; Derivative là phần phân bổ, không cộng hai view.</div></div>
+    <div class="card tint-amber"><span class="tag amber">Tóm tắt vấn đề</span><h3 style="margin-top:10px">Một giá trị không đủ cho mọi mục đích</h3><p>Giá vốn vận hành, giá trị ghi sổ và giá vốn khi xuất có thể khác nhau theo policy và classification.</p><div class="callout"><strong>Quyết định:</strong> tách WAC Pool, Accounting Valuation và Exit Cost.</div></div>
+    <div class="card tint-amber"><span class="tag amber">Tóm tắt vấn đề</span><h3 style="margin-top:10px">Thiếu kiểm soát xuyên suốt nguồn và đồng thời</h3><p>Đường cập nhật source view, lịch sử, lock key và bảo vệ DB cần được thống nhất giữa các action.</p><div class="callout"><strong>Quyết định:</strong> một quy trình posting có khóa, idempotency, kiểm tra DB và reversal theo nguồn.</div></div>
+  </div>
+  <h3 style="margin-top:22px">Năm nguyên tắc thiết kế cần giữ</h3>
+  <div class="grid-3">
+    <div class="card"><div class="icon-box">1</div><h3>Không tạo Asset Lot</h3><p>Granularity nguồn là Arrangement. Chỉ mở rộng đến lần nhận riêng nếu dữ liệu receipt hiện có không đáp ứng yêu cầu.</p></div>
+    <div class="card"><div class="icon-box teal">2</div><h3>Không nhân bản nghiệp vụ</h3><p>Một nghiệp vụ logic chỉ có một transaction header; các nguồn được lưu ở bảng con.</p></div>
+    <div class="card"><div class="icon-box violet">3</div><h3>Không cộng trùng layer</h3><p>Aggregate phải có quy tắc sở hữu và phân bổ nhất quán giữa các view.</p></div>
+  </div>
+  <div class="disclaimer">Các điểm về confirm mode, tài khoản tổ chức, lock và action matrix cần được Dev/Business xác nhận lại trên môi trường đích trước khi đóng đặc tả.</div>
+</section>
 
     <!-- 03 -->
-    <section class="slide" id="s3" data-title="Kiến trúc đích">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 02 / TARGET ARCHITECTURE</div>
-      <h2>Kiến trúc đề xuất: tách nguồn, trạng thái và định giá</h2>
-      <p class="sublead">Giữ các view Portfolio hiện có; dùng ARRANGEMENT làm định danh nguồn, PORT_VIEW_ARRANGEMENT làm số dư theo nguồn và bổ sung detail 1–N giữa Transaction với các Arrangement.</p>
-      <div class="diagram">
-        <div class="layer-stack">
-          <div class="layer"><span class="layer-no">VIEW 01</span><h3 style="color:#2e65cc">PORT_VIEW_VANILLA</h3><p>Tổng tài sản gốc theo tài khoản và mã trái phiếu. Đây là góc nhìn chính của tồn kho tài sản gốc.</p><span class="layer-key">Owned / Available</span></div>
-          <div class="layer-arrow">⇄</div>
-          <div class="layer"><span class="layer-no">VIEW 02</span><h3 style="color:#15917f">PORT_VIEW_DERIVATIVE</h3><p>Phần tài sản gốc đã phân bổ vào các sản phẩm kinh doanh như NEO-3M, NEO-9M.</p><span class="layer-key" style="color:#128a78;background:#e8f8f3">Allocated by product</span></div>
-          <div class="layer-arrow">←</div>
-          <div class="layer"><span class="layer-no">SOURCE DETAIL</span><h3 style="color:#745cc6">ARRANGEMENT + PORT_VIEW_ARRANGEMENT</h3><p>ARRANGEMENT là nguồn hợp đồng; view theo dõi số dư theo từng Arrangement, account và product.</p><span class="layer-key" style="color:#745cc6;background:#f0ebff">Source traceability</span></div>
-        </div>
-        <div class="outputs">
-          <div class="output"><b style="color:#2e65cc">Management WAC</b><span>Giá vốn bình quân của Cost Pool</span></div>
-          <div class="output"><b style="color:#745cc6">Accounting Valuation</b><span>Giá trị ghi sổ theo chính sách kế toán</span></div>
-          <div class="output"><b style="color:#168a79">Exit Cost / P&amp;L</b><span>Giá vốn xuất và lãi/lỗ khi bán/tất toán</span></div>
-        </div>
-      </div>
-      <div class="callout warn"><strong>Không cộng cơ học Vanilla + Derivative.</strong> Derivative là phần đã được phân bổ từ tài sản gốc. Hai view có thể phản ánh cùng một tài sản ở hai góc nhìn khác nhau; tổng sở hữu phải loại trừ phần trùng.</div>
-      <p class="footer-note">Đối chiếu code Dev cung cấp: Arrangement hiện không phải cơ chế chính chống phân bổ trùng cho tài khoản kho tổ chức; chống vượt số lượng đang dựa trên Available/Hold ở Vanilla hoặc Derivative. <em>Chi tiết trong phần kiểm soát.</em></p>
-    </section>
+    <section class="slide" id="s3" data-title="Kiến trúc giải pháp">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 02 / TARGET ARCHITECTURE</div>
+  <h2>Kiến trúc đích: nguồn → giao dịch → số dư → định giá</h2>
+  <p class="sublead">Tách rõ dữ liệu nguồn, bằng chứng giao dịch, projection số dư và dịch vụ định giá. Không để một view tổng hợp đồng thời đóng vai trò source ledger và accounting ledger.</p>
+  <div class="layer-stack">
+    <div class="layer"><div class="layer-no">LAYER 01 · SOURCE</div><h3>ARRANGEMENT</h3><p>Định danh nguồn mua/nhận; ID NUMBER là khóa liên kết, CODE là mã nghiệp vụ.</p><span class="layer-key">Source identity</span></div>
+    <div class="layer-arrow">→</div>
+    <div class="layer"><div class="layer-no">LAYER 02 · TRANSACTION</div><h3>Header + Detail</h3><p>PORT_TRANSACTION ghi một nghiệp vụ; Allocation Detail ghi từng Arrangement và lượng được dùng.</p><span class="layer-key">Transaction evidence</span></div>
+    <div class="layer-arrow">→</div>
+    <div class="layer"><div class="layer-no">LAYER 03 · POSITION</div><h3>Balance Views</h3><p>Source view theo Arrangement; Vanilla tổng tài sản gốc; Derivative là phần phân bổ theo sản phẩm.</p><span class="layer-key">Balance projection</span></div>
+  </div>
+  <div class="outputs">
+    <div class="output"><b>Management WAC</b><span>Giá vốn bình quân trong Cost Pool; phục vụ vận hành và P&amp;L quản trị.</span></div>
+    <div class="output"><b>Accounting Book Value</b><span>Giá trị ghi sổ theo regime, classification và policy kế toán.</span></div>
+    <div class="output"><b>Exit Cost / Realized P&amp;L</b><span>Giá trị bị ghi giảm tại sự kiện bán, giao hoặc tất toán đủ điều kiện.</span></div>
+  </div>
+  <div class="grid-2" style="margin-top:18px">
+    <div class="card tint-blue"><span class="tag blue">View tổng</span><h3 style="margin-top:10px">PORT_VIEW_VANILLA</h3><p>Góc nhìn tổng tài sản gốc theo account + instrument. Dùng để xác định tổng owned position và trạng thái ở layer gốc.</p></div>
+    <div class="card tint-teal"><span class="tag teal">View phân bổ</span><h3 style="margin-top:10px">PORT_VIEW_DERIVATIVE</h3><p>Góc nhìn sản phẩm được phân bổ từ tài sản gốc. Là phần con của tồn kho Vanilla, không phải tài sản bổ sung.</p></div>
+  </div>
+  <div class="callout warn"><strong>Quy tắc tổng hợp:</strong> PORT_VIEW_ARRANGEMENT là chi tiết theo nguồn; Vanilla là tổng tài sản gốc; Derivative giải thích phần đã phân bổ. Không cộng cơ học Source + Vanilla + Derivative hoặc Vanilla + Derivative.</div>
+</section>
 
     <!-- 04 -->
-    <section class="slide" id="s4" data-title="Transaction Allocation">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 03 / TRANSACTION SOURCE ALLOCATION</div>
-      <h2>Một Transaction có thể lấy tài sản từ nhiều Arrangement</h2>
-      <p class="sublead">DDL hiện tại đã có định danh nguồn ở ARRANGEMENT và số dư theo nguồn ở PORT_VIEW_ARRANGEMENT. Điểm còn thiếu là quan hệ 1–N giữa một PORT_TRANSACTION và nhiều Arrangement: cột ARRANGEMENT_ID trên PORT_TRANSACTION chỉ chứa được một giá trị.</p>
-
-      <div class="grid-2">
-        <div class="card tint-amber" style="border:0">
-          <span class="tag amber">Existing source master · ARRANGEMENT</span>
-          <div class="big" style="color:#a66d0e">ARRANGEMENT_ID</div>
-          <h3>Định danh nguồn tài sản</h3>
-          <p>Bảng ARRANGEMENT lưu ID, CODE, TYPE, VOLUME, ngày giao dịch, sản phẩm Vanilla/Derivative và trạng thái. ARRANGEMENT_PRICING lưu các thành phần giá liên quan.</p>
-          <div class="stat-line"><span>Khóa nguồn chuẩn</span><b>ID</b></div>
-          <div class="stat-line"><span>Mã hiển thị / đối soát</span><b>CODE</b></div>
-          <div class="stat-line"><span>Số dư theo nguồn</span><b>PORT_VIEW_ARRANGEMENT</b></div>
-        </div>
-        <div class="card tint-blue" style="border:0">
-          <span class="tag blue">Existing transaction header · PORT_TRANSACTION</span>
-          <div class="big" style="color:#2e65cc">TXN-9001</div>
-          <h3>Một nghiệp vụ kinh doanh</h3>
-          <p>Header lưu một lần thông tin giao dịch: account, product, action, tổng volume, giá giao dịch, trạng thái và thời điểm áp dụng.</p>
-          <div class="stat-line"><span>VOLUME của giao dịch</span><b>250</b></div>
-          <div class="stat-line"><span>ARRANGEMENT_ID hiện tại</span><b>Chỉ 1 giá trị</b></div>
-          <div class="stat-line"><span>Điểm cần bổ sung</span><b>Allocation detail 1–N</b></div>
-        </div>
-      </div>
-
-      <div class="diagram" style="margin-top:18px">
-        <div class="section-title">
-          <div><div class="eyebrow">Quan hệ dữ liệu đích</div><h3 style="margin:4px 0 0">Một transaction header → nhiều dòng phân bổ nguồn</h3></div>
-          <span class="tag teal">1 : N</span>
-        </div>
-        <div class="grid-2">
-          <div class="card tint-blue" style="border:0">
-            <span class="tag blue">PORT_TRANSACTION · 1 row</span>
-            <h3 style="margin-top:10px">Transaction ID = 9001</h3>
-            <div class="stat-line"><span>ACTION</span><b>SELL / DELIVERY</b></div>
-            <div class="stat-line"><span>ACCOUNT_ID</span><b>103</b></div>
-            <div class="stat-line"><span>Product</span><b>VKS2210 / NEO-9M</b></div>
-            <div class="stat-line"><span>VOLUME tổng</span><b>250</b></div>
-            <p style="margin-top:8px">Đây là một giao dịch duy nhất trên nghiệp vụ/API; không nhân bản header theo số Arrangement nguồn.</p>
-          </div>
-          <div class="card tint-teal" style="border:0">
-            <span class="tag teal">PORT_TRANSACTION_ALLOCATION_DETAIL · 3 rows</span>
-            <h3 style="margin-top:10px">Các nguồn được sử dụng</h3>
-            <div class="stat-line"><span>Detail 01 · Arrangement A</span><b>100</b></div>
-            <div class="stat-line"><span>Detail 02 · Arrangement B</span><b>80</b></div>
-            <div class="stat-line"><span>Detail 03 · Arrangement C</span><b>70</b></div>
-            <div class="stat-line"><span>Tổng phân bổ</span><b>250</b></div>
-            <p style="margin-top:8px">Mỗi detail có một TRANSACTION_ID và một ARRANGEMENT_ID. Đây là bảng con giao dịch–nguồn, không tạo thêm master cho từng lô nhận.</p>
-          </div>
-        </div>
-
-        <div class="eyebrow" style="margin:18px 0 8px">Ví dụ dữ liệu allocation detail</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Allocation ID</th><th>Transaction ID</th><th>ARRANGEMENT_ID (minh họa)</th><th class="num">Allocated Volume</th><th class="num">Cost / unit*</th><th class="num">Cost amount*</th></tr></thead>
-            <tbody>
-              <tr><td>AD-01</td><td>9001</td><td>3001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
-              <tr><td>AD-02</td><td>9001</td><td>3002</td><td class="num">80</td><td class="num">101</td><td class="num">8.080</td></tr>
-              <tr><td>AD-03</td><td>9001</td><td>3003</td><td class="num">70</td><td class="num">103</td><td class="num">7.210</td></tr>
-              <tr class="total-row"><td colspan="3">Tổng allocation</td><td class="num">250</td><td class="num">100,36</td><td class="num">25.090</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="disclaimer" style="margin-top:8px">* Cost/unit và Cost amount chỉ là trường minh họa cho giá vốn nguồn nếu cần snapshot theo Arrangement. Không đồng nhất với giá bán/UNIT_PRICE của transaction header; Management WAC và Accounting Book Value vẫn phải tính theo policy riêng đã chốt.</p>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px">
-        <div class="card">
-          <span class="tag blue">Khi ghi nhận giao dịch</span>
-          <h3 style="margin-top:10px">Cập nhật số dư theo từng nguồn</h3>
-          <p>Với mỗi detail, kiểm tra và cập nhật đúng dòng ARRANGEMENT tương ứng trong PORT_VIEW_ARRANGEMENT. Một transaction lấy từ ba Arrangement thì phải có ba nhánh biến động nguồn.</p>
-        </div>
-        <div class="card">
-          <span class="tag teal">Khi tổng hợp Portfolio</span>
-          <h3 style="margin-top:10px">Chỉ cộng tổng giao dịch một lần</h3>
-          <p>PORT_VIEW_VANILLA / PORT_VIEW_DERIVATIVE tiếp tục là các góc nhìn tổng hợp. PORT_VIEW_HISTORY ghi biến động theo transaction và Arrangement; không cộng các view với nhau để tính tồn kho.</p>
-        </div>
-      </div>
-      <div class="callout warn"><strong>Vì sao không dùng ARRANGEMENT_RELATION thay thế ngay?</strong> DDL hiện tại của bảng này chỉ thể hiện quan hệ ARRANGEMENT_ID ↔ RELATED_ARRANGEMENT_ID; không có TRANSACTION_ID để xác định transaction nào đã sử dụng từng nguồn. Chỉ tái sử dụng nếu Dev chứng minh được ý nghĩa TYPE và có đường liên kết đầy đủ tới transaction.</div>
-      <div class="callout"><strong>Phương án thay thế:</strong> có thể lưu ba dòng PORT_TRANSACTION cùng ROOT_ID nếu source hiện tại đã định nghĩa ROOT_ID là khóa gom các dòng nguồn của cùng một nghiệp vụ. Tuy nhiên cách đó nhân bản header và phụ thuộc semantics hiện có; khuyến nghị chuẩn hóa hơn là một header + một bảng detail.</div>
-      <div class="callout danger"><strong>Phạm vi truy vết:</strong> thiết kế này lấy Arrangement làm granularity nguồn. Nếu bên trong cùng một Arrangement có nhiều lần nhận với giá khác nhau và cần truy vết độc lập từng lần nhận, DB phải có khóa giao dịch nhận/chi tiết giá tương ứng; không thể phân biệt các batch nội bộ chỉ bằng ARRANGEMENT_ID. Khi cần quản lý riêng từng lần nhận, phải bổ sung khóa nhận/giao dịch mua vào mô hình transaction hiện có; không tự động mở rộng thành một loại Asset Lot master.</div>
-    </section>
+    <section class="slide" id="s4" data-title="Mô hình Allocation 1-N">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 03 / TRANSACTION SOURCE ALLOCATION</div>
+  <h2>Một transaction header – nhiều dòng nguồn</h2>
+  <p class="sublead">Allocation Detail là bằng chứng một giao dịch đã lấy bao nhiêu tài sản từ từng Arrangement. Nó không phải Asset Lot và cũng không quyết định phương pháp tính giá vốn kế toán.</p>
+  <div class="model">
+    <div class="model-card source"><span class="tag teal">Existing master</span><h3 style="margin-top:11px">ARRANGEMENT</h3><ul><li>ID NUMBER · PK</li><li>CODE · business key for display</li><li>TYPE / STATUS / VOLUME</li><li>Product / trading / expiry dates</li><li>ARRANGEMENT_PRICING</li></ul></div>
+    <div class="model-card"><span class="tag">One logical transaction</span><h3 style="margin-top:11px">PORT_TRANSACTION</h3><ul><li>One row per business event</li><li>ACCOUNT_ID / ACTION / product</li><li>Total VOLUME / PRICE</li><li>STATUS / APPLIED_DATE / ROOT_ID</li><li>Not one row per source</li></ul></div>
+    <div class="model-card core"><span class="tag blue">Proposed 1–N</span><h3 style="margin-top:11px">PORT_TRANSACTION_ALLOCATION_DETAIL</h3><ul><li>ID · PK</li><li>TRANSACTION_ID · FK</li><li>ARRANGEMENT_ID NUMBER · FK</li><li>ALLOCATION_SEQ</li><li>ALLOCATED_VOLUME</li><li>STATUS / REVERSAL_OF_ID</li></ul></div>
+  </div>
+  <h3 style="margin-top:20px">Ví dụ một lần xuất 250 đơn vị</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Header</th><th>Arrangement nguồn</th><th>Allocated Volume</th><th>Cost/unit snapshot*</th><th>Cost amount*</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><strong>TXN-9001</strong><br>SELL / DELIVERY<br>VOLUME = 250</td><td>Arrangement A · ID 3001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
+      <tr><td>Arrangement B · ID 3002</td><td class="num">80</td><td class="num">101</td><td class="num">8.080</td></tr>
+      <tr><td>Arrangement C · ID 3003</td><td class="num">70</td><td class="num">103</td><td class="num">7.210</td></tr>
+      <tr class="total-row"><td colspan="2">Tổng Allocation</td><td class="num">250</td><td class="num">100,36</td><td class="num">25.090</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:10px;color:var(--muted);margin-top:8px">* Cost snapshot là thông tin nguồn tham khảo nếu cần. Không thay thế WAC Pool, Book Value hoặc Exit Cost được tính theo policy tương ứng.</p>
+  <div class="grid-2" style="margin-top:14px">
+    <div class="callout"><strong>Ràng buộc trước khi commit:</strong> tổng ALLOCATED_VOLUME của các detail đang hiệu lực phải bằng volume giao dịch cần truy vết; mỗi detail phải trỏ đến đúng Arrangement.</div>
+    <div class="callout warn"><strong>Không dùng ARRANGEMENT_RELATION mặc định:</strong> DDL hiện tại không có TRANSACTION_ID. Chỉ tái sử dụng nếu Dev chứng minh được đường liên kết transaction–source đầy đủ.</div>
+  </div>
+</section>
 
     <!-- 05 -->
-    <section class="slide" id="s5" data-title="Vòng đời tài sản">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 04 / ASSET LIFECYCLE</div>
-      <h2>Phân bổ ở từng bước tác động thế nào?</h2>
-      <p class="sublead">Ví dụ vận hành từ review của Dev: kho có 1.000 trái phiếu, MAKE 600 vào NEO-9M, khách hàng A Confirm 400. Minh họa dưới đây theo mode khác VANILLA.</p>
-      <div class="flow-row">
-        <div class="flow-step"><span class="step-no">01 · RECEIVE</span><h3>Nhận mua</h3><p>Ghi nhận transaction nhận mua; cập nhật số lượng và giá trị nguồn theo Arrangement trong các view hiện có.</p></div>
-        <div class="flow-step"><span class="step-no">02 · MAKE</span><h3>Phân bổ sản phẩm</h3><p>Vanilla Available 1.000 → 400; Hold 0 → 600. Derivative 9M ghi nhận 600.</p></div>
-        <div class="flow-step"><span class="step-no">03 · CONFIRM</span><h3>Giữ chỗ</h3><p>Derivative Available 600 → 200; Hold 0 → 400.</p></div>
-        <div class="flow-step"><span class="step-no">04 · PAY</span><h3>Chờ giao</h3><p>Hold 400 → 0; Wait Delivery tăng 400 theo balance matrix.</p></div>
-        <div class="flow-step"><span class="step-no">05 · DELIVERY</span><h3>Giao tài sản</h3><p>Giảm lượng sở hữu khi đủ điều kiện ghi giảm theo chính sách chuyển quyền sở hữu.</p></div>
-      </div>
-      <div style="margin-top:22px" class="balance-scene">
-        <div class="balance-box">
-          <span class="tag blue">Sau MAKE 600</span>
-          <h3>Vanilla · tài sản gốc</h3>
-          <div class="balance-value">1.000</div>
-          <div class="bar-track"><div class="bar-a" style="width:40%"></div><div class="bar-b" style="width:60%"></div></div>
-          <div class="small-row"><span><i class="swatch" style="background:#3478f6"></i> Available: 400</span><b>40%</b></div>
-          <div class="small-row"><span><i class="swatch" style="background:#f4b544"></i> Hold: 600</span><b>60%</b></div>
-        </div>
-        <div class="transfer-arrow">⇄</div>
-        <div class="balance-box">
-          <span class="tag teal">Sau Confirm 400</span>
-          <h3>Derivative · NEO-9M</h3>
-          <div class="balance-value">600</div>
-          <div class="bar-track"><div class="bar-c" style="width:33.333%"></div><div class="bar-b" style="width:66.667%"></div></div>
-          <div class="small-row"><span><i class="swatch" style="background:#16a6a0"></i> Available: 200</span><b>33%</b></div>
-          <div class="small-row"><span><i class="swatch" style="background:#f4b544"></i> Hold: 400</span><b>67%</b></div>
-        </div>
-      </div>
-      <div class="callout warn"><strong>Pay không phải lần giữ chỗ thứ hai.</strong> Nếu Confirm đã giảm Available và tăng Hold thành công, Pay chỉ chuyển Hold sang Wait Delivery. Vì vậy khách B chỉ có thể Confirm phần Available còn lại. Nhưng phải bảo đảm các action cập nhật đúng cùng tài khoản/layer và được khóa đồng bộ.</div>
-      <div class="disclaimer"><strong>Mode Confirm:</strong> Dev xác nhận `portfolio.confirm.mode=VANILLA` thì kiểm tra/giữ ở Vanilla; mode khác VANILLA thì kiểm tra/giữ ở Derivative. Chưa có xác nhận cấu hình thực tế đang chạy ở UAT/PROD. PAY/DELIVERY được diễn giải thêm từ balance matrix Excel.</div>
-    </section>
+    <section class="slide" id="s5" data-title="Quy tắc vòng đời">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 04 / LIFECYCLE POSTING RULES</div>
+  <h2>Quy định tác động của từng sự kiện</h2>
+  <p class="sublead">Mỗi action phải xác định rõ: thay đổi bucket nào, có thay đổi quyền sở hữu không, có tạo biến động định giá không và có cần ghi nhận allocation nguồn không.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Sự kiện</th><th>Balance / Allocation</th><th>WAC Pool</th><th>Book Value / Exit</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RECEIVE</strong></td><td>Tăng số lượng tại Arrangement nguồn; ghi nhận source movement.</td><td>Tăng Owned Qty và Pool Value khi đủ điều kiện nhận.</td><td>Ghi nhận khoản đầu tư theo classification; khởi tạo lịch phân bổ nếu TK 128.</td></tr>
+      <tr><td><strong>MAKE</strong></td><td>Chuyển layer Vanilla → Derivative; không tạo thêm tài sản sở hữu.</td><td>Không đổi nếu chỉ chuyển layer trong cùng Pool.</td><td>Không đổi nếu không chuyển giao quyền sở hữu hoặc phát sinh sự kiện kế toán.</td></tr>
+      <tr><td><strong>CONFIRM</strong></td><td>Giữ chỗ theo Confirm Mode đã cấu hình; giảm Available, tăng Hold ở đúng layer.</td><td>Không đổi.</td><td>Không ghi giảm chỉ vì giữ chỗ.</td></tr>
+      <tr><td><strong>PAY</strong></td><td>Chuyển Hold → Wait Delivery; không giữ chỗ lần thứ hai.</td><td>Không đổi.</td><td>Không ghi giảm chỉ vì thanh toán / đổi trạng thái.</td></tr>
+      <tr><td><strong>BLOCK / RESTRICTION</strong></td><td>Giảm khả năng sử dụng; vẫn phải bảo toàn source identity.</td><td>Không đổi nếu doanh nghiệp vẫn sở hữu.</td><td>Không đổi trừ khi có điều chỉnh / tổn thất theo policy.</td></tr>
+      <tr><td><strong>DELIVERY / SALE</strong></td><td>Ghi giảm đúng các Arrangement đã allocation; update các bucket theo action matrix.</td><td>Giảm Owned Qty và Pool Value tại điểm ghi giảm đã được duyệt.</td><td>Tính Accounting Exit Cost và P&amp;L; xử lý dự phòng tương ứng.</td></tr>
+      <tr><td><strong>REVERSAL</strong></td><td>Đảo chính xác các detail gốc; không chọn lại nguồn theo rule mới.</td><td>Hoàn nguyên quantity / value theo movement bị đảo.</td><td>Đảo bút toán và valuation event liên quan theo cùng reference.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><strong>Điểm khóa nghiệp vụ:</strong> Delivery không mặc nhiên đồng nghĩa với thời điểm ghi giảm. Business + Finance phải xác định sự kiện chuyển quyền sở hữu theo hợp đồng và policy kế toán. Action matrix Excel là nguồn để map bucket, không thay thế quy tắc derecognition.</div>
+  <div class="grid-2" style="margin-top:14px">
+    <div class="card tint-blue"><h3>Confirm Mode</h3><p>Code review đã ghi nhận VANILLA mode kiểm tra/giữ ở Vanilla; mode khác kiểm tra/giữ ở Derivative. Dev cần xác nhận cấu hình thực tế UAT/PROD và đưa mode thành tham số rule được kiểm soát.</p></div>
+    <div class="card tint-teal"><h3>Source of truth</h3><p>Mỗi lần thay đổi quantity phải có transaction reference và Arrangement source. Không dùng trạng thái tổng hợp để suy ngược nguồn đã được sử dụng.</p></div>
+  </div>
+</section>
 
     <!-- 06 -->
-    <section class="slide" id="s6" data-title="Đối chiếu tồn kho">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 05 / INVENTORY RECONCILIATION</div>
-      <h2>Đếm tài sản một lần, theo dõi ở nhiều góc nhìn</h2>
-      <p class="sublead">Vanilla là tổng tài sản gốc. Derivative cho biết phần đã phân bổ vào sản phẩm. PORT_VIEW_ARRANGEMENT cho biết số dư theo từng Arrangement nguồn; transaction allocation detail lưu nguồn nào đã được dùng. Không cộng các view với nhau.</p>
-      <div class="diagram">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">
-          <div class="card tint-blue" style="border:0">
-            <span class="tag blue">Vanilla · Owned</span><div class="big">1.000</div><p>Tổng tài sản gốc trong ví dụ</p>
-          </div>
-          <div class="card tint-teal" style="border:0">
-            <span class="tag teal">Phân rã theo trạng thái</span>
-            <div style="font-size:15px;font-weight:900;margin:8px 0">400 chưa phân bổ + 600 đã phân bổ</div>
-            <p>600 được thể hiện chi tiết ở Derivative; không phải 600 tài sản mới.</p>
-          </div>
-        </div>
-        <div style="text-align:center;color:#8a9bb1;font-size:20px;margin:10px">↓</div>
-        <div class="grid-3">
-          <div class="output"><b>Unallocated</b><span>Phần còn ở Vanilla</span><strong style="display:block;font-size:22px;margin-top:7px;color:#2e65cc">400</strong></div>
-          <div class="output"><b>Allocated · NEO-9M</b><span>Phần chi tiết ở Derivative</span><strong style="display:block;font-size:22px;margin-top:7px;color:#168a79">600</strong></div>
-          <div class="output"><b>Owned total</b><span>Đếm một lần</span><strong style="display:block;font-size:22px;margin-top:7px">1.000</strong></div>
-        </div>
-      </div>
-      <div class="formula" style="margin-top:18px">Owned Quantity = Unallocated Quantity + Allocated Quantity + Other owned quantities</div>
-      <div class="grid-2" style="margin-top:15px">
-        <div class="card"><h3>Đối chiếu nguồn Arrangement</h3><p>Tổng số dư theo Arrangement trong PORT_VIEW_ARRANGEMENT phải giải thích được tồn kho tài sản gốc theo cùng account, product, asset và ngày hiệu lực; xử lý riêng các trạng thái ảo, đang đi đường và điều chỉnh.</p></div>
-        <div class="card"><h3>Đối chiếu Derivative</h3><p>Tổng volume của các allocation detail theo sản phẩm phải giải thích được số dư phân bổ của PORT_VIEW_DERIVATIVE theo cùng account, mã tài sản và ngày hiệu lực.</p></div>
-      </div>
-      <div class="callout danger"><strong>Không dùng công thức Vanilla + Derivative = Tổng tồn.</strong> Nếu cộng số dư của hai layer có thể đếm trùng phần đã MAKE.</div>
-    </section>
+    <section class="slide" id="s6" data-title="Luồng xử lý chuẩn">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 05 / TARGET PROCESS</div>
+  <h2>Một quy trình posting dùng chung cho mọi action</h2>
+  <p class="sublead">Tách phần resolve, khóa, phân bổ, validate và posting. MAKE, CONFIRM, PAY, DELIVERY và REVERSAL dùng cùng một cơ chế kiểm soát; khác nhau ở rule bucket và rule sở hữu.</p>
+  <div class="flow-row">
+    <div class="flow-step"><div class="step-no">STEP 01</div><h3>Resolve context</h3><p>Resolve account, instrument, product, action, Confirm Mode và idempotency key trước khi tạo lock.</p></div>
+    <div class="flow-step"><div class="step-no">STEP 02</div><h3>Acquire lock</h3><p>Khóa theo canonical key: account + instrument + layer / pool; dùng chung giữa các action cạnh tranh.</p></div>
+    <div class="flow-step"><div class="step-no">STEP 03</div><h3>Select sources</h3><p>Lấy nguồn do request chỉ định hoặc áp dụng allocation policy đã được Business duyệt.</p></div>
+    <div class="flow-step"><div class="step-no">STEP 04</div><h3>Validate & post</h3><p>Kiểm tra Available, trạng thái, tổng volume; ghi header và detail rồi cập nhật source balances.</p></div>
+    <div class="flow-step"><div class="step-no">STEP 05</div><h3>Aggregate & commit</h3><p>Cập nhật Vanilla / Derivative, history, audit; commit đồng bộ hoặc rollback toàn bộ.</p></div>
+  </div>
+  <h3 style="margin-top:22px">Quy tắc chọn Arrangement</h3>
+  <div class="grid-2">
+    <div class="card tint-blue"><span class="tag blue">Ưu tiên 1</span><h3 style="margin-top:10px">Nguồn được chỉ định</h3><p>Nếu request / nghiệp vụ chỉ rõ Arrangement, validate đúng nguồn đó; không tự đổi nguồn khi không đủ số lượng.</p></div>
+    <div class="card tint-teal"><span class="tag teal">Ưu tiên 2</span><h3 style="margin-top:10px">Rule tự động được phê duyệt</h3><p>Nếu không chỉ định nguồn, áp dụng thứ tự lựa chọn cấu hình được (ví dụ ngày nhận, hạn, priority). Không mặc định lấy FIFO kế toán làm rule chọn nguồn.</p></div>
+  </div>
+  <div class="formula" style="margin-top:14px">Σ ALLOCATED_VOLUME = TRANSACTION.VOLUME  ·  AVAILABLE(source) ≥ ALLOCATED_VOLUME(source)  ·  1 logical event = 1 idempotent posting</div>
+  <div class="callout"><strong>Thứ tự triển khai quan trọng:</strong> resolve account trước khi lock; kiểm tra số dư dưới DB concurrency guard; chỉ tăng aggregate sau khi source-level mutation hợp lệ; ghi lịch sử theo từng detail.</div>
+</section>
 
     <!-- 07 -->
-    <section class="slide" id="s7" data-title="Ba lớp giá trị">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 06 / THREE VALUATION LENSES</div>
-      <h2>Ba giá trị khác nhau — ba câu hỏi khác nhau</h2>
-      <p class="sublead">Không dùng một trường COST_PRICE để trả lời cả quản trị tồn kho, giá trị ghi sổ và lãi/lỗ khi bán. Mỗi kết quả phải có căn cứ, thời điểm và công thức riêng.</p>
-      <div class="grid-3">
-        <div class="card tint-blue"><span class="tag blue">A · MANAGEMENT</span><h3 style="margin-top:12px">Giá vốn nội bộ · WAC Pool</h3><div class="big">101,875</div><p>Giá vốn bình quân phục vụ tồn kho, định giá quản trị và đo hiệu quả vận hành.</p><div class="formula" style="margin-top:13px">Pool Cost Value ÷ Owned Qty</div></div>
-        <div class="card tint-violet"><span class="tag violet">B · ACCOUNTING</span><h3 style="margin-top:12px">Giá trị ghi sổ · Book Value</h3><div class="big">Theo basis</div><p>Giá trị kế toán tại một ngày cụ thể, phụ thuộc chế độ kế toán và phân loại tài sản.</p><div class="formula" style="margin-top:13px">Gross Carrying − Allowance</div></div>
-        <div class="card tint-teal"><span class="tag teal">C · DISPOSAL</span><h3 style="margin-top:12px">Giá vốn xuất · Exit Cost</h3><div class="big">Theo method</div><p>Giá trị được ghi giảm khi bán/tất toán; phải phân biệt báo cáo quản trị và hạch toán kế toán.</p><div class="formula" style="margin-top:13px">Qty Out × Applicable Cost</div></div>
-      </div>
-      <div class="diagram" style="margin-top:18px">
-        <div class="eyebrow">Cùng một tài sản, ba phép đo</div>
-        <div class="ledger-line"><div class="label">Nguồn Arrangement</div><div class="desc">HD001 là nguồn mua; định danh theo ARRANGEMENT_ID và liên kết giá theo ARRANGEMENT_PRICING.</div><div class="value">100 @ 98</div></div>
-        <div class="ledger-line"><div class="label">Pool WAC</div><div class="desc">Gộp giá trị và số lượng của các nguồn Arrangement trong cùng Cost Pool để tính giá vốn bình quân.</div><div class="value">101,875</div></div>
-        <div class="ledger-line"><div class="label">Book Value</div><div class="desc">Lấy từ sổ định giá kế toán theo classification / accounting basis.</div><div class="value">Theo sổ kế toán</div></div>
-        <div class="ledger-line"><div class="label">Exit Cost</div><div class="desc">Giá trị của phần tài sản thực sự được ghi giảm tại sự kiện bán/tất toán.</div><div class="value">Theo WAC / FIFO / BV</div></div>
-      </div>
-      <div class="callout warn"><strong>Điều kiện trước khi chốt Book Value:</strong> Finance phải xác nhận pháp nhân áp dụng chế độ kế toán chung hay chế độ chuyên ngành công ty chứng khoán; đồng thời xác nhận classification của từng khoản đầu tư. Các slide tiếp theo đưa công thức theo từng nhánh, không áp một công thức cho mọi tài sản.</div>
-    </section>
+    <section class="slide" id="s7" data-title="Quy tắc đối chiếu tồn kho">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 06 / INVENTORY INVARIANTS</div>
+  <h2>Định nghĩa các bất biến để đối chiếu tự động</h2>
+  <p class="sublead">Không đợi đến cuối ngày mới phát hiện lệch. Mỗi posting cần duy trì các quan hệ đối chiếu dưới cùng account, asset, product scope và effective date.</p>
+  <div class="grid-2">
+    <div class="card tint-blue"><span class="tag blue">Invariant 01 · Transaction</span><h3 style="margin-top:10px">Header khớp Detail</h3><div class="formula">Σ Active Allocation Detail = PORT_TRANSACTION.VOLUME</div><p style="margin-top:10px">Áp dụng cho action yêu cầu truy vết nguồn; giao dịch không cần source allocation phải được phân loại rõ.</p></div>
+    <div class="card tint-teal"><span class="tag teal">Invariant 02 · Source</span><h3 style="margin-top:10px">Nguồn giải thích được tổng sở hữu</h3><div class="formula">Arrangement Source Balances → Vanilla Owned</div><p style="margin-top:10px">Đối chiếu sau khi map trạng thái REAL, AVAILABLE, HOLD, WAIT, BLOCK và các bucket đặc thù; không cộng các bucket chồng lấn.</p></div>
+    <div class="card tint-violet"><span class="tag violet">Invariant 03 · Layer</span><h3 style="margin-top:10px">Derivative là phần con</h3><div class="formula">Vanilla Owned = Unallocated + Derivative Allocated + Other Owned</div><p style="margin-top:10px">Derivative dùng để phân tích phần tài sản đã phân bổ, không cộng thêm vào tổng Vanilla.</p></div>
+    <div class="card tint-amber"><span class="tag amber">Invariant 04 · Audit</span><h3 style="margin-top:10px">History truy được về nguồn</h3><div class="formula">Transaction → Allocation Detail → Arrangement</div><p style="margin-top:10px">Mỗi source movement có transaction reference, Arrangement ID, allocation detail reference, OPEN/CLOSE và thời điểm áp dụng.</p></div>
+  </div>
+  <h3 style="margin-top:20px">Ví dụ đối chiếu trạng thái</h3>
+  <div class="balance-scene">
+    <div class="balance-box"><h3>Vanilla · Tài sản gốc <span class="tag blue">Owned 1.000</span></h3><div class="balance-value">1.000</div><div class="bar-track"><div class="bar-a" style="width:40%"></div><div class="bar-b" style="width:60%"></div></div><div class="small-row"><span>Unallocated</span><strong>400</strong></div><div class="small-row"><span>Allocated to Derivative</span><strong>600</strong></div></div>
+    <div class="transfer-arrow">→</div>
+    <div class="balance-box"><h3>Derivative · Chi tiết phân bổ <span class="tag teal">Subset</span></h3><div class="balance-value">600</div><div class="bar-track"><div class="bar-c" style="width:100%"></div></div><div class="small-row"><span>NEO-9M</span><strong>600</strong></div><div class="small-row"><span>Contribution to owned total</span><strong>Không cộng thêm</strong></div></div>
+  </div>
+  <div class="callout warn"><strong>Không tự giả định:</strong> tổng các bucket không nhất thiết bằng Total nếu bucket có tính chất chồng lấn hoặc trạng thái ảo/đang đi đường. Cần đối chiếu với balance matrix đã được Business ký duyệt.</div>
+</section>
 
     <!-- 08 -->
-    <section class="slide" id="s8" data-title="WAC Pool">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 07 / MANAGEMENT COST FORMULA</div>
-      <h2>WAC Pool: công thức, mẫu số và thành phần giá trị</h2>
-      <p class="sublead">WAC nội bộ cần tính trên lượng tài sản doanh nghiệp còn sở hữu trong Pool — không chỉ trên Available. Hold, Block hoặc Wait Delivery không tự làm giảm số lượng sở hữu nếu quyền sở hữu chưa được chuyển giao.</p>
-      <div class="formula">WAC after receipt = (Opening Cost Value + Receipt Cost Value + Eligible Management Cost Adjustments) / (Opening Owned Qty + Receipt Qty − Returned Qty)</div>
-      <div class="grid-2" style="margin-top:14px">
-        <div class="card tint-blue"><span class="tag blue">Moving WAC</span><h3 style="margin-top:9px">Tính lại sau từng lần nhập</h3><div class="formula">WAC_new = (Q_old × WAC_old + Q_in × Cost_in + Eligible Cost_in) / (Q_old + Q_in)</div><p>Phù hợp khi cần giá vốn cập nhật ngay sau mỗi lô mua/nhận đủ điều kiện ghi nhận.</p></div>
-        <div class="card tint-teal"><span class="tag teal">Periodic WAC</span><h3 style="margin-top:9px">Tính theo kỳ</h3><div class="formula">WAC_period = (Opening Value + Period Receipts + Eligible Adjustments) / (Opening Qty + Period Receipts Qty)</div><p>Áp dụng khi doanh nghiệp tính bình quân theo kỳ; phải xác định rõ ngày khóa sổ và phạm vi giao dịch của kỳ.</p></div>
-      </div>
-      <div class="eyebrow" style="margin-top:20px">Ví dụ dữ liệu đầu vào</div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Arrangement nguồn</th><th class="num">Số lượng</th><th class="num">Giá mua / đơn vị</th><th class="num">Giá trị mua</th></tr></thead>
-          <tbody>
-            <tr><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr>
-            <tr><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td></tr>
-            <tr><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr>
-            <tr class="total-row"><td>Tổng Pool</td><td class="num">800</td><td class="num">101,875</td><td class="num">81.500</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid-3" style="margin-top:14px">
-        <div class="card"><span class="eyebrow">Pool quantity</span><div class="big">800</div><p>Owned quantity trong Pool</p></div>
-        <div class="card"><span class="eyebrow">Pool cost value</span><div class="big">81.500</div><p>Giá trị vốn quản trị</p></div>
-        <div class="card tint-blue"><span class="eyebrow">WAC</span><div class="big">101,875</div><p>81.500 ÷ 800</p></div>
-      </div>
-      <div class="formula" style="margin-top:14px">Management Exit Cost = Exit Qty × WAC immediately before exit</div>
-      <div class="grid-2" style="margin-top:14px">
-        <div class="card"><h3>Các giá trị cần lưu cho Pool</h3><p><strong>POOL_KEY:</strong> Legal Entity, Account/Warehouse, Instrument, Vanilla Code, Asset Code, Currency.</p><p><strong>OPENING_QTY / OPENING_COST_VALUE</strong>; <strong>RECEIPT_QTY / RECEIPT_COST_VALUE</strong>; <strong>ELIGIBLE_COST_ADJUSTMENT</strong>; <strong>RETURN_QTY / RETURN_VALUE</strong>; <strong>EXIT_QTY / EXIT_COST</strong>; <strong>CLOSING_QTY / CLOSING_COST_VALUE</strong>; <strong>WAC_UNIT_COST</strong>; <strong>COST_METHOD</strong>; <strong>APPLIED_DATE</strong>.</p></div>
-        <div class="card"><h3>Thành phần giá trị cần phân loại</h3><p><strong>Purchase Base Amount:</strong> giá mua gốc theo Arrangement/nguồn nhận đủ điều kiện ghi nhận.</p><p><strong>Direct Acquisition Cost:</strong> phí giao dịch, môi giới, lưu ký, ngân hàng — Finance quyết định có phân bổ vào WAC quản trị hay không.</p><p><strong>Other Adjustments:</strong> hoàn phí, trả lại, điều chỉnh tỷ giá hoặc chi phí quản trị được duyệt.</p><p><strong>Accrued Coupon Interest:</strong> theo dõi riêng, không mặc định gộp vào giá vốn trái phiếu.</p></div>
-      </div>
-      <div class="callout danger"><strong>Không lấy Available làm mẫu số WAC.</strong> Mẫu số nên là lượng tài sản thuộc quyền sở hữu doanh nghiệp trong Pool, ở tất cả trạng thái. Confirm / Pay / Hold / Block chỉ chuyển trạng thái nên không làm WAC đổi. Delivery chỉ giảm Pool khi đạt thời điểm ghi giảm tài sản theo điều khoản giao dịch/chính sách kế toán.</div>
-      <div class="callout warn"><strong>Phân biệt quản trị và kế toán:</strong> nếu theo TT99, chi phí môi giới/giao dịch mua chứng khoán kinh doanh TK 121 được hạch toán TK 635; không cộng vào giá TK 121. WAC quản trị có thể có chính sách phân bổ chi phí nội bộ riêng, nhưng phải lưu riêng để không làm sai Book Value kế toán.</div>
-    </section>
+    <section class="slide" id="s8" data-title="Thiết kế WAC Pool">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 07 / MANAGEMENT VALUATION</div>
+  <h2>Thiết kế WAC Pool như một dịch vụ giá vốn quản trị</h2>
+  <p class="sublead">WAC không nên là một phép chia rải rác trong từng API. Tạo một valuation service có Pool Key, event input, policy và kết quả theo ngày hiệu lực.</p>
+  <div class="grid-2">
+    <div class="card tint-blue"><span class="tag blue">Pool key đề xuất</span><h3 style="margin-top:10px">Xác định tài sản nào được gộp</h3><p>Legal Entity + Account/Warehouse + Instrument + Vanilla Code + Asset Code + Currency. Finance quyết định dimension cuối cùng và phương pháp áp dụng.</p><div class="callout">Không gộp khác đồng tiền hoặc khác nhóm tài sản khi chưa có quy tắc quy đổi / policy được duyệt.</div></div>
+    <div class="card tint-teal"><span class="tag teal">Quantity basis</span><h3 style="margin-top:10px">Dùng Owned Quantity</h3><p>Mẫu số là lượng còn thuộc quyền sở hữu trong Pool, không phải riêng Available. Hold, Block hoặc Wait Delivery vẫn nằm trong Pool nếu chưa chuyển quyền sở hữu.</p><div class="callout">MAKE / CONFIRM / PAY chỉ chuyển layer hoặc trạng thái thì không tự làm thay đổi WAC.</div></div>
+  </div>
+  <div class="formula" style="margin-top:16px">WAC = Pool Cost Value ÷ Owned Quantity</div>
+  <div class="grid-3" style="margin-top:14px">
+    <div class="card"><h3>Inputs</h3><p>Opening quantity/value; receipt quantity/value; returned quantity/value; eligible management adjustment; exit quantity; effective date.</p></div>
+    <div class="card"><h3>Policy</h3><p>Moving WAC hoặc Periodic WAC; cost component được bao gồm; xử lý return, FX, fee và rounding.</p></div>
+    <div class="card"><h3>Outputs</h3><p>WAC unit cost; opening/closing cost value; cost method; applied date; valuation history và version.</p></div>
+  </div>
+  <div class="callout warn"><strong>Ranh giới kế toán:</strong> với TK 121 theo TT99, khi bán/nhượng bán/hoán đổi, giá vốn kế toán có thể theo bình quân gia quyền hoặc FIFO và phải nhất quán. Chi phí mua chứng khoán kinh doanh được hạch toán TK 635; không tự động cộng vào giá gốc TK 121. WAC quản trị có thể có policy riêng nhưng phải lưu riêng.</div>
+  <div class="disclaimer">Moving WAC và Periodic WAC là lựa chọn triển khai phép bình quân; TT99 không bắt buộc dùng riêng một cách gọi này. Công thức, ví dụ số và báo cáo áp dụng được giải thích chi tiết trong tài liệu kế toán đi kèm.</div>
+</section>
 
     <!-- 09 -->
-    <section class="slide" id="s9" data-title="Book Value">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 08 / ACCOUNTING CARRYING VALUE</div>
-      <h2>Book Value: phải xác định theo loại tài sản kế toán</h2>
-      <p class="sublead">Không nên lưu duy nhất một số BOOK_VALUE. Nên lưu giá trị gộp, dự phòng/điều chỉnh và giá trị thuần để có thể đối chiếu với sổ cái.</p>
-      <div class="callout danger"><strong>Gate 0 — Finance phải xác nhận:</strong> pháp nhân áp dụng TT99/2025 hay chế độ chuyên ngành công ty chứng khoán TT210/2014 và TT334/2016; kỳ kế toán áp dụng; classification tài sản và chính sách đo lường. TT99 có hiệu lực 01/01/2026 và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày này.</div>
-      <div class="grid-2" style="margin-top:16px">
-        <div class="card tint-violet">
-          <span class="tag violet">Nhánh A · TT99 / TK 121</span><h3 style="margin-top:10px">Chứng khoán kinh doanh</h3>
-          <p>Ghi nhận ban đầu theo giá trị khoản thanh toán tại ngày giao dịch. Phí môi giới, giao dịch, thông tin, phí ngân hàng được hạch toán chi phí tài chính. Khi bán, giá vốn theo WAC hoặc FIFO và áp dụng nhất quán.</p>
-          <div class="formula" style="margin-top:12px">Gross Cost Basis = Cost under selected WAC or FIFO</div>
-          <div class="formula" style="margin-top:9px">Net Book Value = Gross Cost Basis − Provision 229</div>
-          <p style="margin-top:10px"><strong>Điểm cần lưu ý:</strong> tại cuối kỳ, nếu giá thị trường thấp hơn giá gốc thì xem xét lập dự phòng. Lãi dồn tích thuộc giai đoạn trước ngày mua phải theo dõi tách riêng; TT99 hướng dẫn khoản lãi giai đoạn trước ngày đầu tư thu bằng tiền làm giảm giá trị khoản đầu tư.</p>
-        </div>
-        <div class="card tint-teal">
-          <span class="tag teal">Nhánh B · TT99 / TK 128</span><h3 style="margin-top:10px">Đầu tư nắm giữ đến đáo hạn</h3>
-          <p>Giá trị ghi sổ phụ thuộc số tiền thực chi, chiết khấu/phụ trội và phương pháp phân bổ đã chọn. TT99 cho phép đường thẳng hoặc lãi suất thực; phải nhất quán.</p>
-          <div class="formula" style="margin-top:12px">GCA_t = GCA_(t−1) + EIR Interest_t − Coupon Cash_t − Principal Repaid_t</div>
-          <div class="formula" style="margin-top:9px">Net Book Value = Gross Carrying Amount − Provision 229</div>
-          <p style="margin-top:10px"><strong>Đường thẳng:</strong> GCA tăng theo chiết khấu được phân bổ hoặc giảm theo phụ trội được phân bổ, sau khi trừ gốc đã thu hồi. Lãi phải thu có thể được theo dõi riêng theo cách hạch toán đã chọn.</p>
-        </div>
-      </div>
-      <div class="eyebrow" style="margin-top:20px">Ví dụ TK 128 · phương pháp đường thẳng</div>
-      <div class="balance-scene">
-        <div class="balance-box"><span class="tag blue">Khi mua</span><h3>100 trái phiếu</h3><div class="balance-value">980.000</div><div class="small-row"><span>Mệnh giá</span><b>1.000.000</b></div><div class="small-row"><span>Chiết khấu</span><b>20.000</b></div></div>
-        <div class="transfer-arrow">→</div>
-        <div class="balance-box"><span class="tag teal">Sau 1/2 kỳ</span><h3>Giá trị ghi sổ gộp</h3><div class="balance-value">990.000</div><div class="small-row"><span>Phân bổ chiết khấu</span><b>+10.000</b></div><div class="small-row"><span>Dự phòng minh họa</span><b>5.000</b></div><div class="small-row"><span>Net Book Value</span><b>985.000</b></div></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>Danh sách field / value cần lưu cho Book Value</h3>
-        <div class="table-wrap" style="margin-top:10px"><table>
-          <thead><tr><th>Field</th><th>Giá trị / ý nghĩa</th><th>Bắt buộc?</th></tr></thead>
-          <tbody>
-            <tr><td><strong>ACCOUNTING_REGIME</strong></td><td>TT99_CORPORATE / TT210_SECURITIES / IFRS (nếu áp dụng)</td><td>Finance xác nhận</td></tr>
-            <tr><td><strong>ACCOUNTING_CLASS</strong></td><td>TRADING_121 / HTM_128 / FVTPL / AFS / LOANS_RECEIVABLE / OTHER (chỉ bật các giá trị thuộc regime áp dụng)</td><td>Finance xác nhận</td></tr>
-            <tr><td><strong>MEASUREMENT_BASIS</strong></td><td>WAC / FIFO / AMORTIZED_COST_STRAIGHT_LINE / AMORTIZED_COST_EIR / FAIR_VALUE (tùy regime)</td><td>Finance xác nhận</td></tr>
-            <tr><td><strong>INITIAL_RECOGNITION</strong></td><td>Ngày ghi nhận quyền sở hữu, khối lượng, mệnh giá, giá mua/giá trị thanh toán, currency</td><td>Có</td></tr>
-            <tr><td><strong>PRICE_COMPONENTS</strong></td><td>Clean price, accrued coupon interest, discount, premium, direct transaction cost và cách xử lý từng khoản</td><td>Có / theo giao dịch</td></tr>
-            <tr><td><strong>AMORTIZATION</strong></td><td>Method, effective interest rate, số kỳ, lịch coupon, coupon cash, principal repayments</td><td>Nếu amortized cost</td></tr>
-            <tr><td><strong>VALUATION_ADJUSTMENT</strong></td><td>Impairment allowance / provision, fair value adjustment, FX adjustment, OCI/P&amp;L bucket nếu áp dụng</td><td>Theo basis</td></tr>
-            <tr><td><strong>OUTPUT_VALUES</strong></td><td>GROSS_CARRYING_AMOUNT, IMPAIRMENT_ALLOWANCE, NET_CARRYING_AMOUNT, VALUATION_DATE</td><td>Có</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="callout warn"><strong>Nếu là công ty chứng khoán:</strong> cần ánh xạ theo nhóm phân loại trong chế độ chuyên ngành (ví dụ FVTPL, AFS, HTM, loans/receivables nếu phù hợp) và quy tắc TT210/334 được Finance xác nhận. Không tự động chuyển các nhóm này thành TK 121/128 của TT99.</div>
-    </section>
+    <section class="slide" id="s9" data-title="Thiết kế Book Value">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 08 / ACCOUNTING VALUATION</div>
+  <h2>Book Value là sổ định giá theo classification</h2>
+  <p class="sublead">Không dùng một BOOK_VALUE chung để ghi đè kết quả WAC. Mỗi khoản đầu tư cần regime, classification, measurement basis, lịch phân bổ và adjustment riêng.</p>
+  <div class="grid-2">
+    <div class="card tint-blue"><span class="tag blue">Nhánh TT99 · TK 121</span><h3 style="margin-top:10px">Chứng khoán kinh doanh</h3><ul><li>Ghi nhận theo giá thực tế mua / khoản thanh toán theo quy định.</li><li>Phí môi giới, giao dịch, thông tin, ngân hàng: chi phí tài chính TK 635.</li><li>Khi bán: giá vốn theo WAC hoặc FIFO đã chọn, nhất quán.</li><li>Xem xét dự phòng giảm giá cuối kỳ theo quy định TK 2291.</li></ul><div class="callout">Output: cost basis, provision 2291, net carrying value, disposal cost và P&amp;L.</div></div>
+    <div class="card tint-violet"><span class="tag violet">Nhánh TT99 · TK 128</span><h3 style="margin-top:10px">Đầu tư nắm giữ đến đáo hạn</h3><ul><li>Ghi nhận theo khoản đầu tư và các thành phần giá trị phù hợp.</li><li>Chiết khấu / phụ trội phân bổ theo đường thẳng hoặc lãi suất thực.</li><li>Theo dõi coupon, gốc thu hồi và gross carrying amount qua từng kỳ.</li><li>Dự phòng khi có dấu hiệu / bằng chứng tổn thất theo quy định.</li></ul><div class="callout">Output: gross carrying amount, impairment allowance, net carrying amount, lịch phân bổ.</div></div>
+  </div>
+  <div class="card tint-amber" style="margin-top:15px"><span class="tag amber">Gate bắt buộc</span><h3 style="margin-top:10px">Finance chốt accounting regime trước khi mở cấu hình</h3><p>Nếu pháp nhân là công ty chứng khoán, phải kiểm tra chế độ chuyên ngành TT210/2014 và TT334/2016, ánh xạ nhóm phân loại và tài khoản theo đúng phạm vi áp dụng. Không tự động chuyển FVTPL / AFS / HTM sang TK 121 / 128.</p></div>
+  <h3 style="margin-top:18px">Dữ liệu tối thiểu của valuation record</h3>
+  <div class="table-wrap"><table><thead><tr><th>Nhóm field</th><th>Trường / nội dung</th><th>Mục đích</th></tr></thead><tbody>
+    <tr><td>Classification</td><td>ACCOUNTING_REGIME, ACCOUNTING_CLASS, MEASUREMENT_BASIS</td><td>Chọn đúng policy kế toán</td></tr>
+    <tr><td>Initial recognition</td><td>Recognition date, quantity, currency, purchase amount, clean/dirty and accrued interest components</td><td>Khởi tạo sổ giá trị</td></tr>
+    <tr><td>Amortization</td><td>Method, EIR, coupon schedule, discount/premium, principal repayment</td><td>Cập nhật TK 128 nếu áp dụng</td></tr>
+    <tr><td>Adjustments</td><td>Impairment / provision, fair value, FX, valuation date</td><td>Ghi nhận điều chỉnh riêng</td></tr>
+    <tr><td>Outputs</td><td>GROSS_CARRYING_AMOUNT, IMPAIRMENT_ALLOWANCE, NET_CARRYING_AMOUNT</td><td>Đối chiếu sổ cái và báo cáo</td></tr>
+  </tbody></table></div>
+  <div class="disclaimer">Không xác định classification từ Arrangement Type, Vanilla Code hoặc Derivative Code. Cần mapping do Finance phê duyệt theo pháp nhân và mục đích nắm giữ.</div>
+</section>
 
     <!-- 10 -->
-    <section class="slide" id="s10" data-title="Exit Cost">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 09 / COST OF DISPOSAL</div>
-      <h2>Exit Cost: công thức phụ thuộc mục đích và classification</h2>
-      <p class="sublead">Cần có ít nhất hai trường kết quả: Management Exit Cost và Accounting Exit Cost. Cùng một giao dịch có thể có hai con số khác nhau.</p>
-      <div class="grid-3">
-        <div class="card tint-blue"><span class="tag blue">Management</span><h3 style="margin-top:10px">Xuất theo WAC Pool</h3><div class="formula">Management Exit Cost = Qty Out × WAC_before_exit</div><p style="margin-top:10px">Đầu ra dùng cho P&amp;L quản trị. WAC phải lấy tại thời điểm trước khi ghi nhận xuất.</p></div>
-        <div class="card tint-violet"><span class="tag violet">TT99 · TK 121</span><h3 style="margin-top:10px">Chứng khoán kinh doanh</h3><div class="formula">Accounting Exit Cost = Qty Out × WAC/FIFO unit cost</div><p style="margin-top:10px">Chọn một phương pháp cho từng loại chứng khoán và áp dụng nhất quán giữa các kỳ.</p></div>
-        <div class="card tint-teal"><span class="tag teal">TT99 · TK 128</span><h3 style="margin-top:10px">Nắm giữ đến đáo hạn</h3><div class="formula">Accounting Exit Cost = Carrying Amount derecognized at sale date</div><p style="margin-top:10px">Không dùng WAC thay thế giá trị ghi sổ đã cập nhật theo chiết khấu/phụ trội.</p></div>
-      </div>
-      <div class="eyebrow" style="margin-top:20px">Công thức lãi/lỗ phải tách phần dự phòng và phí bán</div>
-      <div class="formula">Net Sale Proceeds = Gross Proceeds − Selling Fees − Other Direct Sale Costs</div>
-      <div class="formula" style="margin-top:9px">Management P&amp;L = Net Sale Proceeds − Management Exit Cost</div>
-      <div class="formula" style="margin-top:9px">Accounting P&amp;L = Gross Proceeds + Provision Released − Gross Carrying Amount Derecognized − Selling Expenses</div>
-      <p class="disclaimer">Công thức kế toán trên là cách nhìn kết quả kinh tế sau khi giải phóng dự phòng tương ứng và trừ riêng chi phí bán; bút toán cụ thể phải theo classification / chart of accounts của pháp nhân. Với TK 121, TT99 hướng dẫn phí bán chứng khoán kinh doanh vào chi phí tài chính TK 635.</p>
-      <div class="grid-2" style="margin-top:15px">
-        <div class="card"><h3>List giá trị của giao dịch xuất</h3><p><strong>EXIT_QTY</strong>; <strong>NET_PROCEEDS / GROSS_PROCEEDS</strong>; <strong>SELLING_EXPENSE</strong>; <strong>WAC_BEFORE_EXIT</strong>; <strong>TRANSACTION_ALLOCATION_DETAIL</strong>; <strong>ACCOUNTING_CLASS</strong>; <strong>ACCOUNTING_METHOD</strong>; <strong>GROSS_CARRYING_DERECOGNIZED</strong>; <strong>PROVISION_RELEASED</strong>; <strong>MANAGEMENT_EXIT_COST</strong>; <strong>ACCOUNTING_EXIT_COST</strong>; <strong>MGMT_REALIZED_PNL</strong>; <strong>ACCOUNTING_REALIZED_PNL</strong>.</p></div>
-        <div class="card"><h3>Rule phân bổ nguồn Arrangement</h3><p>Chi tiết nguồn phải thỏa: <strong>Σ ALLOCATED_VOLUME_BY_ARRANGEMENT = EXIT_QTY</strong>.</p><p>Có thể chọn Arrangement bằng chỉ định, theo ngày/ưu tiên nguồn hoặc rule nghiệp vụ đã duyệt. Nếu giá vốn kế toán TK 121 chọn WAC, việc trace ra một Arrangement không có nghĩa giá vốn kế toán bắt buộc là giá riêng của Arrangement đó.</p><p>Allocation trả lời “giao dịch đã dùng nguồn nào”; Exit Cost trả lời “giá trị nào được ghi giảm”. Hai khái niệm liên kết nhưng không đồng nhất.</p></div>
-      </div>
-      <div class="callout danger"><strong>Thời điểm xuất:</strong> CONFIRM và PAY là giữ chỗ/chuyển trạng thái, không tự tạo Exit Cost. Chỉ ghi giảm khi đáp ứng điều kiện derecognition / chuyển quyền sở hữu theo điều khoản giao dịch và chính sách kế toán; không suy ra chỉ từ tên action DELIVERY.</div>
-    </section>
+    <section class="slide" id="s10" data-title="Thiết kế Exit Cost">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 09 / DISPOSAL & REALIZED P&amp;L</div>
+  <h2>Tách giá vốn xuất quản trị và giá trị ghi giảm kế toán</h2>
+  <p class="sublead">Allocation Detail cho biết nguồn nào đã được dùng; Exit Cost xác định giá trị bị ghi giảm. Hai khái niệm liên kết nhưng không đồng nhất.</p>
+  <div class="compare-cols">
+    <div class="compare wac"><div class="compare-name">Management Exit Cost</div><div class="compare-number">Qty × WAC</div><p>Dùng WAC ngay trước khi xuất; phục vụ báo cáo hiệu quả vận hành và P&amp;L quản trị.</p></div>
+    <div class="compare book"><div class="compare-name">Accounting Exit Cost · TK 121</div><div class="compare-number">WAC / FIFO</div><p>Dùng phương pháp kế toán đã chọn và áp dụng nhất quán cho chứng khoán kinh doanh.</p></div>
+    <div class="compare fifo"><div class="compare-name">Accounting Exit Cost · TK 128</div><div class="compare-number">Carrying Amount</div><p>Ghi giảm giá trị ghi sổ tại ngày thanh lý sau khi cập nhật phân bổ chiết khấu / phụ trội.</p></div>
+  </div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card"><h3>Trigger tính Exit Cost</h3><p>Chỉ khi sự kiện đáp ứng điều kiện ghi giảm / derecognition theo hợp đồng và policy: bán, giao chuyển quyền sở hữu hoặc thu hồi gốc khi đáo hạn. CONFIRM và PAY chỉ là giữ chỗ / chuyển trạng thái thì không tự phát sinh Exit Cost.</p></div>
+    <div class="card"><h3>Đầu ra bắt buộc</h3><p>EXIT_QTY; WAC_BEFORE_EXIT; GROSS_CARRYING_DERECOGNIZED; PROVISION_RELEASED; SELLING_EXPENSE; MANAGEMENT_EXIT_COST; ACCOUNTING_EXIT_COST; MGMT_REALIZED_PNL; ACCOUNTING_REALIZED_PNL.</p></div>
+  </div>
+  <div class="formula" style="margin-top:14px">Management P&amp;L = Net Sale Proceeds − Management Exit Cost</div>
+  <div class="formula" style="margin-top:8px">Accounting P&amp;L = Proceeds + Provision Released − Carrying Amount Derecognized − Selling Expenses</div>
+  <div class="callout warn"><strong>Controls:</strong> tách tiền bán tài sản khỏi coupon / lãi phải thu; kiểm tra API trả Clean Price hay Dirty / Settlement Amount để tránh tính trùng accrued interest; phí bán TK 121 được xử lý riêng theo TT99. Bút toán cuối cùng phụ thuộc classification và chart of accounts của pháp nhân.</div>
+</section>
 
     <!-- 11 -->
-    <section class="slide" id="s11" data-title="Ví dụ WAC / FIFO / Book Value">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 10 / WORKED EXAMPLE</div>
-      <h2>Một lần bán: WAC, FIFO và Book Value cho ra kết quả thế nào?</h2>
-      <p class="sublead">Ví dụ dưới đây minh họa trường hợp TK 121 theo TT99 và TK 128 theo lịch phân bổ riêng. Chưa tính thuế; số liệu là giả định để làm rõ công thức.</p>
-      <div class="card" style="margin-bottom:15px">
-        <span class="tag blue">Ví dụ 1 · TK 121 · Pool 800 trái phiếu</span>
-        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Arrangement nguồn</th><th class="num">Qty</th><th class="num">Cost / unit</th><th class="num">Gross cost</th></tr></thead><tbody>
-          <tr><td>HD001</td><td class="num">100</td><td class="num">98</td><td class="num">9.800</td></tr><tr><td>HD002</td><td class="num">200</td><td class="num">101</td><td class="num">20.200</td></tr><tr><td>HD003</td><td class="num">500</td><td class="num">103</td><td class="num">51.500</td></tr><tr class="total-row"><td>Total</td><td class="num">800</td><td class="num">101,875</td><td class="num">81.500</td></tr></tbody></table></div>
-        <div class="formula" style="margin-top:12px">WAC = 81.500 / 800 = 101,875</div>
-        <div class="grid-3" style="margin-top:12px">
-          <div class="compare wac"><div class="compare-name">Bán 100 theo WAC</div><div class="compare-number">10.187,50</div><p>100 × 101,875. Nếu tiền bán thuần 10.800 và không có dự phòng/phí bán, P&amp;L = 612,50.</p></div>
-          <div class="compare fifo"><div class="compare-name">Bán 100 theo FIFO</div><div class="compare-number">9.800</div><p>100 × 98 từ Arrangement HD001. Nếu tiền bán thuần 10.800 và không có dự phòng/phí bán, P&amp;L = 1.000.</p></div>
-          <div class="compare book"><div class="compare-name">Book Value</div><div class="compare-number">Theo sổ</div><p>Gross carrying amount được ghi giảm theo phương pháp kế toán đã chọn; dự phòng 229 được giải phóng riêng.</p></div>
-        </div>
-        <div class="callout"><strong>Điểm BA phải ghi rõ:</strong> nếu chọn WAC cho kế toán, giao dịch vẫn có thể trace 100 đơn vị ra Arrangement nguồn HD001 nhưng Exit Cost kế toán là 10.187,50. Giá nguồn 98 không thay thế công thức WAC.</div>
-      </div>
-      <div class="card tint-teal">
-        <span class="tag teal">Ví dụ 2 · TK 128 · Bán trước hạn 40/100 trái phiếu</span>
-        <div class="grid-3" style="margin-top:12px">
-          <div><span class="eyebrow">Ban đầu</span><div class="big">980.000</div><p>Mệnh giá 1.000.000; chiết khấu 20.000</p></div>
-          <div><span class="eyebrow">Sau 1/2 kỳ</span><div class="big">990.000</div><p>Phân bổ chiết khấu theo đường thẳng +10.000</p></div>
-          <div><span class="eyebrow">Sau dự phòng</span><div class="big">985.000</div><p>GCA 990.000 − provision 5.000</p></div>
-        </div>
-        <div class="formula">40% carrying amount = 396.000; provision released = 2.000</div>
-        <div class="formula" style="margin-top:9px">If sale proceeds = 400.000: Accounting P&amp;L before selling expense = 400.000 + 2.000 − 396.000 = 6.000</div>
-        <p style="margin:10px 0 0;font-size:11px;color:var(--muted)">Ví dụ giả định phân bổ giá trị theo tỷ lệ 40% số lượng, chưa tính lãi dồn tích/coupon receivable và phí thanh lý. TK 128 sử dụng giá trị ghi sổ tại ngày thanh lý, không lấy WAC Pool để thay thế.</p>
-      </div>
-    </section>
+    <section class="slide" id="s11" data-title="Thiết kế dữ liệu và migration">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 10 / DATA MODEL & MIGRATION</div>
+  <h2>Giữ cấu trúc hiện có, bổ sung đúng phần còn thiếu</h2>
+  <p class="sublead">Không thay thế toàn bộ Portfolio schema. Chuẩn hóa source key và bổ sung bảng con; chỉ tạo valuation ledger riêng nếu các field / view hiện tại không đáp ứng policy Finance.</p>
+  <div class="table-wrap"><table><thead><tr><th>Object</th><th>Hành động đề xuất</th><th>Vai trò sau thay đổi</th></tr></thead><tbody>
+    <tr><td><strong>ARRANGEMENT</strong></td><td>Giữ nguyên master; dùng ID NUMBER làm FK, CODE làm business/display code.</td><td>Định danh nguồn</td></tr>
+    <tr><td><strong>PORT_TRANSACTION</strong></td><td>Giữ một header cho một logical transaction; giữ cột source cũ trong giai đoạn tương thích.</td><td>Thông tin nghiệp vụ tổng</td></tr>
+    <tr><td><strong>PORT_TRANSACTION_ALLOCATION_DETAIL</strong></td><td><span class="tag blue">New</span> ID, TRANSACTION_ID, ARRANGEMENT_ID NUMBER, ALLOCATION_SEQ, ALLOCATED_VOLUME, STATUS, REVERSAL_OF_ID; optional source pricing reference.</td><td>Quan hệ transaction–source 1–N</td></tr>
+    <tr><td><strong>PORT_VIEW_ARRANGEMENT</strong></td><td>Bổ sung ARRANGEMENT_ID NUMBER / FK; giữ ARRANGEMENT_CODE phục vụ hiển thị.</td><td>Số dư projection theo nguồn</td></tr>
+    <tr><td><strong>PORT_VIEW_HISTORY</strong></td><td>Bổ sung ARRANGEMENT_ID và allocation detail reference; giữ transaction id, property, open/close.</td><td>Audit theo từng nguồn</td></tr>
+    <tr><td><strong>PORT_VIEW_VANILLA / DERIVATIVE</strong></td><td>Giữ vai trò aggregate hiện tại; xác minh công thức UNIT_PRICE / TOTAL_INVEST trước khi tái sử dụng làm WAC.</td><td>Projection tổng và phần phân bổ</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:20px">Lộ trình chuyển đổi dữ liệu</h3>
+  <div class="flow-row">
+    <div class="flow-step"><div class="step-no">MIGRATION 01</div><h3>Map source ID</h3><p>Map cột ARRANGEMENT_ID cũ / ARRANGEMENT_CODE về ARRANGEMENT.ID; đưa các trường hợp không map được vào exception list.</p></div>
+    <div class="flow-step"><div class="step-no">MIGRATION 02</div><h3>Backfill detail</h3><p>Giao dịch cũ có đúng một nguồn được backfill một detail sau khi xác minh mapping.</p></div>
+    <div class="flow-step"><div class="step-no">MIGRATION 03</div><h3>Reconcile</h3><p>Đối chiếu volume header, source view, history và aggregate view trước cut-over.</p></div>
+    <div class="flow-step"><div class="step-no">MIGRATION 04</div><h3>Dual-read</h3><p>Đọc detail mới; fallback cột legacy theo thời hạn tương thích được kiểm soát.</p></div>
+    <div class="flow-step"><div class="step-no">MIGRATION 05</div><h3>Retire legacy</h3><p>Ngừng phụ thuộc source đơn trên header sau khi dữ liệu và consumer đã chuyển đổi.</p></div>
+  </div>
+  <div class="callout warn"><strong>Ranh giới granularity:</strong> mô hình quản lý nguồn ở cấp Arrangement. Nếu một Arrangement có nhiều lần nhận độc lập, cần truy receipt transaction / pricing detail hiện hữu trước; chỉ thêm khóa receipt detail nếu thực sự cần theo dõi riêng. Không tạo Asset Lot master chỉ để giải quyết quan hệ 1–N.</div>
+</section>
 
     <!-- 12 -->
-    <section class="slide" id="s12" data-title="Mô hình dữ liệu">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 12 / DATA MODEL</div>
-      <h2>Chuẩn hóa quan hệ nguồn – giao dịch – số dư</h2>
-      <p class="sublead">Thiết kế ưu tiên tái sử dụng DDL hiện tại. Không tạo Lot master. Bổ sung có trọng điểm một bảng con để biểu diễn một transaction sử dụng nhiều Arrangement.</p>
-      <div class="model">
-        <div class="model-card source"><span class="tag teal">Existing source master</span><h3 style="margin-top:11px">ARRANGEMENT</h3><ul><li>ID NUMBER · PK</li><li>CODE · business identifier</li><li>TYPE / STATUS / VOLUME</li><li>Trading / Expired Date</li><li>Product codes</li><li>ARRANGEMENT_PRICING: price components</li></ul></div>
-        <div class="model-card"><span class="tag">Existing transaction header</span><h3 style="margin-top:11px">PORT_TRANSACTION</h3><ul><li>One row per logical transaction</li><li>ID / ACCOUNT_ID / ACTION</li><li>Product / VOLUME / PRICE</li><li>STATUS / APPLIED_DATE / ROOT_ID</li><li>Currently only one ARRANGEMENT_ID</li></ul></div>
-        <div class="model-card core"><span class="tag blue">Proposed 1–N child</span><h3 style="margin-top:11px">PORT_TRANSACTION_ALLOCATION_DETAIL</h3><ul><li>ID · PK</li><li>TRANSACTION_ID · FK → PORT_TRANSACTION.ID</li><li>ARRANGEMENT_ID NUMBER · FK → ARRANGEMENT.ID</li><li>ALLOCATION_SEQ / ALLOCATED_VOLUME</li><li>Optional source cost snapshot</li><li>REVERSAL_OF_ID / status</li></ul></div>
-        <div class="model-card"><span class="tag">Existing source balance</span><h3 style="margin-top:11px">PORT_VIEW_ARRANGEMENT</h3><ul><li>Balance by account + product + Arrangement + asset</li><li>REAL / AVAILABLE / HOLD / BLOCK</li><li>WAIT_RECEIPT / WAIT_DELIVERY</li><li>UNIT_PRICE / TOTAL_INVEST</li><li>Add numeric ARRANGEMENT_ID FK</li><li>Keep CODE for display / compatibility</li></ul></div>
-        <div class="model-card"><span class="tag">Existing movement history</span><h3 style="margin-top:11px">PORT_VIEW_HISTORY</h3><ul><li>TRANSACTION_ID + view / property</li><li>ARRANGEMENT_CODE today</li><li>OPEN / CLOSE values</li><li>Add ARRANGEMENT_ID NUMBER</li><li>Add TRANSACTION_ALLOCATION_ID FK</li><li>One or more rows per source movement</li></ul></div>
-        <div class="model-card value"><span class="tag violet">Existing aggregate / valuation fields</span><h3 style="margin-top:11px">PORT_VIEW_VANILLA / DERIVATIVE / DAILY</h3><ul><li>Aggregate balance by product / account</li><li>UNIT_PRICE / TOTAL_INVEST already exist in views</li><li>Retail Vanilla API returns these values</li><li>Confirm formula before naming as WAC</li><li>Confirm whether accounting valuation needs a separate history</li></ul></div>
-      </div>
-      <div class="callout warn"><strong>Vì sao cần bảng detail?</strong> PORT_TRANSACTION.ARRANGEMENT_ID hiện là VARCHAR2(100) và chỉ chứa một nguồn. PORT_TRANSACTION_ALLOCATION_DETAIL lưu một dòng cho mỗi Arrangement; tổng ALLOCATED_VOLUME của các dòng phải bằng PORT_TRANSACTION.VOLUME. Header giữ giá giao dịch tổng; detail giữ nguồn và lượng lấy từ từng Arrangement.</div>
-      <div class="callout"><strong>Chuẩn hóa khóa:</strong> ARRANGEMENT.ID là NUMBER nhưng PORT_TRANSACTION.ARRANGEMENT_ID hiện là VARCHAR2(100); PORT_VIEW_ARRANGEMENT và PORT_VIEW_HISTORY hiện lưu ARRANGEMENT_CODE. Nên chuẩn hóa liên kết nội bộ bằng ARRANGEMENT_ID NUMBER/FK, giữ ARRANGEMENT_CODE để hiển thị và tương thích trong giai đoạn chuyển đổi.</div>
-      <div class="callout danger"><strong>Giới hạn tái sử dụng:</strong> ARRANGEMENT_RELATION hiện nối một Arrangement với một Related Arrangement, không có TRANSACTION_ID; vì vậy chưa chứng minh được nó thay thế được allocation detail. PORT_ARRANGEMENT_HISTORY cần được map action/volume thực tế trước khi quyết định dùng làm ledger. Nếu canExecuteBalance vẫn loại trừ Treasury/Retail/FI org account, phải xử lý để PORT_VIEW_ARRANGEMENT có số dư nguồn cho các account cần quản lý.</div>
-      <div class="disclaimer">WAC Pool / Book Value: trước tiên trace công thức của UNIT_PRICE, TOTAL_INVEST và ARRANGEMENT_PRICING. Chỉ bổ sung valuation history hoặc bảng định giá riêng nếu các field/view hiện tại không lưu được method, effective date, gross carrying amount, allowance và adjustment theo yêu cầu Finance.</div>
-    </section>
+    <section class="slide" id="s12" data-title="Tích hợp API và báo cáo">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 11 / API & REPORT CONTRACT</div>
+  <h2>Quy định rõ nguồn dữ liệu cho từng view và báo cáo</h2>
+  <p class="sublead">Không lấy một API aggregate làm bằng chứng nguồn tài sản hoặc giá trị kế toán. Mỗi endpoint cần có owner, grain, field contract và rule đối chiếu.</p>
+  <div class="table-wrap"><table><thead><tr><th>API / dữ liệu</th><th>Vai trò đề xuất</th><th>Việc Dev cần hoàn tất</th></tr></thead><tbody>
+    <tr><td><strong>/arrangement/v1</strong></td><td>Candidate source registry; cung cấp Arrangement ID, code, party, volume, price components, trạng thái.</td><td>Map business type nào thực sự là source receive / purchase. Không tự suy ý nghĩa arrangementType=1/2 hoặc matchedId.</td></tr>
+    <tr><td><strong>/portfolio/v1/treasury/vanilla</strong></td><td>Aggregate quantity theo instrument; không có source Arrangement và không cung cấp valuation đầy đủ.</td><td>Dùng làm tổng đối chiếu, không dùng để truy nguồn hoặc suy ra WAC.</td></tr>
+    <tr><td><strong>/portfolio/v1/retail/vanilla</strong></td><td>Aggregate position; có unitPrice / totalInvest trong response mẫu.</td><td>Trace code tính UNIT_PRICE / TOTAL_INVEST trước khi đặt tên là WAC hoặc Book Value.</td></tr>
+    <tr><td><strong>/portfolio/v1/retail/derivative</strong></td><td>Chi tiết quantity theo derivative product; mẫu dữ liệu khớp với Vanilla Hold.</td><td>Định nghĩa như phần phân bổ của Vanilla; không cộng thêm vào tổng sở hữu.</td></tr>
+  </tbody></table></div>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card tint-blue"><span class="tag blue">Management report</span><h3 style="margin-top:10px">WAC / Position</h3><p>Owned Qty, WAC unit cost, pool value, source contribution, available/hold/restricted và movement history.</p></div>
+    <div class="card tint-violet"><span class="tag violet">Financial reporting</span><h3 style="margin-top:10px">Book Value</h3><p>Gross carrying amount, allowance / valuation adjustment, net carrying amount và classification theo ngày báo cáo.</p></div>
+    <div class="card tint-teal"><span class="tag teal">Realized P&amp;L</span><h3 style="margin-top:10px">Exit</h3><p>Proceeds, exit cost quản trị, carrying amount derecognized, provision release, selling expense và realized P&amp;L.</p></div>
+  </div>
+  <div class="callout"><strong>Mapping báo cáo:</strong> với chế độ TT99, Finance đối chiếu TK 121 / 128 và dự phòng trên B01-DN; doanh thu/chi phí tài chính trên B02-DN; thuyết minh khoản đầu tư và biến động trên B09-DN. Nếu áp dụng TT210/334, dùng mapping báo cáo chuyên ngành đã được Finance xác nhận.</div>
+</section>
 
     <!-- 13 -->
-    <section class="slide" id="s13" data-title="Rủi ro & kiểm soát">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 13 / CONTROL & IMPLEMENTATION</div>
-      <h2>Điều kiện để tổng Portfolio và allocation detail luôn khớp</h2>
-      <p class="sublead">Bổ sung allocation detail mà không xử lý đồng thời header, các nguồn Arrangement và view tổng hợp thì vẫn có nguy cơ phân bổ trùng hoặc lệch số dư.</p>
-      <div class="risk-list">
-        <div class="risk"><div class="risk-no">P0</div><div><strong>Redis lock key có thể khác nhau giữa MAKE và CONFIRM</strong><p>Dev phát hiện CONFIRM có thể tạo lock khi ACCOUNT_ID = null do resolve account sau khi lấy lock. Cần resolve account trước khi tạo lock; các action phải dùng chung key theo account + instrument + vanilla.</p></div><span class="priority">Ưu tiên cao nhất</span></div>
-        <div class="risk"><div class="risk-no">P0</div><div><strong>PORT_VIEW_ARRANGEMENT có thể thiếu số dư nguồn ở tài khoản tổ chức</strong><p>Dev review ghi nhận Treasury/Retail/FI org account bị loại khỏi nhánh cập nhật Arrangement view trong canExecuteBalance. Nếu đây là các account cần truy vết nguồn, phải mở rộng nhánh cập nhật hoặc thiết kế luồng ghi nhận tương ứng.</p></div><span class="priority">Source completeness</span></div>
-        <div class="risk"><div class="risk-no">P1</div><div><strong>Thiếu bảo vệ đồng thời ở database</strong><p>Review không tìm thấy SELECT FOR UPDATE, @Version hoặc Atomic Update có điều kiện Available. Cần cơ chế DB-level lock/version/conditional update và retry phù hợp.</p></div><span class="priority p1">DB safeguard</span></div>
-        <div class="risk"><div class="risk-no">P1</div><div><strong>Transaction header và allocation detail phải cập nhật nhất quán</strong><p>Header, từng dòng nguồn Arrangement, PORT_VIEW_ARRANGEMENT và PORT_VIEW_HISTORY cần cùng transaction boundary; kiểm soát idempotency, duplicate và reversal theo từng detail.</p></div><span class="priority p1">Data integrity</span></div>
-        <div class="risk"><div class="risk-no">P2</div><div><strong>Multi transaction hiện dùng compensating transaction</strong><p>Review ghi nhận từng giao dịch con có REQUIRES_NEW và revert khi lỗi; đây không phải một transaction atomic cho toàn batch. Cần kiểm tra trường hợp giao dịch khác xen vào trước compensation.</p></div><span class="priority p2">Batch control</span></div>
-      </div>
-      <div class="callout danger"><strong>Giới hạn bằng chứng:</strong> đây là rủi ro được suy ra từ source review do Dev cung cấp, chưa phải kết quả concurrency test. Dev cũng chưa xác nhận cấu hình Confirm Mode đang chạy ở UAT/PROD.</div>
-      <div class="grid-3" style="margin-top:18px">
-        <div class="card"><span class="tag blue">Gate 0</span><h3 style="margin-top:10px">Chốt rule</h3><p>Finance chốt WAC, cơ sở kế toán, thời điểm ghi nhận/ghi giảm và pool key.</p></div>
-        <div class="card"><span class="tag teal">Gate 1</span><h3 style="margin-top:10px">Làm source allocation</h3><p>Chuẩn hóa Arrangement ID, bổ sung transaction allocation detail và đối chiếu các view theo nguồn.</p></div>
-        <div class="card"><span class="tag violet">Gate 2</span><h3 style="margin-top:10px">Làm định giá</h3><p>WAC Pool, accounting valuation, exit cost và báo cáo P&amp;L song song.</p></div>
-      </div>
-    </section>
+    <section class="slide" id="s13" data-title="Kiểm soát kỹ thuật">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 12 / TECHNICAL SAFEGUARDS</div>
+  <h2>Kiểm soát bắt buộc trong một lần posting</h2>
+  <p class="sublead">Mục tiêu là tránh oversell, duplicate posting, lệch detail với aggregate và đảo sai nguồn. Các kiểm soát phải được thực hiện ở service và database, không chỉ bằng kiểm tra trước ở Matching.</p>
+  <div class="risk-list">
+    <div class="risk"><div class="risk-no">01</div><div><strong>Canonical lock key</strong><p>Resolve ACCOUNT_ID trước khi tạo lock. Dùng cùng key theo account + instrument + scope/layer giữa MAKE, CONFIRM, PAY và DELIVERY.</p></div><span class="priority">P0</span></div>
+    <div class="risk"><div class="risk-no">02</div><div><strong>DB-level concurrency guard</strong><p>Khóa dòng số dư hoặc dùng version / conditional update với điều kiện Available đủ lớn; phát hiện update count = 0 và retry / trả lỗi rõ ràng.</p></div><span class="priority">P0</span></div>
+    <div class="risk"><div class="risk-no">03</div><div><strong>Idempotency</strong><p>Lưu request/event key duy nhất cho một action; retry cùng key phải trả lại kết quả cũ, không sinh transaction hoặc trừ số dư lần hai.</p></div><span class="priority">P0</span></div>
+    <div class="risk"><div class="risk-no">04</div><div><strong>Atomic source posting</strong><p>Header, allocation detail, source balance, aggregate view và history phải commit cùng boundary khi có thể; lỗi ở bất kỳ detail nào thì rollback toàn bộ posting.</p></div><span class="priority p1">P1</span></div>
+    <div class="risk"><div class="risk-no">05</div><div><strong>Exact reversal</strong><p>Reversal tham chiếu detail gốc và đảo đúng Arrangement / bucket / quantity đã phát sinh; cấm lựa chọn lại nguồn bằng policy hiện tại.</p></div><span class="priority p1">P1</span></div>
+    <div class="risk"><div class="risk-no">06</div><div><strong>Organization account coverage</strong><p>Rà soát nhánh canExecuteBalance đang loại trừ Treasury/Retail/FI org account; account cần source traceability phải được cập nhật source view hoặc có ledger thay thế.</p></div><span class="priority p1">P1</span></div>
+  </div>
+  <div class="callout warn"><strong>Multi-transaction batch:</strong> nếu mỗi giao dịch con dùng REQUIRES_NEW và bù trừ khi lỗi, đó là saga / compensating flow, không phải một transaction atomic. Cần batch state, khóa phạm vi, retry và đối soát compensation rõ ràng; không mô tả là atomic batch.</div>
+</section>
 
     <!-- 14 -->
-    <section class="slide" id="s14" data-title="Quyết định cần chốt">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 14 / DECISIONS TO CLOSE</div>
-      <h2>Những quyết định cần chốt trước khi viết đặc tả</h2>
-      <p class="sublead">Phần thiết kế đã có thể xác định hướng dữ liệu. Các nội dung dưới đây cần Finance, Business và Dev xác nhận để đóng rule và acceptance criteria.</p>
-      <div class="decision-grid">
-        <div class="decision"><span class="tag violet">Finance · P0</span><h3 style="margin-top:11px">Chế độ kế toán & classification</h3><p>Pháp nhân áp dụng TT99, TT210/334 hay IFRS? Từng loại trái phiếu thuộc Trading, HTM, AFS hay nhóm khác?</p><div class="ask">Cần chốt regime và classification trước khi chốt công thức Book Value.</div></div>
-        <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">WAC Pool</h3><p>Phạm vi pool, phương pháp WAC liên tục hay định kỳ, xử lý phí và điều chỉnh.</p><div class="ask">Cần chốt: WAC theo kho + mã Vanilla + Asset hay phạm vi khác?</div></div>
-        <div class="decision"><span class="tag teal">Business</span><h3 style="margin-top:11px">Chọn Arrangement khi phân bổ</h3><p>MAKE/DELIVERY lấy nguồn theo chỉ định, thứ tự ưu tiên, ngày nguồn hoặc rule nghiệp vụ.</p><div class="ask">Cần chốt: ai/quy tắc nào quyết định Arrangement được sử dụng?</div></div>
-        <div class="decision"><span class="tag blue">Finance</span><h3 style="margin-top:11px">Giá vốn lãi/lỗ</h3><p>Báo cáo quản trị dùng WAC hay Arrangement-specific; báo cáo kế toán dùng carrying amount được ghi giảm.</p><div class="ask">Cần chốt: hai báo cáo P&amp;L dùng hai phương pháp riêng có được không?</div></div>
-        <div class="decision"><span class="tag violet">Finance</span><h3 style="margin-top:11px">Book Value components</h3><p>Clean price, accrued coupon, chiết khấu/phụ trội, phí mua, dự phòng, fair value và FX.</p><div class="ask">Cần chốt khoản nào cấu thành GCA, khoản nào theo dõi riêng?</div></div>
-        <div class="decision"><span class="tag teal">Finance + Business</span><h3 style="margin-top:11px">Điểm ghi giảm tài sản</h3><p>Thời điểm quyền sở hữu chuyển giao, đặc biệt ở Wait Delivery và Delivery.</p><div class="ask">Cần chốt sự kiện nào làm giảm Owned Qty và Book Value?</div></div>
-        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Transaction–Arrangement 1–N</h3><p>Thêm PORT_TRANSACTION_ALLOCATION_DETAIL; chuẩn hóa ARRANGEMENT_ID NUMBER/FK trong detail, view và history; xử lý cột header cũ theo lộ trình tương thích.</p><div class="ask">Cần chốt: bảng con mới hay chứng minh được bảng hiện có đã lưu đúng transaction-to-source mapping?</div></div>
-        <div class="decision"><span class="tag">Dev</span><h3 style="margin-top:11px">Confirm Mode & concurrency</h3><p>Xác nhận cấu hình UAT/PROD, sửa lock key và bảo vệ cập nhật DB.</p><div class="ask">Cần chốt: cùng một số dư có được serialize giữa MAKE, CONFIRM, PAY, DELIVERY?</div></div>
-      </div>
-      <div class="card tint-blue" style="margin-top:20px;border:0">
-        <div class="eyebrow">Đề xuất kết luận để trình bày</div>
-        <h3 style="font-size:20px;line-height:1.35;margin:8px 0">Giữ Vanilla làm tổng tài sản gốc; dùng Derivative để theo dõi phần phân bổ; dùng ARRANGEMENT + PORT_VIEW_ARRANGEMENT để truy vết nguồn; bổ sung PORT_TRANSACTION_ALLOCATION_DETAIL cho quan hệ một transaction – nhiều Arrangement; tách WAC quản trị, Book Value và Exit Cost.</h3>
-        <p>Đây là mô hình ưu tiên mở rộng DB hiện tại, chỉ thêm bảng detail cho quan hệ 1–N còn thiếu. Việc tính WAC Pool, Book Value và Exit Cost vẫn phải theo policy Finance và công thức được Dev xác nhận.</p>
-      </div>
-      <div class="footer-note">Tài liệu được dựng từ thông tin nghiệp vụ đã trao đổi, balance matrix Excel, nội dung Dev source review và các văn bản kế toán được dẫn tại phần Nguồn. PORT_TRANSACTION_ALLOCATION_DETAIL là bảng mới đề xuất; các bảng/view còn lại được đối chiếu từ DDL hiện tại. Công thức định giá cần xác minh thêm trong source.</div>
-    </section>
+    <section class="slide" id="s14" data-title="Lộ trình và tiêu chí nghiệm thu">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 13 / DELIVERY ROADMAP & ACCEPTANCE</div>
+  <h2>Triển khai theo gate, nghiệm thu theo bất biến</h2>
+  <p class="sublead">Ưu tiên hoàn thiện source allocation và consistency trước; định giá và báo cáo được triển khai sau khi nguồn và số dư đã tin cậy.</p>
+  <div class="grid-3">
+    <div class="card tint-blue"><span class="tag blue">Gate 0 · Finance / Business</span><h3 style="margin-top:10px">Chốt policy</h3><p>Pool key, method WAC, cost components, accounting regime/classification, source selection rule và derecognition point.</p></div>
+    <div class="card tint-teal"><span class="tag teal">Gate 1 · Data / Dev</span><h3 style="margin-top:10px">Source allocation</h3><p>DDL migration, numeric Arrangement ID, Allocation Detail, backfill, source balance và history theo nguồn.</p></div>
+    <div class="card tint-violet"><span class="tag violet">Gate 2 · Service / Dev</span><h3 style="margin-top:10px">Posting engine</h3><p>Lock, DB concurrency guard, idempotency, atomicity, action matrix và exact reversal.</p></div>
+    <div class="card"><span class="tag">Gate 3 · Finance / Dev</span><h3 style="margin-top:10px">Valuation</h3><p>WAC service, accounting valuation theo classification, Exit Cost và snapshot theo effective date.</p></div>
+    <div class="card"><span class="tag">Gate 4 · BA / QA</span><h3 style="margin-top:10px">Reports & UAT</h3><p>API contract, reconciliation dashboard, accounting mapping và test concurrency / retry / rollback.</p></div>
+    <div class="card"><span class="tag">Gate 5 · Release</span><h3 style="margin-top:10px">Cut-over</h3><p>Backfill cuối, đối chiếu opening, bật dual-read theo thời hạn, monitoring và kế hoạch rollback.</p></div>
+  </div>
+  <h3 style="margin-top:22px">Acceptance criteria tối thiểu</h3>
+  <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Kết quả bắt buộc</th></tr></thead><tbody>
+    <tr><td>Transaction 250 lấy từ 3 Arrangement</td><td>1 header + 3 detail; tổng detail = 250; source balances giảm đúng từng nguồn.</td></tr>
+    <tr><td>MAKE 600 → CONFIRM 400 → PAY 400</td><td>Không giữ chỗ hai lần; PAY chỉ chuyển Hold sang Wait Delivery theo action matrix.</td></tr>
+    <tr><td>Hai request đồng thời sử dụng cùng nguồn</td><td>Không oversell; một request được tuần tự hóa hoặc bị từ chối có kiểm soát.</td></tr>
+    <tr><td>Retry cùng idempotency key</td><td>Không tạo transaction mới và không làm biến động số dư lần hai.</td></tr>
+    <tr><td>Reversal sau khi đã allocation</td><td>Khôi phục đúng Arrangement và bucket của giao dịch gốc; history giữ đầy đủ reference.</td></tr>
+    <tr><td>Đối chiếu cuối ngày</td><td>Source → Vanilla → Derivative khớp theo các invariant; không cộng trùng layer.</td></tr>
+    <tr><td>Valuation / disposal</td><td>WAC quản trị, Book Value và Accounting Exit Cost có method/classification/effective date riêng.</td></tr>
+  </tbody></table></div>
+</section>
 
     <!-- 15 -->
-    <section class="slide" id="s15" data-title="Nguồn & phạm vi áp dụng">
-      <div class="slide-kicker"><span class="kicker-dot"></span> 15 / SOURCES & ACCOUNTING GATE</div>
-      <h2>Nguồn tham chiếu và giới hạn áp dụng</h2>
-      <p class="sublead">Các công thức trong tài liệu là khung BRD để Finance xác nhận. Không thay thế chính sách kế toán đã được phê duyệt hoặc tư vấn kiểm toán.</p>
-      <div class="grid-2">
-        <div class="card tint-violet">
-          <span class="tag violet">Chế độ kế toán doanh nghiệp</span><h3 style="margin-top:10px">Thông tư 99/2025/TT-BTC</h3>
-          <p>Ban hành 27/10/2025; hiệu lực 01/01/2026 và áp dụng cho năm tài chính bắt đầu từ hoặc sau 01/01/2026. Tài liệu đã đối chiếu phần TK 121 (chứng khoán kinh doanh) và TK 128 (đầu tư nắm giữ đến đáo hạn).</p>
-          <p style="margin-top:10px"><a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59649.htm" target="_blank" rel="noopener">Công báo Chính phủ · TT99/2025/TT-BTC</a></p>
-        </div>
-        <div class="card tint-blue">
-          <span class="tag blue">Chế độ chuyên ngành công ty chứng khoán</span><h3 style="margin-top:10px">Thông tư 210/2014 & 334/2016</h3>
-          <p>TT210 hướng dẫn kế toán áp dụng đối với công ty chứng khoán; TT334 sửa đổi/bổ sung phụ lục của TT210. Nếu pháp nhân là công ty chứng khoán, Finance cần xác nhận phần áp dụng và chính sách phân loại/đo lường trước khi dùng các công thức TK121/TK128 theo TT99.</p>
-          <p style="margin-top:10px"><a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">Cổng Chính phủ · TT210/2014</a> · <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">Cổng Chính phủ · TT334/2016</a></p>
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>Các điều khoản đã dùng để dựng rule</h3>
-        <ul>
-          <li><strong>TT99 · TK 121:</strong> giá trị ghi nhận ban đầu, chi phí mua chứng khoán kinh doanh, sổ chi tiết, WAC/FIFO, dự phòng giảm giá, bút toán bán/nhượng.</li>
-          <li><strong>TT99 · TK 128:</strong> chiết khấu/phụ trội, phương pháp đường thẳng hoặc lãi suất thực, dự phòng tổn thất và xử lý thanh lý trước hạn.</li>
-          <li><strong>TT210/334:</strong> nhánh cần Finance xác nhận riêng nếu pháp nhân thuộc đối tượng công ty chứng khoán.</li>
-        </ul>
-      </div>
-      <div class="callout danger"><strong>Chưa chốt thay Finance:</strong> chưa biết chế độ kế toán thực tế của pháp nhân, năm tài chính, classification của từng Arrangement/Position và chính sách được kiểm toán chấp thuận. Vì vậy các nhánh công thức được trình bày để lựa chọn; chỉ một nhánh được cấu hình làm sổ kế toán chính thức cho từng loại tài sản.</div>
-      <div class="footer-note">Tài liệu nghiệp vụ Portfolio · Version bổ sung công thức Book Value / Exit Cost · 03/12/2026.</div>
-    </section>
+    <section class="slide" id="s15" data-title="Quyết định cần chốt và nguồn">
+  <div class="slide-kicker"><span class="kicker-dot"></span> 14 / OPEN DECISIONS & SOURCES</div>
+  <h2>Những quyết định cần đóng trước khi baseline BRD</h2>
+  <p class="sublead">Phần kiến trúc đề xuất đã xác định. Các mục dưới đây là input còn thiếu để cấu hình đúng và viết acceptance criteria cuối cùng.</p>
+  <div class="decision-grid">
+    <div class="decision"><span class="tag violet">Finance · P0</span><h3 style="margin-top:11px">Regime & classification</h3><p>Pháp nhân áp dụng TT99 hay TT210/334; từng nhóm đầu tư thuộc classification nào?</p><div class="ask">Cần bảng mapping legal entity + instrument + accounting class + GL account.</div></div>
+    <div class="decision"><span class="tag blue">Finance · P0</span><h3 style="margin-top:11px">WAC Pool policy</h3><p>Pool key, Moving / Periodic WAC, cost component, return, FX và rounding.</p><div class="ask">Cần policy có hiệu lực theo ngày và người phê duyệt.</div></div>
+    <div class="decision"><span class="tag teal">Business · P0</span><h3 style="margin-top:11px">Allocation source rule</h3><p>Ưu tiên nguồn chỉ định hay tự động; tiêu chí theo ngày nhận, kỳ hạn hoặc priority?</p><div class="ask">Cần rule deterministic và khả năng giải thích kết quả chọn nguồn.</div></div>
+    <div class="decision"><span class="tag blue">Finance + Business</span><h3 style="margin-top:11px">Derecognition event</h3><p>Điểm chuyển quyền sở hữu đối với Delivery, bán, tất toán và xử lý giao dịch lỗi.</p><div class="ask">Cần xác định event làm giảm Owned Qty và Book Value.</div></div>
+    <div class="decision"><span class="tag">Dev · P0</span><h3 style="margin-top:11px">Runtime configuration</h3><p>Confirm Mode thực tế, org accounts cần trace, lock scope và DB transaction boundary.</p><div class="ask">Cần xác nhận bằng config + test UAT, không chỉ dựa trên code review.</div></div>
+    <div class="decision"><span class="tag">Dev + BA</span><h3 style="margin-top:11px">Arrangement granularity</h3><p>Trong một Arrangement có nhiều lần receipt với giá khác nhau không; receipt detail hiện tại có đáp ứng không?</p><div class="ask">Chỉ thêm khóa receipt detail nếu có yêu cầu truy vết riêng được xác nhận.</div></div>
+  </div>
+  <div class="card tint-blue" style="margin-top:18px;border:0">
+    <div class="eyebrow">Kết luận giải pháp</div>
+    <h3 style="font-size:20px;line-height:1.35;margin:8px 0">ARRANGEMENT (source) + PORT_TRANSACTION (header) + PORT_TRANSACTION_ALLOCATION_DETAIL (1–N) + PORT_VIEW_ARRANGEMENT / PORT_VIEW_HISTORY (source balance & audit) + Vanilla / Derivative (aggregate projections) + các valuation service tách biệt.</h3>
+    <p>Đây là phương án ưu tiên mở rộng DB hiện tại, không tạo Asset Lot master, đồng thời bảo đảm một nguồn tài sản có thể được truy vết xuyên suốt từ nhận, phân bổ, giữ chỗ, giao cho đến bán / tất toán.</p>
+  </div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card"><h3>Tài liệu giải thích chi tiết</h3><p>portfolio_accounting_guide.html: khái niệm, ví dụ tính WAC, Book Value, Exit Cost, tài khoản kế toán, báo cáo và căn cứ pháp lý.</p></div>
+    <div class="card"><h3>Nguồn tham chiếu pháp lý</h3><p><a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-99-2025-tt-btc-46529/59652.htm" target="_blank" rel="noopener">TT99/2025/TT-BTC</a> · <a href="https://vanban.chinhphu.vn/default.aspx?docid=180400&amp;pageid=27160" target="_blank" rel="noopener">TT210/2014/TT-BTC</a> · <a href="https://chinhphu.vn/default.aspx?docid=189156&amp;pageid=27160" target="_blank" rel="noopener">TT334/2016/TT-BTC</a>.</p></div>
+  </div>
+  <div class="callout warn"><strong>Phạm vi bằng chứng:</strong> schema được đối chiếu từ DDL; ví dụ balance và action từ file matrix; các điểm Confirm Mode, org account exclusion và concurrency là source review của Dev, cần xác nhận bằng test tại UAT/PROD. Công thức valuation không thay thế policy Finance.</div>
+  <div class="footer-note">Portfolio Target Solution · BR-01 · 04/12/2026 · Bản giải pháp tập trung, đi cùng tài liệu Portfolio Accounting Guide.</div>
+</section>
 
     <div class="footer-nav">
       <button class="nav-btn" id="prevBtn">← Phần trước</button>
